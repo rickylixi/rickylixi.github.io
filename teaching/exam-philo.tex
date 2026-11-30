@@ -1,0 +1,203 @@
+%!Mode:: "TeX:UTF-8"
+%!TEX encoding = UTF-8 Unicode
+\documentclass[a4paper,UTF8,12pt]{article}%article,ctexbook,ctexart%[varwidth]{standalone}
+
+\usepackage[left=1cm,right=1cm,top=1.5cm,bottom=1.5cm]{geometry}%a4paper,centering,scale=0.8
+\renewcommand{\baselinestretch}{1}%行距 1.3
+\setlength{\parskip}{0pt}%段距 7pt
+\pagenumbering{gobble}
+
+\usepackage[heading=false,scheme=plain]{ctex}
+\usepackage{indentfirst}%首段缩进
+\usepackage[english]{babel}%断字
+\usepackage{newtxmath} \let\openbox\relax
+\usepackage{amsthm}
+\usepackage{enumerate}
+\usepackage{algorithm}
+\usepackage{algpseudocode}%伪码
+\usepackage{proof}%\infer
+\usepackage{centernot}
+\usepackage[backend=biber,style=alphabetic]{biblatex}%[backend=biber,citestyle=authoryear,style=alphabetic,natbib=true,sorting=nyt]
+\addbibresource{ref.bib}
+\usepackage{hyperref}
+\hypersetup{
+ pdfstartview=FitH,
+ bookmarksopenlevel=0,
+}
+
+%%%%%%%%%%%% 表格支持宏包 %%%%%%%%%%%%
+\usepackage{multirow}
+\usepackage{makecell}
+
+%%%%%%%%%%%%% 图形支持宏包 %%%%%%%%%%%%%
+\usepackage{graphicx}
+\usepackage{subfig}
+\usepackage{tikz}
+\usetikzlibrary{cd,decorations.pathmorphing,positioning,fit,shapes,automata,circuits.ee.IEC,tikzmark}
+
+\tikzset{
+ opencirc/.style={circle,draw,dashed,minimum size=0.3cm},
+ openbox/.style={rectangle,draw,dashed,minimum size=0.3cm},
+ commutative diagrams/.cd,
+ arrow style=tikz,
+ diagrams={>=latex},
+ ampersand replacement=\&,
+ %background color=background,
+}
+
+%%%%%%%%%%%%% 自定义命令 %%%%%%%%%%%%%
+%-------------------------------%
+% section %
+%-------------------------------%
+\usepackage{titling}
+\setlength{\droptitle}{-1.7cm}
+\usepackage{titletoc}
+\usepackage[bf]{titlesec}
+\titleformat*{\section}{\large\bfseries}
+%\setcounter{secnumdepth}{3}
+%\setcounter{tocdepth}{3}
+\titlespacing*{\section}{0pt}{0.1em}{0.1em}
+%\titlelabel{\S\thetitle\enspace}
+%\titleformat{\chapter}[display]{\normalfont\Huge\bfseries}{\centering\Huge\text{第~\thechapter~章}}{5pt}{\centering\Huge}
+
+%-------------------------------%
+% Table of Contents %
+%-------------------------------%
+\usepackage[nottoc,notlof,notlot]{tocbibind}
+\usepackage[titles,subfigure]{tocloft}
+
+%-------------------------------%
+% Macro-Definitions %
+%-------------------------------%
+%\theoremstyle{definition}
+\newtheorem{notation}{Notation}
+\newtheorem{example}{Example}
+\newtheorem{definition}{Definition}
+\newtheorem{axiom}{Axiom}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{remark}{Remark}
+\newtheorem{proposition}{Proposition}
+\newtheorem{thesis}{Thesis}
+\newtheorem{exercise}{Exercise}
+\newtheorem{hypothesis}{Hypothesis}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{assumption}{Assumption}
+\newtheorem{postulate}{Postulate}
+\newtheorem{convention}{Convention}
+\newtheorem{property}{Property}
+\newtheorem{puzzle}{Puzzle}
+\newtheorem{problem}{Problem}
+\newtheorem{solution}{Solution}
+\newtheorem{condition}{Condition}
+%\newtheorem{algorithm}{Algorithm}
+\newtheorem{conclusion}{Conclusion}
+\numberwithin{equation}{section}
+
+%%%%%%%%%%% 定理类环境的定义 %%%%%%%%%%%
+\newtheorem{cexample}{例}
+\newtheorem{cdefinition}{定义}
+\newtheorem{caxiom}{公理}
+\newtheorem{clemma}{引理}
+\newtheorem{ctheorem}{定理}[section]%按节编号
+\newtheorem{ccorollary}{推论}
+\newtheorem{cremark}{注解}
+\newtheorem{cproposition}{命题}
+\newtheorem{cthesis}{论题}
+\newtheorem{chypothesis}{假设}
+\newtheorem{cconjecture}{猜想}
+\newtheorem{cassumption}{假定}
+\newtheorem{cpostulate}{假定}
+\newtheorem{cconvention}{约定}
+\newtheorem{cproperty}{性质}
+\newtheorem{cpuzzle}{谜题}
+\newtheorem{cproblem}{问题}
+\newtheorem{csolution}{解答}
+\newtheorem{ccondition}{条件}
+\newtheorem{ccriterion}{标准}
+\newtheorem{calgorithm}{算法}
+\newtheorem{cconclusion}{结论}
+
+%-------------------------%
+% Definition %
+%-------------------------%
+
+\def\eqa{\,\smash{\stackrel{\raisebox{0.8ex}{$\scriptstyle+$}}{\smash=}}\,}
+\def\leqa{\,\smash{\stackrel{\raisebox{1ex}{$\scriptstyle\!\!\;+$}}{\smash\leq}}\,}
+\def\geqa{\,\smash{\stackrel{\raisebox{1ex}{$\scriptstyle+\!\!\;$}}{\smash\geq}}\,}
+\def\eqm{\,\smash{\stackrel{\raisebox{0.6ex}{$\scriptstyle\times$}}{\smash=}}\,}
+\def\leqm{\,\smash{\stackrel{\raisebox{1ex}{$\scriptstyle\!\!\;\times$}}{\smash\leq}}\,}
+\def\geqm{\,\smash{\stackrel{\raisebox{1ex}{$\scriptstyle\times\!\!\;$}}{\smash\geq}}\,}
+
+\def\slashedrightarrow{\relbar\joinrel\mapstochar\joinrel\rightarrow}
+
+\def\MapUp#1{\Big\Uparrow\rlap{$\vcenter{\hbox{$\scriptstyle#1$}}$}}
+\def\MapDown#1{\Big\Downarrow\rlap{$\vcenter{\hbox{$\scriptstyle#1$}}$}}
+
+\newcommand{\argmin}{\mathop{\arg\!\min}}
+\newcommand{\argmax}{\mathop{\arg\!\max}}
+\newcommand{\biject}{\rightarrowtail\hspace{-10.6pt}\twoheadrightarrow}
+
+\let\aechar\ae%change the name of \ae
+\renewcommand{\ae}{\text{\sl\aechar}}
+
+\newcommand{\with}{\,\&\,}
+\newcommand{\parr}{\,\rotatebox[origin=c]{180}{\&}\,}
+
+%%%%%%% bisimulation %%%%%%%%
+\newcommand{\bisim}{\mathrel{\mathchoice%
+		{\raisebox{.3ex}{$\,
+				\underline{\makebox[.7em]{$\leftrightarrow$}}\,$}}%
+		{\raisebox{.3ex}{$\,
+				\underline{\makebox[.7em]{$\leftrightarrow$}}\,$}}%
+		{\raisebox{.2ex}{$\,
+				\underline{\makebox[.5em]{\scriptsize$\leftrightarrow$}}\,$}}%
+		{\raisebox{.2ex}{$\,
+				\underline{\makebox[.5em]{\scriptsize$\leftrightarrow$}}\,$}}}}
+
+\DeclareRobustCommand*{\bcircle}{\raisebox{2.6pt}{\;\circle{5.5}\!}}
+
+%%%%%%%%%%%%%% 颜色设置 %%%%%%%%%%%%%%
+%好用的颜色: red,green,yellow; orange
+\definecolor{background}{RGB}{253,246,227}
+\definecolor{red}{RGB}{220,50,47}
+\definecolor{green}{RGB}{0,128,0}
+\definecolor{yellow}{RGB}{181,137,0}
+\definecolor{orange}{RGB}{203,75,22}
+\definecolor{pink}{RGB}{247,0,94}
+\definecolor{cyan}{RGB}{42,161,152}
+\definecolor{blue}{RGB}{38,139,210}
+\definecolor{lightgreen}{RGB}{199,237,204}
+%\pagecolor{background}
+%\color{white}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% T i t l e - P a g e %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\title{\bf\LARGE
+中南大学 \underline{2027}年 \underline{秋}季学期\\
+研究生 \underline{《哲学基础》}考试试卷\\
+{\large 考试时间 \underline{100}分钟 \qquad 考试形式: \underline{开}卷}\vspace{-2.8cm}}
+
+\author{}
+\date{}
+\allowdisplaybreaks
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+\maketitle
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{enumerate}
+ \item 如何看待由AI生成的艺术作品的美学价值? (30分)
+ \item 语词的意义能从纯粹的句法形式中涌现吗? (30分)
+ \item 想象一下, 你穿越成了亚里士多德, 携带者现代的科学方法和逻辑
+思维, 但被清除了所有的现代知识, 你会如何书写你的形而上学和
+自然哲学? (40分)
+\end{enumerate}
+
+
+\end{document}
