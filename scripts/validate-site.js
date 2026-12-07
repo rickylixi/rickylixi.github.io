@@ -13,12 +13,12 @@ function walk(dir) {
   }
 }
 
-function localTarget(raw) {
+function localTarget(raw, fromFile) {
   if (!raw || /^(?:[a-z][a-z0-9+.-]*:|#|\/\/)/i.test(raw)) return null;
   const pathname = raw.split(/[?#]/, 1)[0];
   if (!pathname) return null;
-  const relative = pathname.startsWith("/") ? pathname.slice(1) : pathname;
-  const direct = path.join(siteRoot, relative);
+  const baseDir = fromFile ? path.dirname(fromFile) : siteRoot;
+  const direct = path.resolve(baseDir, pathname.replace(/^\//, ""));
   if (fs.existsSync(direct)) return direct;
   return path.join(direct, "index.html");
 }
@@ -29,6 +29,8 @@ for (const file of htmlFiles) {
   const html = fs.readFileSync(file, "utf8");
   const label = path.relative(siteRoot, file);
   if (/^(?:google|yandex)[^/]*\.html$/i.test(label)) continue;
+  // Quarto alias pages are JS redirects, not authored content pages.
+  if (/<title>Redirect<\/title>/i.test(html)) continue;
   if (!/<html\b[^>]*\blang=["'][^"']+["']/i.test(html)) failures.push(`${label}: missing html lang`);
   if ((html.match(/<h1\b/gi) || []).length !== 1) failures.push(`${label}: expected exactly one h1`);
   if (!/<a\b[^>]*\bclass=["'][^"']*\bskip-link\b/i.test(html)) failures.push(`${label}: missing skip link`);
@@ -51,7 +53,7 @@ for (const file of htmlFiles) {
     if (/\btarget=["']_blank["']/i.test(attrs) && !/\brel=["'][^"']*\bnoopener\b/i.test(attrs)) failures.push(`${label}: target=_blank link lacks rel=noopener`);
   }
   for (const ref of html.matchAll(/\b(?:href|src)=["']([^"']+)["']/gi)) {
-    const target = localTarget(ref[1]);
+    const target = localTarget(ref[1], file);
     if (target && !fs.existsSync(target)) failures.push(`${label}: missing local asset ${ref[1]}`);
   }
 }

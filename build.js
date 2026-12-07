@@ -52,7 +52,7 @@ function collectContentFiles(rootDir) {
         continue;
       }
       if (!entry.isFile()) continue;
-      if (!/\.(html|js|md)$/i.test(entry.name)) continue;
+      if (!/\.(html|js|md|qmd)$/i.test(entry.name)) continue;
       files.push(full);
     }
   }
@@ -213,6 +213,17 @@ function writeManifest(manifest) {
   fs.writeFileSync(DATA_MANIFEST_PATH, data);
 }
 
+function writeServiceWorker(manifest) {
+  const templatePath = path.join(ROOT, "sw.template.txt");
+  if (!fs.existsSync(templatePath)) {
+    throw new Error("sw.template.txt 缺失，无法生成 sw.js");
+  }
+  const template = fs.readFileSync(templatePath, "utf8");
+  const output = template.replace("__ASSET_MANIFEST__", JSON.stringify(manifest, null, 2));
+  fs.writeFileSync(path.join(ROOT, "sw.js"), output);
+  console.log("✓ Service Worker 输出: sw.js");
+}
+
 async function build() {
   console.log("开始构建网站...");
   const styles = await buildStyles();
@@ -225,7 +236,6 @@ async function build() {
   const filesToHash = [
     path.join(ROOT, "assets", "js", "visitor-counter.js"),
     path.join(ROOT, "assets", "js", "theme.js"),
-    path.join(ROOT, "assets", "js", "privacy-consent.js"),
     path.join(ROOT, "javascripts", "accordion.js"),
     path.join(ROOT, "sw.js")
   ];
@@ -244,6 +254,7 @@ async function build() {
   };
 
   writeManifest(manifest);
+  writeServiceWorker(manifest);
   console.log("构建完成！");
 }
 

@@ -4,6 +4,8 @@
   "description": "Xi's Website.",
   "scripts": {
     "build": "node build.js",
+    "render": "quarto render",
+    "preview": "quarto preview",
     "test": "node scripts/check-javascript.js",
     "validate:site": "node scripts/validate-site.js _site",
     "audit:dependencies": "npm audit --audit-level=high"
@@ -20,6 +22,7 @@
   },
   "homepage": "https://github.com/rickylixi/rickylixi.github.io#readme",
   "devDependencies": {
+    "js-yaml": "^5.5.1",
     "lightningcss": "^1.33.0",
     "minimist": "^1.2.8",
     "purgecss": "^9.1.0",

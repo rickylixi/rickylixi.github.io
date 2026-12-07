@@ -1,0 +1,53 @@
+project:
+  type: website
+  output-dir: _site
+  resources:
+    - image/**
+    - research/**
+    - teaching/**
+    - assets/**
+    - javascripts/**
+    - stylesheets/**
+    - _generated/**
+    - manifest.json
+    - sw.js
+    - robots.txt
+    - favicon.ico
+    - 404.html
+    - offline.html
+    - google39aaf1b852e972c8.html
+    - yandex_1c34ea3d45b3678b.html
+    - BingSiteAuth.xml
+  pre-render:
+    - node scripts/generate-content.js
+    - node build.js
+  post-render:
+    - node scripts/clean-output.js
+
+website:
+  title: "李熙 | Xi Li"
+  description: "Associate Professor of Logic at Central South University. Research in Kolmogorov Complexity, Solomonoff Induction, Causal Inference, Rational Decision Theory, and AI Philosophy."
+  site-url: "https://rickylixi.github.io"
+  favicon: "/image/x-logo-32.png"
+  navbar: false
+  bread-crumbs: false
+  search: false
+
+format:
+  html:
+    minimal: true
+    theme: none
+    title-block-style: none
+    template-partials:
+      - includes/title-block.html
+    css:
+      - stylesheets/styles.min.css
+      - stylesheets/quarto.css
+    html-math-method: mathjax
+    code-copy: false
+    include-in-header:
+      - includes/head.html
+    include-before-body:
+      - includes/header.html
+    include-after-body:
+      - includes/footer.html

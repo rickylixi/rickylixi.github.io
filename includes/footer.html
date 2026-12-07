@@ -1,0 +1,76 @@
+  </section>
+
+  <footer>
+    <p>&copy; <span id="year">2026</span> Xi Li <span class="footer-sep">|</span> <span id="visitor-badge" class="visitor-badge" hidden>👀 <span id="visitor-count" class="visitor-count" data-slug="site-total">...</span></span></p>
+  </footer>
+</div>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  (function () {
+    var path = location.pathname;
+    if (path === '/' || path === '/index.html') return;
+    var main = document.getElementById('main-content');
+    if (!main) return;
+    var title = document.title.split('–')[0].trim() || 'Page';
+    var nav = document.createElement('nav');
+    nav.setAttribute('aria-label', 'Breadcrumb');
+    nav.className = 'breadcrumb';
+    nav.innerHTML = '<ol class="breadcrumb-list" itemscope itemtype="https://schema.org/BreadcrumbList">' +
+      '<li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">' +
+      '<a itemprop="item" href="/"><span itemprop="name">Home</span></a>' +
+      '<meta itemprop="position" content="1" /><span class="breadcrumb-sep">›</span></li>' +
+      '<li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" aria-current="page">' +
+      '<span itemprop="name">' + title.replace(/</g, '&lt;') + '</span>' +
+      '<meta itemprop="position" content="2" /></li></ol>';
+    main.prepend(nav);
+  })();
+
+  (function () {
+    var path = location.pathname;
+    var links = document.querySelectorAll('#site-nav a');
+    links.forEach(function (a) {
+      var href = new URL(a.href).pathname;
+      var active = path === href ||
+        (href === '/posts/' && path.indexOf('/posts/') === 0) ||
+        (href === '/research.html' && path === '/research');
+      if (active) a.classList.add('active');
+    });
+  })();
+</script>
+
+<script id="supabase-config" type="application/json">
+  {"supabaseUrl":"https://dtiivkyoieucoqkivfha.supabase.co","supabaseAnonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR0aWl2a3lvaWV1Y29xa2l2ZmhhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjU3MjAzMjAsImV4cCI6MjA4MTI5NjMyMH0.KbmvXU1aUft7adEAhVNPEDp8dVdY-4QwkrK8vHyLfII"}
+</script>
+
+<script>
+  if ('serviceWorker' in navigator && !['localhost', '127.0.0.1', '::1'].includes(window.location.hostname)) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('/sw.js');
+    });
+  }
+</script>
+
+<script src="/javascripts/accordion.js" defer></script>
+<script src="/assets/js/theme.js" defer></script>
+<script src="/assets/js/visitor-counter.js" defer></script>
+
+<script>
+  (function () {
+    if (!document.querySelector('text/tikz')) return;
+    var fonts = document.createElement('link');
+    fonts.rel = 'stylesheet';
+    fonts.href = 'https://tikzjax.com/v1/fonts.css';
+    document.head.appendChild(fonts);
+    var script = document.createElement('script');
+    script.src = 'https://tikzjax.com/v1/tikzjax.js';
+    script.async = true;
+    script.onload = function () {
+      if (typeof window.onload === 'function') {
+        try { Promise.resolve(window.onload()).catch(function () {}); } catch (e) {}
+      }
+    };
+    document.head.appendChild(script);
+  })();
+</script>

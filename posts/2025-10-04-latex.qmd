@@ -1,12 +1,13 @@
 ---
-layout: post
-title:  "How to use LaTeX in Jekyll Blogs?"
-date:   2025-10-04 16:12:00 +0800
-tags: [LaTeX, MathJax, Mathematical Typesetting, Equations, Jekyll]
+title: "How to use LaTeX in Jekyll Blogs?"
+date: 2025-10-04
 description: "Complete guide to using LaTeX and MathJax for mathematical typesetting in Jekyll blogs. Learn how to write equations, formulas, and mathematical notation with examples."
-math: true
-tikz: true
+categories: [LaTeX, MathJax, Mathematical Typesetting, Equations, Jekyll]
+aliases:
+  - /blog/2025/10/04/latex.html
 ---
+
+<h1 class="post-title">How to use LaTeX in Jekyll Blogs?</h1>
 
 <div class="md-demo">
   <div class="md-demo-pane md-demo-source">

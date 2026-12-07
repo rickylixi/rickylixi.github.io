@@ -1,0 +1,59 @@
+---
+title: "Personal | Interests"
+description: "Personal interests, hobbies, and book recommendations by Xi Li. Includes favorite fiction works (Asimov, Ted Chiang, Orwell) and science books on Kolmogorov Complexity, Causality, and Universal AI."
+aliases:
+  - /personal.html
+---
+
+<picture id="portrait-toggle" data-current="ai-xi">
+  <source id="portrait-avif" type="image/avif" srcset="/image/optimized/ai-xi.avif">
+  <source id="portrait-webp" type="image/webp" srcset="/image/optimized/ai-xi.webp">
+  <img id="portrait-img" src="/image/ai-xi.jpg" alt="Portrait of Xi Li" loading="lazy" class="responsive-img" style="cursor: pointer;" title="Click to switch portrait" width="1023" height="1537" tabindex="0" role="button" aria-label="Click to switch portrait">
+</picture>
+
+```{=html}
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const picture = document.getElementById('portrait-toggle');
+    const avifSource = document.getElementById('portrait-avif');
+    const webpSource = document.getElementById('portrait-webp');
+    const img = document.getElementById('portrait-img');
+    if (!picture || !avifSource || !webpSource || !img) return;
+
+    const portraits = {
+      'ai-xi': { avif: '/image/optimized/ai-xi.avif', webp: '/image/optimized/ai-xi.webp', jpg: '/image/ai-xi.jpg' },
+      'ai-xili': { avif: '/image/optimized/ai-xili.avif', webp: '/image/optimized/ai-xili.webp', jpg: '/image/ai-xili.jpg' }
+    };
+
+    function togglePortrait() {
+      const current = picture.dataset.current === 'ai-xili' ? 'ai-xili' : 'ai-xi';
+      const next = current === 'ai-xi' ? 'ai-xili' : 'ai-xi';
+      picture.dataset.current = next;
+      avifSource.setAttribute('srcset', portraits[next].avif);
+      webpSource.setAttribute('srcset', portraits[next].webp);
+      img.setAttribute('src', portraits[next].jpg);
+    }
+
+    img.addEventListener('click', togglePortrait);
+    img.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); togglePortrait(); }
+    });
+  });
+</script>
+```
+
+# Personal
+
+## About me
+
+Outside of work, I love to unwind with a good book, listen to podcasts and old Cantonese songs, or stay active by playing ping-pong and swimming.
+
+**Email:** xieshenlixi [at] 163.com
+
+**WeChat:** rickyxili
+
+---
+
+## Some books I've read and highly recommend
+
+{{< include _generated/books.md >}}

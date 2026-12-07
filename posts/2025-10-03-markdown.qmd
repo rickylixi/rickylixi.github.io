@@ -1,11 +1,13 @@
 ---
-layout: post
-title:  "How to use Markdown in Jekyll Blogs?"
-date:   2025-10-03 16:12:00 +0800
-tags: [Markdown, Tutorial, Jekyll, GitHub Pages, Formatting]
+title: "How to use Markdown in Jekyll Blogs?"
+date: 2025-10-03
 description: "Learn how to use Markdown syntax with practical examples for headings, bold/italic text, code blocks, math formulas, and footnotes. Perfect for Jekyll blogs and GitHub Pages."
-math: true
+categories: [Markdown, Tutorial, Jekyll, GitHub Pages, Formatting]
+aliases:
+  - /blog/2025/10/03/markdown.html
 ---
+
+<h1 class="post-title">How to use Markdown in Jekyll Blogs?</h1>
 
 <div class="md-demo">
   <div class="md-demo-pane md-demo-source">
@@ -70,4 +72,4 @@ $$
 
 **这里插入一张图片**
 
-![x-logo](/image/x-logo.png)
+<img src="/image/x-logo.png" alt="x-logo" class="responsive-img">

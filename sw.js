@@ -1,6 +1,7 @@
----
----
-const ASSET_MANIFEST = {{ site.data['asset-manifest'] | jsonify }};
+const ASSET_MANIFEST = {
+  "styles": "/stylesheets/styles.min.css",
+  "hash": "6398616613"
+};
 const CACHE_VERSION = (ASSET_MANIFEST && ASSET_MANIFEST.hash) ? ASSET_MANIFEST.hash : 'v5';
 const STATIC_CACHE = `rickylixi-static-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `rickylixi-runtime-${CACHE_VERSION}`;
@@ -17,7 +18,6 @@ const CORE_STATIC_URLS = [
   '/',
   '/stylesheets/styles.min.css',
   '/assets/js/theme.js',
-  '/assets/js/privacy-consent.js',
   '/image/x-logo-192.png',
   '/manifest.json',
   '/offline.html',

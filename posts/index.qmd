@@ -1,0 +1,16 @@
+---
+title: "Xi's Blog"
+description: "Academic insights, research notes, and philosophical reflections on mathematics, logic, artificial intelligence, and computational theory"
+aliases:
+  - /blog/
+  - /blog/index.html
+listing:
+  contents: "20*.qmd"
+  type: default
+  sort: "date desc"
+  date-format: "YYYY-MM-DD"
+  page-size: 5
+  categories: false
+---
+
+<h1>Xi's Blog</h1>

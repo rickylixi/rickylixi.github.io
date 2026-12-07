@@ -1,10 +1,9 @@
----
-layout: default
-title: "Offline | Xi Li"
-description: "You are currently offline. Please check your internet connection."
-sitemap: false
----
-
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offline | Xi Li</title>
 <style>
 /* NOTE: offline.html is intentionally standalone — this small fallback palette
    mirrors :root/[data-theme] in stylesheets/styles.css, which is the single
@@ -113,6 +112,10 @@ sitemap: false
   font-weight: bold;
 }
 </style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<main id="main-content" tabindex="-1">
 
 <div class="offline-container">
   <div class="offline-icon">📡</div>
@@ -126,7 +129,7 @@ sitemap: false
     <button class="offline-btn" onclick="window.location.reload()">
       🔄 Try Again
     </button>
-    <a href="{{ '/' | relative_url }}" class="offline-btn offline-btn-secondary">
+    <a href="/" class="offline-btn offline-btn-secondary">
       🏠 Go to Homepage
     </a>
   </div>
@@ -149,3 +152,6 @@ window.addEventListener('online', function() {
   window.location.reload();
 });
 </script>
+</main>
+</body>
+</html>

@@ -1,51 +1,3 @@
----
-layout: default
-title: "Guestbook"
-description: "Leave a message for Xi Li. Read recent notes and greetings from visitors."
-permalink: "/guestbook.html"
-sitemap: true
-image: "/image/optimized/turing-machine1.avif"
----
-<article class="post">
-  <div class="post-header">
-    <h1 class="post-title">Guestbook</h1>
-  </div>
-
-  <div class="post-content">
-    <p>Welcome! Feel free to leave a message.</p>
-
-    <!-- Guestbook Form -->
-    <form id="gb-form" class="gb-form" novalidate>
-        <div class="gb-field">
-            <label for="gb-name">Name / Nickname</label>
-            <input type="text" id="gb-name" maxlength="50" placeholder="Anonymous" autocomplete="nickname">
-        </div>
-        <div class="gb-field">
-            <label for="gb-message">Message</label>
-            <textarea id="gb-message" rows="3" maxlength="500" placeholder="Say something nice..." required></textarea>
-            <small class="gb-char-count"><span id="gb-char-count">0</span>/500</small>
-        </div>
-        <div class="gb-honeypot" aria-hidden="true">
-          <label for="gb-website">Website</label>
-          <input type="text" id="gb-website" tabindex="-1" autocomplete="off">
-        </div>
-        <button id="gb-submit" type="submit" class="gb-submit-btn">Sign Guestbook</button>
-        <p id="gb-status" class="gb-status" role="status" aria-live="polite" hidden></p>
-    </form>
-
-    <!-- Messages List (loading text is inserted by JS so no-JS users
-         never see a misleading "Loading..." next to the noscript note) -->
-    <h2>Recent Messages</h2>
-    <div id="gb-messages">
-        <noscript>
-          <p>The guestbook requires JavaScript to load and post messages.</p>
-        </noscript>
-    </div>
-
-  </div>
-</article>
-
-<script>
 (function () {
   let supabaseConfig = null;
   const REQUEST_TIMEOUT_MS = 8000;
@@ -289,4 +241,3 @@ image: "/image/optimized/turing-machine1.avif"
     await loadMessages();
   });
 })();
-</script>

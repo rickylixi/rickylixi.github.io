@@ -1,0 +1,140 @@
+// Generate markdown partials from the legacy _data YAML files.
+// Keeps the data-driven authoring workflow without relying on Liquid.
+const fs = require("fs");
+const path = require("path");
+const yaml = require("js-yaml");
+
+const ROOT = path.join(__dirname, "..");
+const DATA_DIR = path.join(ROOT, "_data");
+const OUT_DIR = path.join(ROOT, "_generated");
+
+function load(name) {
+  return yaml.load(fs.readFileSync(path.join(DATA_DIR, name), "utf8"));
+}
+
+function write(name, content) {
+  fs.mkdirSync(OUT_DIR, { recursive: true });
+  fs.writeFileSync(path.join(OUT_DIR, name), content.trim() + "\n");
+  console.log("  ✓ _generated/" + name);
+}
+
+function linkList(items) {
+  return (items || [])
+    .map((item) => `- [${item.title}](${item.link})`)
+    .join("\n");
+}
+
+// --- publications -------------------------------------------------------
+const publications = load("publications.yml");
+const pubMarkdown = publications
+  .map((pub) => {
+    const issue = pub.issue ? ` (${pub.issue})` : "";
+    return `<article class="publication-entry">
+<p class="publication-meta no-margin"><a class="publication-link" href="${pub.link}">${pub.title}</a><br>
+<i>${pub.journal}</i>, ${pub.year}, ${pub.volume}${issue}: ${pub.pages}.</p>
+
+<div class="button-container publication-entry-button-container">
+
+<button class="accordion" type="button">Abstract</button>
+
+<div class="panel">
+
+${pub.abstract}
+
+</div>
+
+<button class="accordion" type="button">PDF Document</button>
+
+<div class="panel">
+
+[Download PDF](${pub.replication_link}){target="_blank" rel="noopener noreferrer"}
+
+</div>
+
+<button class="accordion" type="button">BibTeX citation</button>
+
+<div class="panel">
+
+\`\`\`text
+${pub.bibtex}
+\`\`\`
+
+</div>
+
+</div>
+
+</article>`;
+  })
+  .join("\n\n");
+write("publications.md", pubMarkdown);
+
+// --- teaching -----------------------------------------------------------
+const teaching = load("teaching.yml");
+const courseKeys = Object.keys(teaching).filter(
+  (key) => key !== "causality_reading_group" && key !== "prospective_students"
+);
+const courseSections = courseKeys.map((key) => {
+  const course = teaching[key];
+  const advanced = course.advanced_material
+    ? `\n[${course.advanced_material.text}](${course.advanced_material.link}){:class="advanced-material"}\n`
+    : "";
+  return `## ${course.title}\n\n${course.description}\n${advanced}\n${linkList(course.resources)}\n`;
+});
+
+const group = teaching.causality_reading_group;
+const groupSection = group
+  ? `
+## 因果读书会 / Causality Reading Group
+
+${(group.info || []).map((line) => `- ${line}`).join("\n")}
+
+### 主题 / Topics
+
+${linkList(group.topics)}
+
+### 相关网站 / Websites
+
+${linkList(group.websites)}
+
+### 参考书 / Books
+
+${group.books.intro}
+
+${group.books.list.map((item) => `- ${item}`).join("\n")}
+`
+  : "";
+
+const prospective = teaching.prospective_students;
+const prospectiveSection = prospective
+  ? `
+## ${prospective.title}
+
+${prospective.content}
+`
+  : "";
+
+write("teaching.md", [...courseSections, groupSection, prospectiveSection].join("\n"));
+
+// --- books --------------------------------------------------------------
+const books = load("books.yml");
+const bookSection = (title, list) =>
+  `## ${title}\n\n` +
+  list
+    .map((book) => {
+      const extra = book.extra_book
+        ? ` (also: [${book.extra_book.title}](${book.extra_book.link}))`
+        : "";
+      return `- [${book.title}](${book.link}) — ${book.author}${extra}`;
+    })
+    .join("\n");
+
+write(
+  "books.md",
+  [
+    bookSection("Fiction", books.fiction),
+    bookSection("Science", books.science),
+    bookSection("Popular", books.popular),
+  ].join("\n\n")
+);
+
+console.log("内容生成完成。");

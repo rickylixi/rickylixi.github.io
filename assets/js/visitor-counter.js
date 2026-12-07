@@ -327,11 +327,6 @@ async function initializeVisitorCounters() {
     document.getElementById("page-views"),
   ].filter(Boolean);
 
-  if (!window.sitePrivacy?.isOptionalServiceAllowed?.()) {
-    counters.forEach(handleCounterFailure);
-    return;
-  }
-
   if (!config) {
     debugWarn("Supabase config not found. Visitor counter disabled.");
     counters.forEach(handleCounterFailure);
