@@ -28,9 +28,13 @@ const failures = [];
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file, "utf8");
   const label = path.relative(siteRoot, file);
-  if (/^(?:google|yandex)[^/]*\.html$/i.test(label)) continue;
+  if (/^(?:google|yandex)[^/]*\.html$|^(?:404|offline)\.html$/i.test(label)) continue;
   // Quarto alias pages are JS redirects, not authored content pages.
   if (/<title>Redirect<\/title>/i.test(html)) continue;
+  if (!/<meta\b[^>]*\bname=["']description["'][^>]*\bcontent=["'][^"']+["']/i.test(html)) failures.push(`${label}: missing meta description`);
+  if (!/<link\b[^>]*\brel=["']canonical["']/i.test(html)) failures.push(`${label}: missing canonical URL`);
+  if (!/<meta\b[^>]*\bproperty=["']og:title["']/i.test(html)) failures.push(`${label}: missing Open Graph title`);
+  if (!/<meta\b[^>]*\bname=["']twitter:card["']/i.test(html)) failures.push(`${label}: missing Twitter card metadata`);
   if (!/<html\b[^>]*\blang=["'][^"']+["']/i.test(html)) failures.push(`${label}: missing html lang`);
   if ((html.match(/<h1\b/gi) || []).length !== 1) failures.push(`${label}: expected exactly one h1`);
   if (!/<a\b[^>]*\bclass=["'][^"']*\bskip-link\b/i.test(html)) failures.push(`${label}: missing skip link`);

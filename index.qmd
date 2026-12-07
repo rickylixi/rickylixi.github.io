@@ -1,6 +1,9 @@
 ---
 title: "Xi's Homepage"
 description: "Xi Li (李熙) is an Associate Professor of Logic at Central South University, specializing in Kolmogorov Complexity, Solomonoff Induction, Universal Reinforcement Learning, Causal Inference, and Philosophy of Artificial Intelligence. PhD from Peking University."
+author: "Xi Li"
+image: /image/optimized/ai-xi.avif
+image-alt: "Portrait of Xi Li"
 ---
 
 <h1 class="sr-only">李熙 | Xi Li</h1>
@@ -8,35 +11,57 @@ description: "Xi Li (李熙) is an Associate Professor of Logic at Central South
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "李熙",
-  "givenName": "熙",
-  "familyName": "李",
-  "alternateName": "Xi Li",
-  "description": "Associate Professor of Logic at Central South University. Research in Kolmogorov Complexity, Solomonoff Induction, Causal Inference, and Philosophy of AI.",
-  "jobTitle": "Associate Professor of Logic",
-  "honorificPrefix": "Dr.",
-  "email": "xieshenlixi@163.com",
-  "affiliation": {
-    "@type": "CollegeOrUniversity",
-    "name": "Central South University",
-    "alternateName": "中南大学",
-    "url": "https://www.csu.edu.cn/",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Changsha",
-      "addressRegion": "Hunan",
-      "addressCountry": "CN"
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://rickylixi.github.io/#website",
+      "url": "https://rickylixi.github.io/",
+      "name": "李熙 | Xi Li",
+      "description": "Academic website of Xi Li on logic, algorithmic information theory, causal inference, and philosophy of artificial intelligence.",
+      "inLanguage": ["en", "zh-Hans"],
+      "publisher": { "@id": "https://rickylixi.github.io/#person" }
     },
-    "department": { "@type": "Organization", "name": "Department of Philosophy", "alternateName": "哲学系" }
-  },
-  "alumniOf": { "@type": "CollegeOrUniversity", "name": "Peking University", "alternateName": "北京大学", "url": "https://www.pku.edu.cn/" },
-  "url": "https://rickylixi.github.io/",
-  "image": "https://rickylixi.github.io/image/optimized/ai-xi.avif",
-  "sameAs": ["https://github.com/rickylixi", "https://x.com/rickylixi", "https://www.zhihu.com/people/pkulixi"],
-  "knowsAbout": ["Logic", "Philosophy of Artificial Intelligence", "Causal Inference", "Game Theory", "Kolmogorov Complexity", "Solomonoff Induction", "Universal Reinforcement Learning", "Rational Decision Theory"],
-  "worksFor": { "@type": "CollegeOrUniversity", "name": "Central South University", "alternateName": "中南大学" },
-  "hasOccupation": { "@type": "Occupation", "name": "Associate Professor", "occupationalCategory": "25-1199.00", "educationRequirements": "PhD in Logic" }
+    {
+      "@type": "ProfilePage",
+      "@id": "https://rickylixi.github.io/#profilepage",
+      "url": "https://rickylixi.github.io/",
+      "name": "Xi Li (李熙)",
+      "isPartOf": { "@id": "https://rickylixi.github.io/#website" },
+      "mainEntity": { "@id": "https://rickylixi.github.io/#person" },
+      "about": { "@id": "https://rickylixi.github.io/#person" },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://rickylixi.github.io/#person",
+      "name": "李熙",
+      "givenName": "熙",
+      "familyName": "李",
+      "alternateName": "Xi Li",
+      "description": "Associate Professor of Logic at Central South University. Research in Kolmogorov Complexity, Solomonoff Induction, Causal Inference, and Philosophy of AI.",
+      "jobTitle": "Associate Professor of Logic",
+      "honorificPrefix": "Dr.",
+      "email": "mailto:xieshenlixi@163.com",
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "Central South University",
+        "alternateName": "中南大学",
+        "url": "https://www.csu.edu.cn/",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Changsha",
+          "addressRegion": "Hunan",
+          "addressCountry": "CN"
+        },
+        "department": { "@type": "Organization", "name": "Department of Philosophy", "alternateName": "哲学系" }
+      },
+      "alumniOf": { "@type": "CollegeOrUniversity", "name": "Peking University", "alternateName": "北京大学", "url": "https://www.pku.edu.cn/" },
+      "url": "https://rickylixi.github.io/",
+      "image": "https://rickylixi.github.io/image/optimized/ai-xi.avif",
+      "sameAs": ["https://github.com/rickylixi", "https://x.com/rickylixi", "https://www.zhihu.com/people/pkulixi"],
+      "knowsAbout": ["Logic", "Philosophy of Artificial Intelligence", "Causal Inference", "Game Theory", "Kolmogorov Complexity", "Solomonoff Induction", "Universal Reinforcement Learning", "Rational Decision Theory"]
+    }
+  ]
 }
 </script>
 

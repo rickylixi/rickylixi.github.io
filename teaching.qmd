@@ -1,6 +1,9 @@
 ---
 title: "Teaching"
 description: "Courses, lecture notes, slides and reading materials taught by Xi Li at Central South University: logic, philosophy of AI, game theory, causality."
+author: "Xi Li"
+image: /image/optimized/ai-xi.avif
+image-alt: "Portrait of Xi Li"
 ---
 
 # Teaching

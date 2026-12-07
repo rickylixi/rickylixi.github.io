@@ -1,6 +1,9 @@
 ---
 title: "Research | Publications"
 description: "Academic publications and research by Xi Li on Kolmogorov Complexity, Solomonoff Induction, Universal Artificial Intelligence, Causal Inference, and Philosophy of AI. Includes peer-reviewed articles and funded research projects."
+author: "Xi Li"
+image: /image/optimized/turing-machine1.avif
+image-alt: "Turing machine illustration"
 ---
 
 # Publications

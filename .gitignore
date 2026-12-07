@@ -2,11 +2,16 @@
 _site/
 node_modules/
 stylesheets/dist/
-# _generated/*.md must stay tracked: Quarto resolves {{< include >}} before pre-render.
+
+# Generated or editor-specific local files
+.workbuddy-ai/
 .workbuddy/
 .vscode/
 .tooling-tmp/
 .playwright-cli/
+output/
+
+.quarto/
+**/*.quarto_ipynb
 
 /.quarto/
-**/*.quarto_ipynb

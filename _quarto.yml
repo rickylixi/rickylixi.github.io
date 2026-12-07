@@ -30,6 +30,7 @@ website:
   title: "李熙 | Xi Li"
   description: "Associate Professor of Logic at Central South University. Research in Kolmogorov Complexity, Solomonoff Induction, Causal Inference, Rational Decision Theory, and AI Philosophy."
   site-url: "https://rickylixi.github.io"
+  favicon: /image/x-logo-32.png
   navbar: false
   bread-crumbs: false
   search: false
@@ -39,6 +40,10 @@ format:
     minimal: true
     theme: none
     title-block-style: none
+    canonical-url: true
+    open-graph: true
+    twitter-card:
+      card-style: summary_large_image
     template-partials:
       - includes/title-block.html
     css:

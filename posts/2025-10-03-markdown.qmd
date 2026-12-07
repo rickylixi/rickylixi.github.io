@@ -8,6 +8,13 @@ aliases:
 format:
   html:
     include-after-body: ../includes/giscus.html
+author: "Xi Li"
+image: /image/optimized/turing-machine1.avif
+image-alt: "Turing machine illustration"
+citation_author: "Xi Li"
+citation_title: "How to write Markdown in this blog"
+citation_publication_date: "2025-10-03"
+citation_online_date: "2025-10-03"
 ---
 
 <h1>How to write Markdown in this blog</h1>

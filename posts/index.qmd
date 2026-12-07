@@ -4,6 +4,9 @@ description: "Academic insights, research notes, and philosophical reflections o
 aliases:
   - /blog/
   - /blog/index.html
+author: "Xi Li"
+image: /image/optimized/turing-machine1.avif
+image-alt: "Turing machine illustration"
 ---
 
 <h1>Xi's Blog</h1>

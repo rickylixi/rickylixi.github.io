@@ -8,6 +8,13 @@ aliases:
 format:
   html:
     include-after-body: ../includes/giscus.html
+author: "Xi Li"
+image: /image/optimized/ai-xi.avif
+image-alt: "Portrait of Xi Li"
+citation_author: "Xi Li"
+citation_title: "Leibniz Quotes - Philosophy, Mathematics and Science"
+citation_publication_date: "2025-10-08"
+citation_online_date: "2025-10-08"
 ---
 
 <h1>Leibniz Quotes - Philosophy, Mathematics and Science</h1>
@@ -944,7 +951,7 @@ $$
 > whole universe of bodies."
 >
 > "There is no precise and fixed shape in bodies, because of the actual
-division of the parts to infinity. 
+> division of the parts to infinity. 
 
 <figure class="annotated-line" role="img" aria-label="Annotated line with points A, B, C">
     <div class="line" aria-hidden="true"></div>
@@ -1637,6 +1644,7 @@ division of the parts to infinity.
 > artificial argument."
 >
 
+
 > "Men are never more ingenious than in games."
 >
 > "Games of chance serve especially in the estimation of probabilities."
@@ -1989,6 +1997,37 @@ division of the parts to infinity.
     strenuous and does not faint; for all enquiry and all learning is
     but recollection."
 
+    "He was good, and the good can never have any jealousy of anything.
+    And being free from jealousy, he desired that all things should be
+    as like himself as they could be. This is in the truest sense the
+    origin of creation and of the world, as we shall do well in
+    believing on the testimony of wise men: God desired that all things
+    should be good and nothing bad, so far as this was attainable.
+    Wherefore also finding the whole visible sphere not at rest, but
+    moving in an irregular and disorderly fashion, out of disorder he
+    brought order, considering that this was in every way better than
+    the other. Now the deeds of the best could never be or have been
+    other than the fairest; and the creator, reflecting on the things
+    which are by nature visible, found that no unintelligent creature
+    taken as a whole was fairer than the intelligent taken as a whole;
+    and that intelligence could not be present in anything which was
+    devoid of soul. For which reason, when he was framing the universe,
+    he put intelligence in soul, and soul in body, that he might be the
+    creator of a work which was by nature fairest and best. Wherefore,
+    using the language of probability, we may say that the world became
+    a living creature truly endowed with soul and intelligence by the
+    providence of God."
+
+    "The soul, then, as being immortal, and having been born again many
+    times, and having seen all things that exist, whether in this world
+    or in the world below, has knowledge of them all; and it is no
+    wonder that she should be able to call to remembrance all that she
+    ever knew about virtue, and about everything; for as all nature is
+    akin, and the soul has learned all things; there is no difficulty
+    in her eliciting or as men say learning, out of a single
+    recollection all the rest, if a man is strenuous and does not
+    faint; for all enquiry and all learning is but recollection."
+    
 [^4]: Richard Feynman: "Is it true that the particle doesn't just 'take
     the right path' but that it looks at all the other possible
     trajectories? ... The miracle of it all is, of course, that it does
