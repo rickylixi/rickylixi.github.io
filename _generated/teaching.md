@@ -1,8 +1,17 @@
+## Teaching Experience
+
+- [哲学论文写作指南](/teaching/template.pdf){target="_blank" rel="noopener noreferrer"}
+- [LaTeX](https://www.logicmatters.net/latex-for-logicians/){target="_blank" rel="noopener noreferrer"}
+- [An Article Template](/teaching/latex-article.tex){target="_blank" rel="noopener noreferrer"}
+- [A Beamer Template](/teaching/latex-beamer.tex){target="_blank" rel="noopener noreferrer"}
+
+---
+
 ## Logic
 
 Undergraduate course on Elementary Logic
 
-[Advanced Lecture Notes](/teaching/s-logic.pdf){:class="advanced-material"}
+[Advanced Lecture Notes](/teaching/s-logic.pdf){.advanced-material}
 
 - [Textbook](https://builds.openlogicproject.org/)
 - [Slides](/teaching/s-logic-intro.pdf)
@@ -13,7 +22,7 @@ Undergraduate course on Elementary Logic
 
 Graduate course on Universal Induction and Causal Inference
 
-[Advanced Lecture Notes](/teaching/s-uai.pdf){:class="advanced-material"}
+[Advanced Lecture Notes](/teaching/s-uai.pdf){.advanced-material}
 
 - [Textbook](https://www.hutter1.net/publ/uaibook2.pdf)
 - [Slides](/teaching/s-uai-intro.pdf)

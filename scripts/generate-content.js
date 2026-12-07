@@ -76,7 +76,7 @@ const courseKeys = Object.keys(teaching).filter(
 const courseSections = courseKeys.map((key) => {
   const course = teaching[key];
   const advanced = course.advanced_material
-    ? `\n[${course.advanced_material.text}](${course.advanced_material.link}){:class="advanced-material"}\n`
+    ? `\n[${course.advanced_material.text}](${course.advanced_material.link}){.advanced-material}\n`
     : "";
   return `## ${course.title}\n\n${course.description}\n${advanced}\n${linkList(course.resources)}\n`;
 });
@@ -113,7 +113,20 @@ ${prospective.content}
 `
   : "";
 
-write("teaching.md", [...courseSections, groupSection, prospectiveSection].join("\n"));
+// The LaTeX tutorial block lived directly in the old teaching.html, not in
+// the YAML data, so it has to be carried over explicitly.
+const teachingIntro = `
+## Teaching Experience
+
+- [哲学论文写作指南](/teaching/template.pdf){target="_blank" rel="noopener noreferrer"}
+- [LaTeX](https://www.logicmatters.net/latex-for-logicians/){target="_blank" rel="noopener noreferrer"}
+- [An Article Template](/teaching/latex-article.tex){target="_blank" rel="noopener noreferrer"}
+- [A Beamer Template](/teaching/latex-beamer.tex){target="_blank" rel="noopener noreferrer"}
+
+---
+`;
+
+write("teaching.md", [teachingIntro, ...courseSections, groupSection, prospectiveSection].join("\n"));
 
 // --- books --------------------------------------------------------------
 const books = load("books.yml");

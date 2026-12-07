@@ -8,6 +8,7 @@ aliases:
 ---
 
 <h1 class="post-title">How to use LaTeX in Jekyll Blogs?</h1>
+<p class="post-meta"><small>October 04, 2025</small><span id="page-views-wrapper" hidden> • <small id="page-views">Loading views...</small></span></p>
 
 <div class="md-demo">
   <div class="md-demo-pane md-demo-source">

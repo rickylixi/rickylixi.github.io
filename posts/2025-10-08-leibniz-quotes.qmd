@@ -8,6 +8,7 @@ aliases:
 ---
 
 <h1 class="post-title">Leibniz Quotes - Philosophy, Mathematics and Science</h1>
+<p class="post-meta"><small>October 08, 2025</small><span id="page-views-wrapper" hidden> • <small id="page-views">Loading views...</small></span></p>
 
 >
 > ***Principles of Metaphysical Certainty***

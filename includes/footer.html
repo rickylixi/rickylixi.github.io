@@ -58,19 +58,33 @@
 
 <script>
   (function () {
-    if (!document.querySelector('text/tikz')) return;
-    var fonts = document.createElement('link');
-    fonts.rel = 'stylesheet';
-    fonts.href = 'https://tikzjax.com/v1/fonts.css';
-    document.head.appendChild(fonts);
-    var script = document.createElement('script');
-    script.src = 'https://tikzjax.com/v1/tikzjax.js';
-    script.async = true;
-    script.onload = function () {
-      if (typeof window.onload === 'function') {
-        try { Promise.resolve(window.onload()).catch(function () {}); } catch (e) {}
+    if (!document.querySelector('script[type="text/tikz"]')) return;
+
+    function loadTikzJax() {
+      var fonts = document.createElement('link');
+      fonts.rel = 'stylesheet';
+      fonts.href = 'https://tikzjax.com/v1/fonts.css';
+      document.head.appendChild(fonts);
+
+      var script = document.createElement('script');
+      script.src = 'https://tikzjax.com/v1/tikzjax.js';
+      script.async = true;
+      script.onload = function () {
+        // TikZJax renders every script[type="text/tikz"] from a window.onload
+        // handler. We inject after load, so invoke it directly (it is idempotent).
+        if (typeof window.onload === 'function') {
+          try { Promise.resolve(window.onload()).catch(function () {}); } catch (e) {}
+        }
+      };
+      document.head.appendChild(script);
+    }
+
+    window.addEventListener('load', function () {
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(loadTikzJax, { timeout: 2500 });
+      } else {
+        setTimeout(loadTikzJax, 1200);
       }
-    };
-    document.head.appendChild(script);
+    });
   })();
 </script>
