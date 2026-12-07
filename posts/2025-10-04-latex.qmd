@@ -1,8 +1,8 @@
 ---
-title: "How to use LaTeX in Jekyll Blogs?"
+title: "How to write LaTeX in this blog"
 date: 2025-10-04
-description: "Complete guide to using LaTeX and MathJax for mathematical typesetting in Jekyll blogs. Learn how to write equations, formulas, and mathematical notation with examples."
-categories: [LaTeX, MathJax, Mathematical Typesetting, Equations, Jekyll]
+description: "Complete guide to using LaTeX and MathJax for mathematical typesetting in this blog. Learn how to write equations, formulas, and mathematical notation with examples."
+categories: [LaTeX, MathJax, Mathematical Typesetting, Equations, Writing]
 aliases:
   - /blog/2025/10/04/latex.html
 format:
@@ -10,7 +10,7 @@ format:
     include-after-body: ../includes/giscus.md
 ---
 
-<h1 class="post-title">How to use LaTeX in Jekyll Blogs?</h1>
+<h1 class="post-title">How to write LaTeX in this blog</h1>
 <p class="post-meta"><small>October 04, 2025</small><span id="page-views-wrapper" hidden> • <small id="page-views">Loading views...</small></span></p>
 
 ```{=html}
