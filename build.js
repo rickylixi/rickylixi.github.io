@@ -126,6 +126,10 @@ async function purgeUnusedCSS(css) {
         // Blog figures & annotated elements
         /^annotated-line/,
         /^marker/,
+        // MathJax writes these into the DOM at runtime, so they never appear
+        // in the content scan — PurgeCSS would drop the display-math overflow
+        // rule and let wide equations break the mobile layout again.
+        /^mjx-/,
       ],
       deep: [],
       greedy: [

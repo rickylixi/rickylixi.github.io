@@ -168,6 +168,12 @@ body {
 
 section {
   max-width: var(--content-max-width);
+  /* .wrapper is a grid; a grid item defaults to min-width: auto, i.e. its
+     min-content width. Wide math (see the mjx-container rule below) would then
+     stretch the track — and the whole page — past the viewport on small
+     screens. Allowing the item to shrink keeps the track at the viewport
+     width instead. */
+  min-width: 0;
 }
 
 /* Typography */
@@ -377,6 +383,17 @@ pre code {
   background-color: transparent;
   padding: 0;
   color: inherit;
+}
+
+/* Display math wider than the column scrolls inside its own box, exactly like
+   `pre` above — otherwise the equation overflows the page and makes the whole
+   site scroll sideways on phones. This and `section { min-width: 0 }` only
+   work together; neither fixes the overflow alone.
+   NOTE: MathJax writes the `display` attribute at runtime, so build.js must
+   safelist /^mjx-/ or PurgeCSS drops this rule. */
+mjx-container[display="true"] {
+  overflow-x: auto;
+  overflow-y: hidden;
 }
 
 /* Markdown syntax demo: raw source and rendered result side by side.
