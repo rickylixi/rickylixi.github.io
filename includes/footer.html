@@ -28,13 +28,12 @@
   })();
 
   (function () {
-    var path = location.pathname;
+    var normPath = location.pathname.replace(/\.html$/, '');
     var links = document.querySelectorAll('#site-nav a');
     links.forEach(function (a) {
       var href = new URL(a.href).pathname;
-      var active = path === href ||
-        (href === '/posts/' && path.indexOf('/posts/') === 0) ||
-        (href === '/research.html' && path === '/research');
+      var active = normPath === href.replace(/\.html$/, '') ||
+        (href === '/posts/' && location.pathname.indexOf('/posts/') === 0);
       if (active) a.classList.add('active');
     });
   })();

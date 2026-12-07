@@ -214,8 +214,9 @@ async function build() {
   const filesToHash = [
     path.join(ROOT, "assets", "js", "visitor-counter.js"),
     path.join(ROOT, "assets", "js", "theme.js"),
+    path.join(ROOT, "assets", "js", "guestbook.js"),
     path.join(ROOT, "javascripts", "accordion.js"),
-    path.join(ROOT, "sw.js")
+    path.join(ROOT, "sw.template.txt")
   ];
   
   filesToHash.forEach(file => {

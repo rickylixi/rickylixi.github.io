@@ -1,6 +1,9 @@
 project:
   type: website
   output-dir: _site
+  render:
+    - "*.qmd"
+    - "posts/*.qmd"
   resources:
     - image/**
     - research/**
@@ -8,7 +11,6 @@ project:
     - assets/**
     - javascripts/**
     - stylesheets/**
-    - _generated/**
     - manifest.json
     - sw.js
     - robots.txt
@@ -28,7 +30,6 @@ website:
   title: "李熙 | Xi Li"
   description: "Associate Professor of Logic at Central South University. Research in Kolmogorov Complexity, Solomonoff Induction, Causal Inference, Rational Decision Theory, and AI Philosophy."
   site-url: "https://rickylixi.github.io"
-  favicon: "/image/x-logo-32.png"
   navbar: false
   bread-crumbs: false
   search: false
