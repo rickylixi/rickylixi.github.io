@@ -396,6 +396,27 @@ mjx-container[display="true"] {
   overflow-y: hidden;
 }
 
+/* TikZJax swaps each <script type="text/tikz"> for
+     <div style="display: flex; width: 323.603pt; height: 123.247pt">
+       <div class="page" style="position: relative; width: 100%; height: 0pt">
+         <svg width="323.6028pt" …>
+   i.e. it writes the diagram's natural size in points into inline styles
+   (323.6pt ≈ 431px). A phone's text column is only ~320px wide, and the
+   diagram's own markup carries no class, so nothing capped it: the picture ran
+   past the right edge and dragged the whole page sideways.
+   `max-width` outranks both an inline `width` and the SVG's `width`
+   presentation attribute, so capping the wrapper and the drawing fits them to
+   the column. The SVG has no preserveAspectRatio, i.e. the default
+   `xMidYMid meet`, so a narrower box scales the picture down instead of
+   distorting it. Nothing is capped on desktop, where the column is wider than
+   the diagram.
+   NOTE: this only works on browsers with :has() (Safari 15.4+, Chrome 105+);
+   elsewhere the selector is dropped and the diagram is merely cut off again. */
+section > div:has(svg),
+section > div:has(svg) svg {
+  max-width: 100%;
+}
+
 /* Markdown syntax demo: raw source and rendered result side by side.
    The rendered side uses styled divs, NOT real h1-h6 — otherwise a tutorial
    page demonstrating heading syntax pollutes its own document outline with a
