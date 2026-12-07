@@ -21,9 +21,17 @@ function write(name, content) {
 const newTab = '{target="_blank" rel="noopener noreferrer"}';
 
 function mdLink(title, href, className) {
-  const attrs = className
-    ? `{.${className} target="_blank" rel="noopener noreferrer"}`
-    : newTab;
+  let isInternal = false;
+  try {
+    const url = new URL(href, "https://rickylixi.github.io");
+    isInternal = url.origin === "https://rickylixi.github.io";
+  } catch (_) {}
+
+  const isPdf = /\.pdf$/i.test(href.split(/[?#]/, 1)[0]);
+  const shouldOpenNewTab = !isInternal || isPdf;
+  const attrs = shouldOpenNewTab
+    ? (className ? `{.${className} target="_blank" rel="noopener noreferrer"}` : newTab)
+    : (className ? `{.${className}}` : "");
   return `[${title}](${href})${attrs}`;
 }
 
@@ -133,8 +141,8 @@ const teachingIntro = `
 
 - [哲学论文写作指南](/teaching/template.pdf){target="_blank" rel="noopener noreferrer"}
 - [LaTeX](https://www.logicmatters.net/latex-for-logicians/){target="_blank" rel="noopener noreferrer"}
-- [An Article Template](/teaching/latex-article.tex){target="_blank" rel="noopener noreferrer"}
-- [A Beamer Template](/teaching/latex-beamer.tex){target="_blank" rel="noopener noreferrer"}
+- [An Article Template](/teaching/latex-article.tex)
+- [A Beamer Template](/teaching/latex-beamer.tex)
 
 ---
 `;

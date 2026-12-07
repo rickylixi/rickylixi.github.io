@@ -2,8 +2,8 @@
 
 - [哲学论文写作指南](/teaching/template.pdf){target="_blank" rel="noopener noreferrer"}
 - [LaTeX](https://www.logicmatters.net/latex-for-logicians/){target="_blank" rel="noopener noreferrer"}
-- [An Article Template](/teaching/latex-article.tex){target="_blank" rel="noopener noreferrer"}
-- [A Beamer Template](/teaching/latex-beamer.tex){target="_blank" rel="noopener noreferrer"}
+- [An Article Template](/teaching/latex-article.tex)
+- [A Beamer Template](/teaching/latex-beamer.tex)
 
 ---
 
