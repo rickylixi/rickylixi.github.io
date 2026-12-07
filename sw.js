@@ -1,6 +1,6 @@
 const ASSET_MANIFEST = {
   "styles": "/stylesheets/styles.min.css",
-  "hash": "9714baaf51"
+  "hash": "96ee0948c4"
 };
 const CACHE_VERSION = (ASSET_MANIFEST && ASSET_MANIFEST.hash) ? ASSET_MANIFEST.hash : 'v5';
 const STATIC_CACHE = `rickylixi-static-${CACHE_VERSION}`;
@@ -37,8 +37,6 @@ const EXTENDED_STATIC_URLS = [
   '/image/x-logo-512.png',
   '/image/apple-touch-icon.png'
 ];
-
-const STATIC_URLS = [...CORE_STATIC_URLS, ...EXTENDED_STATIC_URLS];
 
 // Logging utility
 function log(message, type = 'info') {

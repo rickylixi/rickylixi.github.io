@@ -35,8 +35,6 @@ const EXTENDED_STATIC_URLS = [
   '/image/apple-touch-icon.png'
 ];
 
-const STATIC_URLS = [...CORE_STATIC_URLS, ...EXTENDED_STATIC_URLS];
-
 // Logging utility
 function log(message, type = 'info') {
   if (!DEBUG_SERVICE_WORKER) return;

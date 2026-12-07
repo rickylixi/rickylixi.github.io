@@ -104,26 +104,21 @@ async function purgeUnusedCSS(css) {
     },
     safelist: {
       standard: [
-        // Theme-related classes
+        // Markdown / Quarto elements generated after pre-render
+        "h1", "h2", "h3", "h4", "h5", "h6",
+        "p", "a", "ul", "ol", "li", "blockquote",
+        "table", "thead", "tbody", "tr", "th", "td",
+        "pre", "code", "hr", "em", "strong",
+        // Theme & UI states
         /^data-theme/,
         /^theme-/,
-        // Syntax highlighting classes
-        /^highlight/,
-        /^language-/,
-        // Navigation states
         /^active$/,
-        /^current$/,
-        // Accessibility
-        /^sr-only/,
-        /^aria-/,
-        // Common utilities
-        /^visually-hidden/,
         /^show$/,
-        /^hide$/,
         /^loading$/,
-        // Visitor counter
+        /^sr-only$/,
+        /^aria-/,
+        // Visitor counter & annotated figures
         /^visitor-/,
-        // Blog figures & annotated elements
         /^annotated-line/,
         /^marker/,
         // MathJax writes these into the DOM at runtime, so they never appear
@@ -133,17 +128,9 @@ async function purgeUnusedCSS(css) {
       ],
       deep: [],
       greedy: [
-        // Keep all dark mode variations
-        /:dark/,
-        // Keep hover, focus, active states
         /:hover/,
         /:focus/,
         /:active/,
-        // Keep responsive breakpoints
-        /sm:/,
-        /md:/,
-        /lg:/,
-        // Keep data attribute selectors
         /\[data-/,
       ],
     },
