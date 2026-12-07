@@ -413,7 +413,8 @@ mjx-container[display="true"] {
    NOTE: this only works on browsers with :has() (Safari 15.4+, Chrome 105+);
    elsewhere the selector is dropped and the diagram is merely cut off again. */
 section > div:has(svg),
-section > div:has(svg) svg {
+section > div:has(svg) svg,
+section svg {
   max-width: 100%;
 }
 

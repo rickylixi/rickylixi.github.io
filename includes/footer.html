@@ -68,9 +68,11 @@
       var script = document.createElement('script');
       script.src = 'https://tikzjax.com/v1/tikzjax.js';
       script.async = true;
+      script.crossOrigin = 'anonymous';
       script.onload = function () {
         // TikZJax renders every script[type="text/tikz"] from a window.onload
-        // handler. We inject after load, so invoke it directly (it is idempotent).
+        // handler. Injecting after DOMContentLoaded/load means we invoke it
+        // directly (it is idempotent).
         if (typeof window.onload === 'function') {
           try { Promise.resolve(window.onload()).catch(function () {}); } catch (e) {}
         }
@@ -78,12 +80,10 @@
       document.head.appendChild(script);
     }
 
-    window.addEventListener('load', function () {
-      if ('requestIdleCallback' in window) {
-        requestIdleCallback(loadTikzJax, { timeout: 2500 });
-      } else {
-        setTimeout(loadTikzJax, 1200);
-      }
-    });
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', loadTikzJax, { once: true });
+    } else {
+      loadTikzJax();
+    }
   })();
 </script>
