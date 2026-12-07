@@ -29,6 +29,11 @@ jobs:
 
       - run: npm ci
 
+      # Quarto resolves {{< include >}} before pre-render, so the generated
+      # fragments must exist in the checkout. Commit _generated/*.md and
+      # refresh them here so data changes take effect on the first render.
+      - run: node scripts/generate-content.js
+
       - run: quarto render
 
       - uses: actions/configure-pages@v5

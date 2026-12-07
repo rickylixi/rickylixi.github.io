@@ -30,17 +30,14 @@ jobs:
         npm run audit:dependencies
         npm test
 
-    - name: Setup Ruby
-      uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f # v1
-      with:
-        ruby-version: '3.3'
-        bundler-cache: true
+    - name: Setup Quarto
+      uses: quarto-dev/quarto-actions/setup@v2
 
-      
     - name: Build site
       run: |
+        node scripts/generate-content.js
         npm run build
-        bundle exec jekyll build
+        quarto render
         npm run validate:site
 
     - name: Serve built site
@@ -62,7 +59,7 @@ jobs:
           http://127.0.0.1:4000/
           http://127.0.0.1:4000/research.html
           http://127.0.0.1:4000/teaching.html
-          http://127.0.0.1:4000/blog/
+          http://127.0.0.1:4000/posts/
         budgetPath: ./.github/lighthouse-budget.json
         uploadArtifacts: false
         temporaryPublicStorage: true

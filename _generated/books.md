@@ -1,0 +1,27 @@
+## Fiction
+
+- [The Last Question](https://users.ece.cmu.edu/~gamvrosi/thelastq.html) — Isaac Asimov
+- [The Library of Babel](https://libraryofbabel.app/pdf/Borges-The-Library-of-Babel.pdf) — Jorge Luis Borges
+- [All You Zombies](https://www.baen.com/Chapters/9781982126032/9781982126032___5.htm) — Robert A. Heinlein
+- [The Black Sheep](https://granta.com/the-black-sheep/) — Italo Calvino
+- [The Black Cat](https://poestories.com/read/blackcat) — Edgar Allan Poe
+- [Animal Farm](https://www.telelib.com/authors/O/OrwellGeorge/prose/AnimalFarm/index.html) — George Orwell (also: [Nineteen Eighty-Four](https://www.telelib.com/authors/O/OrwellGeorge/prose/NineteenEightyFour/index.html))
+- [Story of Your Life](https://noorsiddiqui.com/papers/ted-chiang-story-of-your-life.pdf) — Ted Chiang
+- [Alice's Adventures in Wonderland](https://www.alice-in-wonderland.net/resources/chapters-script/alices-adventures-in-wonderland/) — Lewis Carroll
+- [The Secret Garden](https://etc.usf.edu/lit2go/163/the-secret-garden/) — Frances Hodgson Burnett
+- [Pride and Prejudice](https://www.owleyes.org/search?q=pride%20and%20prejudice) — Jane Austen
+- [The Brothers Karamazov](https://en.wikisource.org/wiki/The_Brothers_Karamazov) — Fyodor Dostoyevsky
+- [三体](https://earth.three-body.org/fiction/) — 刘慈欣
+
+## Science
+
+- [An Introduction to Kolmogorov Complexity and Its Applications](https://homepages.cwi.nl/~paulv/kolmogorov.html) — Ming Li and Paul Vitanyi
+- [Causality](https://bayes.cs.ucla.edu/BOOK-2K/) — Judea Pearl
+- [An Introduction to Universal Artificial Intelligence](https://www.hutter1.net/publ/uaibook2.pdf) — Marcus Hutter and David Quarel and Elliot Catt
+- [An Invitation to Applied Category Theory](https://arxiv.org/pdf/1803.05316) — Brendan Fong and David I. Spivak
+
+## Popular
+
+- [Gödel, Escher, Bach: An Eternal Golden Braid](https://www.physixfan.com/wp-content/files/GEBen.pdf) — Douglas Hofstadter
+- [Active Inference: The Free Energy Principle in Mind, Brain, and Behavior](https://direct.mit.edu/books/oa-monograph/5299/Active-InferenceThe-Free-Energy-Principle-in-Mind) — Thomas Parr, Giovanni Pezzulo, Karl J. Friston
+- [涌现: 从简单规则到复杂世界](https://book.douban.com/subject/38647368/) — 张江
