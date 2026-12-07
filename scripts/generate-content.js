@@ -28,10 +28,14 @@ function linkList(items) {
 const publications = load("publications.yml");
 const pubMarkdown = publications
   .map((pub) => {
+    // Not every journal uses volume numbers, so build the citation tail from
+    // whichever fields the entry actually provides.
+    const volume = pub.volume ? `, ${pub.volume}` : "";
     const issue = pub.issue ? ` (${pub.issue})` : "";
+    const pages = pub.pages ? `: ${pub.pages}` : "";
     return `<article class="publication-entry">
 <p class="publication-meta no-margin"><a class="publication-link" href="${pub.link}">${pub.title}</a><br>
-<i>${pub.journal}</i>, ${pub.year}, ${pub.volume}${issue}: ${pub.pages}.</p>
+<i>${pub.journal}</i>, ${pub.year}${volume}${issue}${pages}.</p>
 
 <div class="button-container publication-entry-button-container">
 

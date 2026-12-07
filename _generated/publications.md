@@ -100,7 +100,7 @@ doi = {CNKI:SUN:LJXJ.0.2014-04-005}
 
 <article class="publication-entry">
 <p class="publication-meta no-margin"><a class="publication-link" href="https://kns.cnki.net/kcms2/article/abstract?v=45FX-MmhZ-Eqsyrc0293mf0qMG4GGObcGjchGJg7o4jebEXebLzs891UgntyejeKT71wvdCsU2NcM48kgFMzgWq3k-JZPGKsPLea0mmKIPuINcOHR5moRzV7g22z89SypnLGi6qn7cDdKG7Gy4yNKNVOpFCnNxt0_SpV1ITugD7HsrKnETYBdw==&uniplatform=NZKPT&language=CHS">自我升级智能体的逻辑与认知问题</a><br>
-<i>中国社会科学</i>, 2019, undefined (12): 46–61.</p>
+<i>中国社会科学</i>, 2019 (12): 46–61.</p>
 
 <div class="button-container publication-entry-button-container">
 

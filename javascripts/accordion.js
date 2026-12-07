@@ -32,9 +32,8 @@ document.addEventListener("DOMContentLoaded", () => {
       panel.classList.toggle("show");
       panel.hidden = !isExpanded;
 
-      // Re-typeset any math inside a freshly opened panel. Quarto loads
-      // MathJax globally, so reuse it directly (the old Jekyll-era
-      // window.loadDeferredMath hook no longer exists).
+      // Re-typeset any math inside a freshly opened panel; Quarto loads
+      // MathJax globally, so reuse the instance already on the page.
       if (isExpanded && window.MathJax && typeof window.MathJax.typeset === "function") {
         window.MathJax.typeset([panel]);
       }

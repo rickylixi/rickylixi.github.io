@@ -68,7 +68,7 @@ const ESSENTIAL_SELECTORS = [
 ];
 // NOTE: every entry above must exist in stylesheets/styles.css — this check
 // catches a broken content scan, not a missing rule. Do NOT add classes that
-// appear only in markup (e.g. .post-title), or the build fails every time.
+// appear only in markup (e.g. .md-demo-result), or the build fails every time.
 
 // Browser targets for the CSS minifier. lightningcss defaults to "latest
 // everything" and emits modern range syntax (@media (width<=700px)), which

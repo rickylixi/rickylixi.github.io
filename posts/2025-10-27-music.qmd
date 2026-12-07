@@ -11,8 +11,8 @@ format:
     include-after-body: ../includes/giscus.html
 ---
 
-<h1 class="post-title">白居易眼中的音乐及后来的致敬者</h1>
-<p class="post-meta"><small>October 27, 2025</small><span id="page-views-wrapper" hidden> • <small id="page-views">Loading views...</small></span></p>
+<h1>白居易眼中的音乐及后来的致敬者</h1>
+<p><small>October 27, 2025</small><span id="page-views-wrapper" hidden> • <small id="page-views">Loading views...</small></span></p>
 
 <picture>
   <source type="image/avif" srcset="/image/optimized/music4.avif">

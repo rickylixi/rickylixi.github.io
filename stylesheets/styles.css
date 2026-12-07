@@ -46,8 +46,6 @@
   /* Gray 50 */
   --color-border: #e5e7eb;
   /* Gray 200 */
-  --color-accent: #8b5cf6;
-  /* Violet */
   --surface-soft: #f4f6f8;
   --shadow-soft: 0 2px 8px rgba(15, 23, 42, 0.06);
   --shadow-hover: 0 8px 18px rgba(15, 23, 42, 0.1);
@@ -58,7 +56,6 @@
   --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
 
   /* Spacing & Layout */
-  --spacing-unit: 8px;
   --sidebar-width: 250px;
   --content-max-width: 820px;
   --border-radius: 8px;
@@ -665,7 +662,7 @@ div.panel.show {
 .annotated-line {
   position: relative;
   height: 60px;
-  margin: 40px 0;
+  margin: 20px 0;
 }
 
 .annotated-line .line {
@@ -844,44 +841,6 @@ div.panel.show {
   word-break: break-word;
 }
 
-/* Blog Pagination */
-.pagination {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 1rem;
-  margin-top: 2rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--color-border);
-}
-
-.pagination a,
-.pagination span {
-  padding: 0.5rem 1rem;
-  border-radius: var(--border-radius);
-  font-weight: 500;
-  font-size: 0.95rem;
-}
-
-.pagination a {
-  background-color: var(--surface-soft);
-  border: 1px solid var(--color-border);
-  transition: all 0.3s ease;
-  box-shadow: var(--shadow-soft);
-}
-
-.pagination a:hover {
-  background-color: var(--color-primary);
-  color: #fff;
-  border-color: var(--color-primary);
-  text-decoration: none;
-}
-
-.pagination .current-page {
-  color: var(--color-text-light);
-  font-size: 0.9rem;
-}
-
 .no-margin {
   margin: 0 !important;
 }
@@ -896,10 +855,6 @@ div.panel.show {
 
 .publication-entry-button-container {
   margin-top: 0.75rem;
-}
-
-.bibtex-block {
-  margin: 0.25rem 0;
 }
 
 /* Mobile Responsiveness */
@@ -984,8 +939,7 @@ div.panel.show {
   .theme-toggle:hover,
   button.accordion:hover,
   .error-home-btn:hover,
-  .gb-submit-btn:hover:not(:disabled),
-  .pagination a:hover {
+  .gb-submit-btn:hover:not(:disabled) {
     transform: none !important;
     box-shadow: none !important;
   }

@@ -23,6 +23,23 @@
   --color-text-light: #97a7ba;
 }
 
+.skip-link {
+  position: absolute;
+  top: -48px;
+  left: 8px;
+  z-index: 1001;
+  padding: 8px 16px;
+  border-radius: var(--border-radius, 8px);
+  background: var(--color-primary, #16a34a);
+  color: white;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 8px;
+}
+
 .offline-container {
   text-align: center;
   padding: 4rem 2rem;
