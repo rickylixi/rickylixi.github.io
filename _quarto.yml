@@ -42,7 +42,6 @@ format:
       - includes/title-block.html
     css:
       - stylesheets/styles.min.css
-      - stylesheets/quarto.css
     html-math-method: mathjax
     code-copy: false
     include-in-header:

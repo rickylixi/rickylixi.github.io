@@ -121,9 +121,6 @@ async function purgeUnusedCSS(css) {
         /^show$/,
         /^hide$/,
         /^loading$/,
-        // Math/TikZ related
-        /^MathJax/,
-        /^tikz/,
         // Visitor counter
         /^visitor-/,
         // Blog figures & annotated elements
