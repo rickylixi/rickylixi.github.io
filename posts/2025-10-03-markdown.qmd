@@ -5,11 +5,15 @@ description: "Learn how to use Markdown syntax with practical examples for headi
 categories: [Markdown, Tutorial, Jekyll, GitHub Pages, Formatting]
 aliases:
   - /blog/2025/10/03/markdown.html
+format:
+  html:
+    include-after-body: ../includes/giscus.md
 ---
 
 <h1 class="post-title">How to use Markdown in Jekyll Blogs?</h1>
 <p class="post-meta"><small>October 03, 2025</small><span id="page-views-wrapper" hidden> • <small id="page-views">Loading views...</small></span></p>
 
+```{=html}
 <div class="md-demo">
   <div class="md-demo-pane md-demo-source">
     <span class="md-demo-label">Markdown</span>
@@ -24,6 +28,7 @@ aliases:
     <div class="demo-heading demo-h3">A third-level heading</div>
   </div>
 </div>
+```
 
 **This is bold text**
 
@@ -74,4 +79,3 @@ $$
 **这里插入一张图片**
 
 <img src="/image/x-logo.png" alt="x-logo" class="responsive-img">
-{{< include ../includes/giscus.md >}}

@@ -6,6 +6,9 @@ categories: [music, 琵琶行, 老残游记, 笑傲江湖, 钱钟书, 余光中,
 aliases:
   - /blog/2025/10/27/music.html
 lang: zh-Hans
+format:
+  html:
+    include-after-body: ../includes/giscus.md
 ---
 
 <h1 class="post-title">白居易眼中的音乐及后来的致敬者</h1>
@@ -184,4 +187,3 @@ $$f(x)=\int_{-\infty}^{\infty}\!\!\hat{f}(\xi)\mathrm{e}^{2\pi \mathrm{i}x\xi}\,
   <img src="/image/fourier.jpg" alt="Joseph Fourier" class="responsive-img" loading="lazy" width="960" height="1214">
 </picture>
 
-{{< include ../includes/giscus.md >}}

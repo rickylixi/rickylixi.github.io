@@ -5,11 +5,15 @@ description: "Complete guide to using LaTeX and MathJax for mathematical typeset
 categories: [LaTeX, MathJax, Mathematical Typesetting, Equations, Jekyll]
 aliases:
   - /blog/2025/10/04/latex.html
+format:
+  html:
+    include-after-body: ../includes/giscus.md
 ---
 
 <h1 class="post-title">How to use LaTeX in Jekyll Blogs?</h1>
 <p class="post-meta"><small>October 04, 2025</small><span id="page-views-wrapper" hidden> • <small id="page-views">Loading views...</small></span></p>
 
+```{=html}
 <div class="md-demo">
   <div class="md-demo-pane md-demo-source">
     <span class="md-demo-label">Markdown</span>
@@ -20,6 +24,7 @@ aliases:
     <div class="demo-heading demo-h1">Blog里可以显示公式 :)</div>
   </div>
 </div>
+```
 
 ## 行内
 
@@ -57,4 +62,3 @@ T \otimes X \ar[u,"1_T \otimes \Delta_X"] & T\otimes T \ar[l,"1_T\otimes y"'] \a
 \end{tikzpicture}
 </script>
 
-{{< include ../includes/giscus.md >}}

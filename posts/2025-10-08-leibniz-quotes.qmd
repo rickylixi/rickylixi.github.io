@@ -5,6 +5,9 @@ description: "Collection of profound quotes by Gottfried Wilhelm Leibniz on phil
 categories: [Leibniz, Philosophy, Mathematics, Quotes, Rationalism]
 aliases:
   - /blog/2025/10/08/leibniz-quotes.html
+format:
+  html:
+    include-after-body: ../includes/giscus.md
 ---
 
 <h1 class="post-title">Leibniz Quotes - Philosophy, Mathematics and Science</h1>
@@ -2286,4 +2289,3 @@ division of the parts to infinity.
     | Ontology is the central problem | Ontology conventional |
     | Logical truths are about this world | Logical truth as truth in all possible worlds |
 
-{{< include ../includes/giscus.md >}}
