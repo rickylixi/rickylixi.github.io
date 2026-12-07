@@ -2285,3 +2285,5 @@ division of the parts to infinity.
     | Only one domain of quantifiers | Domains of quantifiers can be different |
     | Ontology is the central problem | Ontology conventional |
     | Logical truths are about this world | Logical truth as truth in all possible worlds |
+
+{{< include ../includes/giscus.md >}}

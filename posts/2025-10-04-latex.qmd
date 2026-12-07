@@ -56,3 +56,5 @@ T \otimes X \ar[u,"1_T \otimes \Delta_X"] & T\otimes T \ar[l,"1_T\otimes y"'] \a
   \draw[red] (1.2,0.45) -- (0.72,0.9) -- (0,0) -- (0.72,-0.9) -- (1.2,-0.2);
 \end{tikzpicture}
 </script>
+
+{{< include ../includes/giscus.md >}}

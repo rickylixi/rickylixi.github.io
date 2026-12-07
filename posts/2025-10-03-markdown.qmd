@@ -74,3 +74,4 @@ $$
 **这里插入一张图片**
 
 <img src="/image/x-logo.png" alt="x-logo" class="responsive-img">
+{{< include ../includes/giscus.md >}}
