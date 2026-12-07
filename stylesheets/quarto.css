@@ -1,5 +1,5 @@
 /* Quarto emits a title block even with title-block-style: none. Hide it so
-   page headings come from content, matching the old Jekyll layout. */
+   page headings come from the document content instead. */
 #title-block-header { display: none; }
 
 /* Pandoc injects a default style block; keep code blocks readable without it. */

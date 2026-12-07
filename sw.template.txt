@@ -27,7 +27,6 @@ const EXTENDED_STATIC_URLS = [
   '/javascripts/accordion.js',
   '/image/optimized/ai-xi.avif',
   '/image/optimized/turing-machine1.avif',
-  '/assets/asset-manifest.json',
   '/favicon.ico',
   '/assets/fonts/inter-latin.woff2',
   '/assets/fonts/inter-latin-ext.woff2',

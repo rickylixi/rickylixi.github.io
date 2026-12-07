@@ -7,15 +7,6 @@ const { PurgeCSS } = require("purgecss");
 const ROOT = __dirname;
 const INPUT_CSS = path.join(ROOT, "stylesheets", "styles.css");
 const OUTPUT_MIN_PATH = path.join(ROOT, "stylesheets", "styles.min.css");
-const PUBLIC_MANIFEST_PATH = path.join(ROOT, "assets", "asset-manifest.json");
-const DATA_DIR = path.join(ROOT, "_data");
-const DATA_MANIFEST_PATH = path.join(DATA_DIR, "asset-manifest.json");
-
-function ensureDir(dirPath) {
-  if (!fs.existsSync(dirPath)) {
-    fs.mkdirSync(dirPath, { recursive: true });
-  }
-}
 
 // Directories that must never be walked when collecting PurgeCSS content:
 // dependency trees (deep paths can throw), binary assets, and build output.
@@ -45,7 +36,7 @@ function collectContentFiles(rootDir) {
     }
     for (const entry of entries) {
       const full = path.join(dir, entry.name);
-      if (entry.name.startsWith(".")) continue; // .git, .jekyll-cache, ...
+      if (entry.name.startsWith(".")) continue; // .git, .quarto, ...
       if (entry.isDirectory()) {
         if (PURGE_SKIP_DIRS.has(entry.name)) continue;
         stack.push(full);
@@ -203,16 +194,6 @@ async function buildStyles() {
   return { hash };
 }
 
-function writeManifest(manifest) {
-  console.log("→ 写入资源清单 ...");
-  ensureDir(path.dirname(PUBLIC_MANIFEST_PATH));
-  ensureDir(DATA_DIR);
-
-  const data = JSON.stringify(manifest, null, 2);
-  fs.writeFileSync(PUBLIC_MANIFEST_PATH, data);
-  fs.writeFileSync(DATA_MANIFEST_PATH, data);
-}
-
 function writeServiceWorker(manifest) {
   const templatePath = path.join(ROOT, "sw.template.txt");
   if (!fs.existsSync(templatePath)) {
@@ -253,7 +234,6 @@ async function build() {
     hash: finalHash,
   };
 
-  writeManifest(manifest);
   writeServiceWorker(manifest);
   console.log("构建完成！");
 }

@@ -1,16 +1,13 @@
-# Jekyll/Liquid templates — Prettier cannot parse Liquid tags reliably.
+# Quarto templates and generated HTML — don't reformat rendered output.
 *.html
 
 # Build artifacts and caches
 _site/
-.jekyll-cache/
-.sass-cache/
+.quarto/
 node_modules/
 
 # Generated files
 stylesheets/styles.min.css
-assets/asset-manifest.json
-_data/asset-manifest.json
 image/optimized/
 
 # Non-web assets

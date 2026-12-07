@@ -1,6 +1,6 @@
 const ASSET_MANIFEST = {
   "styles": "/stylesheets/styles.min.css",
-  "hash": "7bdf95a93b"
+  "hash": "09d3cc258b"
 };
 const CACHE_VERSION = (ASSET_MANIFEST && ASSET_MANIFEST.hash) ? ASSET_MANIFEST.hash : 'v5';
 const STATIC_CACHE = `rickylixi-static-${CACHE_VERSION}`;
@@ -30,7 +30,6 @@ const EXTENDED_STATIC_URLS = [
   '/javascripts/accordion.js',
   '/image/optimized/ai-xi.avif',
   '/image/optimized/turing-machine1.avif',
-  '/assets/asset-manifest.json',
   '/favicon.ico',
   '/assets/fonts/inter-latin.woff2',
   '/assets/fonts/inter-latin-ext.woff2',

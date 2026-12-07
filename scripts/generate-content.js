@@ -1,5 +1,5 @@
-// Generate markdown partials from the legacy _data YAML files.
-// Keeps the data-driven authoring workflow without relying on Liquid.
+// Generate markdown partials from the _data YAML files so publications,
+// teaching and books stay data-driven instead of being hard-coded in pages.
 const fs = require("fs");
 const path = require("path");
 const yaml = require("js-yaml");
