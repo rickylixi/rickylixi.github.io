@@ -67,5 +67,21 @@ if (fs.existsSync(serviceWorker)) {
   require("child_process").execFileSync(process.execPath, ["--check", serviceWorker], { stdio: "inherit" });
 }
 
+const sitemapPath = path.join(siteRoot, "sitemap.xml");
+if (fs.existsSync(sitemapPath)) {
+  const sitemap = fs.readFileSync(sitemapPath, "utf8");
+  if (!/<urlset\b[^>]*xmlns=["']http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9["']/i.test(sitemap)) {
+    failures.push("sitemap.xml: invalid sitemap namespace");
+  }
+  const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/gi)].map((match) => match[1]);
+  if (sitemapUrls.length === 0) failures.push("sitemap.xml: no URLs found");
+  if (new Set(sitemapUrls).size !== sitemapUrls.length) failures.push("sitemap.xml: duplicate URLs found");
+  for (const url of sitemapUrls) {
+    if (!/^https:\/\/rickylixi\.github\.io(?:\/|$)/.test(url)) failures.push(`sitemap.xml: non-canonical URL ${url}`);
+  }
+} else {
+  failures.push("sitemap.xml: missing sitemap");
+}
+
 if (failures.length) throw new Error(`Site validation failed:\n${failures.join("\n")}`);
-console.log(`Validated ${htmlFiles.length} HTML files for basic accessibility and local links.`);
+console.log(`Validated ${htmlFiles.length} HTML files and sitemap.xml.`);
