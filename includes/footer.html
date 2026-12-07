@@ -19,12 +19,24 @@
     nav.className = 'breadcrumb';
     nav.innerHTML = '<ol class="breadcrumb-list" itemscope itemtype="https://schema.org/BreadcrumbList">' +
       '<li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">' +
-      '<a itemprop="item" href="/"><span itemprop="name">Home</span></a>' +
+      '<a itemprop="item" href="/" target="_blank" rel="noopener noreferrer"><span itemprop="name">Home</span></a>' +
       '<meta itemprop="position" content="1" /><span class="breadcrumb-sep">›</span></li>' +
       '<li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" aria-current="page">' +
       '<span itemprop="name">' + title.replace(/</g, '&lt;') + '</span>' +
       '<meta itemprop="position" content="2" /></li></ol>';
     main.prepend(nav);
+  })();
+
+  (function () {
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || /^\s*javascript:/i.test(href)) return;
+      a.setAttribute('target', '_blank');
+      var rel = (a.getAttribute('rel') || '').split(/\s+/).filter(Boolean);
+      if (rel.indexOf('noopener') === -1) rel.push('noopener');
+      if (rel.indexOf('noreferrer') === -1) rel.push('noreferrer');
+      a.setAttribute('rel', rel.join(' '));
+    });
   })();
 
   (function () {

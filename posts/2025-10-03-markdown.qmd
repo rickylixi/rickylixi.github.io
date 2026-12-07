@@ -48,7 +48,7 @@ This is an <ins>underlined</ins> text
 
 The background color is `#ffffff` for light mode and `#000000` for dark mode.
 
-This site is hosted on [GitHub Pages](https://pages.github.com/).
+This site is hosted on [GitHub Pages](https://pages.github.com/){target="_blank" rel="noopener noreferrer"}.
 
 1. First list item
    - First nested list item

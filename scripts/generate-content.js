@@ -18,9 +18,18 @@ function write(name, content) {
   console.log("  ✓ _generated/" + name);
 }
 
+const newTab = '{target="_blank" rel="noopener noreferrer"}';
+
+function mdLink(title, href, className) {
+  const attrs = className
+    ? `{.${className} target="_blank" rel="noopener noreferrer"}`
+    : newTab;
+  return `[${title}](${href})${attrs}`;
+}
+
 function linkList(items) {
   return (items || [])
-    .map((item) => `- [${item.title}](${item.link})`)
+    .map((item) => `- ${mdLink(item.title, item.link)}`)
     .join("\n");
 }
 
@@ -34,7 +43,7 @@ const pubMarkdown = publications
     const issue = pub.issue ? ` (${pub.issue})` : "";
     const pages = pub.pages ? `: ${pub.pages}` : "";
     return `<article class="publication-entry">
-<p class="publication-meta no-margin"><a class="publication-link" href="${pub.link}">${pub.title}</a><br>
+<p class="publication-meta no-margin"><a class="publication-link" href="${pub.link}" target="_blank" rel="noopener noreferrer">${pub.title}</a><br>
 <i>${pub.journal}</i>, ${pub.year}${volume}${issue}${pages}.</p>
 
 <div class="button-container publication-entry-button-container">
@@ -80,7 +89,7 @@ const courseKeys = Object.keys(teaching).filter(
 const courseSections = courseKeys.map((key) => {
   const course = teaching[key];
   const advanced = course.advanced_material
-    ? `\n[${course.advanced_material.text}](${course.advanced_material.link}){.advanced-material}\n`
+    ? `\n${mdLink(course.advanced_material.text, course.advanced_material.link, "advanced-material")}\n`
     : "";
   return `## ${course.title}\n\n${course.description}\n${advanced}\n${linkList(course.resources)}\n`;
 });
@@ -139,9 +148,9 @@ const bookSection = (title, list) =>
   list
     .map((book) => {
       const extra = book.extra_book
-        ? ` (also: [${book.extra_book.title}](${book.extra_book.link}))`
+        ? ` (also: ${mdLink(book.extra_book.title, book.extra_book.link)})`
         : "";
-      return `- [${book.title}](${book.link}) — ${book.author}${extra}`;
+      return `- ${mdLink(book.title, book.link)} — ${book.author}${extra}`;
     })
     .join("\n");
 
@@ -176,7 +185,7 @@ const posts = fs
 
 write(
   "posts.md",
-  posts.map((post) => `### [${post.title}](/posts/${post.slug})\n\n${post.date} — ${post.description}\n`).join("\n")
+  posts.map((post) => `### ${mdLink(post.title, "/posts/" + post.slug)}\n\n${post.date} — ${post.description}\n`).join("\n")
 );
 
 console.log("内容生成完成。");

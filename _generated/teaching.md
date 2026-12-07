@@ -11,37 +11,37 @@
 
 Undergraduate course on Elementary Logic
 
-[Advanced Lecture Notes](/teaching/s-logic.pdf){.advanced-material}
+[Advanced Lecture Notes](/teaching/s-logic.pdf){.advanced-material target="_blank" rel="noopener noreferrer"}
 
-- [Textbook](https://builds.openlogicproject.org/)
-- [Slides](/teaching/s-logic-intro.pdf)
-- [Answers to the Exercises](/teaching/answers.pdf)
-- [Sample Exam Questions](/teaching/exam-logic.pdf)
+- [Textbook](https://builds.openlogicproject.org/){target="_blank" rel="noopener noreferrer"}
+- [Slides](/teaching/s-logic-intro.pdf){target="_blank" rel="noopener noreferrer"}
+- [Answers to the Exercises](/teaching/answers.pdf){target="_blank" rel="noopener noreferrer"}
+- [Sample Exam Questions](/teaching/exam-logic.pdf){target="_blank" rel="noopener noreferrer"}
 
 ## Philosophy of Artificial Intelligence
 
 Graduate course on Universal Induction and Causal Inference
 
-[Advanced Lecture Notes](/teaching/s-uai.pdf){.advanced-material}
+[Advanced Lecture Notes](/teaching/s-uai.pdf){.advanced-material target="_blank" rel="noopener noreferrer"}
 
-- [Textbook](https://www.hutter1.net/publ/uaibook2.pdf)
-- [Slides](/teaching/s-uai-intro.pdf)
-- [Sample Exam Questions](/teaching/exam-ai.pdf)
+- [Textbook](https://www.hutter1.net/publ/uaibook2.pdf){target="_blank" rel="noopener noreferrer"}
+- [Slides](/teaching/s-uai-intro.pdf){target="_blank" rel="noopener noreferrer"}
+- [Sample Exam Questions](/teaching/exam-ai.pdf){target="_blank" rel="noopener noreferrer"}
 
 ## Introduction to Philosophy
 
 Graduate course on Introduction to Philosophy
 
-- [Textbook](https://www.researchgate.net/publication/340870248_The_Philosophy_Major's_Introduction_to_Philosophy_Concepts_and_Distinctions?_tp=eyJjb250ZXh0Ijp7ImZpcnN0UGFnZSI6InByb2ZpbGUiLCJwYWdlIjoicHJvZmlsZSJ9fQ)
-- [Slides](/teaching/s-philo.pdf)
-- [Sample Exam Questions](/teaching/exam-philo.pdf)
+- [Textbook](https://www.researchgate.net/publication/340870248_The_Philosophy_Major's_Introduction_to_Philosophy_Concepts_and_Distinctions?_tp=eyJjb250ZXh0Ijp7ImZpcnN0UGFnZSI6InByb2ZpbGUiLCJwYWdlIjoicHJvZmlsZSJ9fQ){target="_blank" rel="noopener noreferrer"}
+- [Slides](/teaching/s-philo.pdf){target="_blank" rel="noopener noreferrer"}
+- [Sample Exam Questions](/teaching/exam-philo.pdf){target="_blank" rel="noopener noreferrer"}
 
 ## Game Theory and Ethics
 
 Undergraduate course on Game Theory
 
-- [Textbook](https://www.masfoundations.org/mas.pdf)
-- [Slides](/teaching/s-game.pdf)
+- [Textbook](https://www.masfoundations.org/mas.pdf){target="_blank" rel="noopener noreferrer"}
+- [Slides](/teaching/s-game.pdf){target="_blank" rel="noopener noreferrer"}
 
 
 ## 因果读书会 / Causality Reading Group
@@ -53,52 +53,52 @@ Undergraduate course on Game Theory
 
 ### 主题 / Topics
 
-- [因果图模型/结构因果模型](https://arxiv.org/abs/2511.21516)
-- [潜在结果模型](https://miguelhernan.org/whatifbook)
-- [单世界干预图](https://funginstitute.berkeley.edu/wp-content/uploads/2013/12/thomas-richardson.pdf)
-- [决策论因果](https://arxiv.org/abs/2004.12493)
-- [概率论因果](https://arxiv.org/abs/2512.23408)
-- [因果影像理论](https://www.degruyterbrill.com/document/doi/10.1515/jci-2017-0018/html)
-- [因果效应识别](https://causalinference.gitlab.io/causal-reasoning-book-chapter3/)
-- [因果反事实推理](https://causalai.net/r130.pdf)
-- [因果中介分析](https://arxiv.org/abs/2011.09537)
-- [因果解释](https://arxiv.org/abs/2010.10596)
-- [因果公平](https://fairness.causalai.net/)
-- [因果激励](https://arxiv.org/abs/2001.07118)
-- [因果能动性](https://arxiv.org/abs/2208.08345)
-- [因果意图](https://arxiv.org/abs/2402.07221)
-- [因果欺骗](https://arxiv.org/abs/2312.01350)
-- [因果责任](https://www.cs.cornell.edu/home/halpern/papers/moralresp.pdf)
-- [因果伤害](https://arxiv.org/abs/2204.12993)
-- [因果大语言模型](https://github.com/zhijing-jin/CausalNLP_Papers)
-- [因果抽象](https://arxiv.org/abs/1812.03789)
-- [因果涌现](https://arxiv.org/abs/2202.01854)
-- [因果表征学习](https://arxiv.org/abs/2102.11107)
-- [因果发现](https://web.math.ku.dk/~peters/jonas_files/ElementsOfCausalInference.pdf)
-- [因果机制学习](https://arxiv.org/abs/1712.00961)
-- [因果策略学习](https://causaldm.github.io/Causal-Decision-Making/Overview.html)
-- [因果强化学习](https://crl.causalai.net/)
-- [因果决策](https://arxiv.org/abs/2307.10987)
-- [因果博弈](https://arxiv.org/abs/2301.02324)
-- [因果说服](https://aburkovskaya.com/pdf/causality.pdf)
-- [因果干扰](https://arxiv.org/pdf/2411.01371)
-- [因果世界模型](https://arxiv.org/abs/2402.10877)
-- [因果范畴](https://arxiv.org/abs/2204.04821)
-- [信息论因果效应](https://www.mdpi.com/1099-4300/21/10/975)
-- [事实因果](https://www.cs.cornell.edu/home/halpern/papers/causalitybook-ch1-3.html)
-- [回溯因果](https://openreview.net/forum?id=Br5esc2CXR)
-- [循环因果](https://arxiv.org/abs/1611.06221)
-- [心灵因果](https://www.cambridge.org/core/books/mental-causation/DFAEAB44CDB560D41F0242371474D91A)
-- [逆向因果](https://plato.stanford.edu/entries/causation-backwards/)
-- [目的论因果](https://arxiv.org/abs/2603.18968)
-- [量子因果](https://plato.stanford.edu/entries/qm-retrocausality/)
+- [因果图模型/结构因果模型](https://arxiv.org/abs/2511.21516){target="_blank" rel="noopener noreferrer"}
+- [潜在结果模型](https://miguelhernan.org/whatifbook){target="_blank" rel="noopener noreferrer"}
+- [单世界干预图](https://funginstitute.berkeley.edu/wp-content/uploads/2013/12/thomas-richardson.pdf){target="_blank" rel="noopener noreferrer"}
+- [决策论因果](https://arxiv.org/abs/2004.12493){target="_blank" rel="noopener noreferrer"}
+- [概率论因果](https://arxiv.org/abs/2512.23408){target="_blank" rel="noopener noreferrer"}
+- [因果影像理论](https://www.degruyterbrill.com/document/doi/10.1515/jci-2017-0018/html){target="_blank" rel="noopener noreferrer"}
+- [因果效应识别](https://causalinference.gitlab.io/causal-reasoning-book-chapter3/){target="_blank" rel="noopener noreferrer"}
+- [因果反事实推理](https://causalai.net/r130.pdf){target="_blank" rel="noopener noreferrer"}
+- [因果中介分析](https://arxiv.org/abs/2011.09537){target="_blank" rel="noopener noreferrer"}
+- [因果解释](https://arxiv.org/abs/2010.10596){target="_blank" rel="noopener noreferrer"}
+- [因果公平](https://fairness.causalai.net/){target="_blank" rel="noopener noreferrer"}
+- [因果激励](https://arxiv.org/abs/2001.07118){target="_blank" rel="noopener noreferrer"}
+- [因果能动性](https://arxiv.org/abs/2208.08345){target="_blank" rel="noopener noreferrer"}
+- [因果意图](https://arxiv.org/abs/2402.07221){target="_blank" rel="noopener noreferrer"}
+- [因果欺骗](https://arxiv.org/abs/2312.01350){target="_blank" rel="noopener noreferrer"}
+- [因果责任](https://www.cs.cornell.edu/home/halpern/papers/moralresp.pdf){target="_blank" rel="noopener noreferrer"}
+- [因果伤害](https://arxiv.org/abs/2204.12993){target="_blank" rel="noopener noreferrer"}
+- [因果大语言模型](https://github.com/zhijing-jin/CausalNLP_Papers){target="_blank" rel="noopener noreferrer"}
+- [因果抽象](https://arxiv.org/abs/1812.03789){target="_blank" rel="noopener noreferrer"}
+- [因果涌现](https://arxiv.org/abs/2202.01854){target="_blank" rel="noopener noreferrer"}
+- [因果表征学习](https://arxiv.org/abs/2102.11107){target="_blank" rel="noopener noreferrer"}
+- [因果发现](https://web.math.ku.dk/~peters/jonas_files/ElementsOfCausalInference.pdf){target="_blank" rel="noopener noreferrer"}
+- [因果机制学习](https://arxiv.org/abs/1712.00961){target="_blank" rel="noopener noreferrer"}
+- [因果策略学习](https://causaldm.github.io/Causal-Decision-Making/Overview.html){target="_blank" rel="noopener noreferrer"}
+- [因果强化学习](https://crl.causalai.net/){target="_blank" rel="noopener noreferrer"}
+- [因果决策](https://arxiv.org/abs/2307.10987){target="_blank" rel="noopener noreferrer"}
+- [因果博弈](https://arxiv.org/abs/2301.02324){target="_blank" rel="noopener noreferrer"}
+- [因果说服](https://aburkovskaya.com/pdf/causality.pdf){target="_blank" rel="noopener noreferrer"}
+- [因果干扰](https://arxiv.org/pdf/2411.01371){target="_blank" rel="noopener noreferrer"}
+- [因果世界模型](https://arxiv.org/abs/2402.10877){target="_blank" rel="noopener noreferrer"}
+- [因果范畴](https://arxiv.org/abs/2204.04821){target="_blank" rel="noopener noreferrer"}
+- [信息论因果效应](https://www.mdpi.com/1099-4300/21/10/975){target="_blank" rel="noopener noreferrer"}
+- [事实因果](https://www.cs.cornell.edu/home/halpern/papers/causalitybook-ch1-3.html){target="_blank" rel="noopener noreferrer"}
+- [回溯因果](https://openreview.net/forum?id=Br5esc2CXR){target="_blank" rel="noopener noreferrer"}
+- [循环因果](https://arxiv.org/abs/1611.06221){target="_blank" rel="noopener noreferrer"}
+- [心灵因果](https://www.cambridge.org/core/books/mental-causation/DFAEAB44CDB560D41F0242371474D91A){target="_blank" rel="noopener noreferrer"}
+- [逆向因果](https://plato.stanford.edu/entries/causation-backwards/){target="_blank" rel="noopener noreferrer"}
+- [目的论因果](https://arxiv.org/abs/2603.18968){target="_blank" rel="noopener noreferrer"}
+- [量子因果](https://plato.stanford.edu/entries/qm-retrocausality/){target="_blank" rel="noopener noreferrer"}
 
 ### 相关网站 / Websites
 
-- [Causal Incentives Working Group](https://causalincentives.com/)
-- [Online Causal Inference Seminar](https://sites.google.com/view/ocis)
-- [Elias Bareinboim](https://causalai.net)
-- [Causal Inference Theory for AI Safety](https://docs.google.com/document/d/1uU9VDwioWKv00HrSw4EubEtt2ygaNLirNZW6LXJLtY0/edit?tab=t.0#heading=h.5y36amkbgka)
+- [Causal Incentives Working Group](https://causalincentives.com/){target="_blank" rel="noopener noreferrer"}
+- [Online Causal Inference Seminar](https://sites.google.com/view/ocis){target="_blank" rel="noopener noreferrer"}
+- [Elias Bareinboim](https://causalai.net){target="_blank" rel="noopener noreferrer"}
+- [Causal Inference Theory for AI Safety](https://docs.google.com/document/d/1uU9VDwioWKv00HrSw4EubEtt2ygaNLirNZW6LXJLtY0/edit?tab=t.0#heading=h.5y36amkbgka){target="_blank" rel="noopener noreferrer"}
 
 ### 参考书 / Books
 
