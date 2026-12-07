@@ -4,13 +4,8 @@ description: "Academic insights, research notes, and philosophical reflections o
 aliases:
   - /blog/
   - /blog/index.html
-listing:
-  contents: "20*.qmd"
-  type: default
-  sort: "date desc"
-  date-format: "YYYY-MM-DD"
-  page-size: 5
-  categories: false
 ---
 
 <h1>Xi's Blog</h1>
+
+{{< include ../_generated/posts.md >}}

@@ -137,4 +137,29 @@ write(
   ].join("\n\n")
 );
 
+// --- blog listing -------------------------------------------------------
+// A static list avoids Quarto's two listing scripts on /posts/.
+const postsDir = path.join(ROOT, "posts");
+const posts = fs
+  .readdirSync(postsDir)
+  .filter((name) => /^\d{4}-\d{2}-\d{2}-.*\.qmd$/.test(name))
+  .map((name) => {
+    const text = fs.readFileSync(path.join(postsDir, name), "utf8").replace(/\r\n/g, "\n");
+    const frontMatter = /^---\n([\s\S]*?)\n---/.exec(text);
+    if (!frontMatter) return null;
+    const get = (key) => {
+      const match = new RegExp("^" + key + ":\\s*(.*)$", "m").exec(frontMatter[1]);
+      if (!match) return "";
+      return match[1].trim().replace(/^["']|["']$/g, "");
+    };
+    return { date: get("date"), title: get("title"), description: get("description"), slug: name.replace(/\.qmd$/, ".html") };
+  })
+  .filter(Boolean)
+  .sort((a, b) => b.date.localeCompare(a.date));
+
+write(
+  "posts.md",
+  posts.map((post) => `### [${post.title}](/posts/${post.slug})\n\n${post.date} — ${post.description}\n`).join("\n")
+);
+
 console.log("内容生成完成。");
