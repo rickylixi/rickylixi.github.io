@@ -8,7 +8,7 @@ aliases:
 lang: zh-Hans
 format:
   html:
-    include-after-body: ../includes/giscus.md
+    include-after-body: ../includes/giscus.html
 ---
 
 <h1 class="post-title">白居易眼中的音乐及后来的致敬者</h1>

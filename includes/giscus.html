@@ -1,8 +1,10 @@
----
----
-
-```{=html}
-<!-- Giscus comments: lazy-loaded via button (restored from the old post layout) -->
+<!-- Giscus comments: lazy-loaded via button. Included per-post via
+     format.html.include-after-body. Quarto emits a document's
+     include-after-body AFTER the project-level include-after-body (which
+     closes <section id="main-content"> and prints the site footer), so the
+     script below first moves this block to the end of #main-content. That
+     keeps the comment box inside the article, below the footnotes, instead
+     of below the whole page. -->
 <div id="giscus-wrapper">
   <div id="giscus-container" aria-live="polite">
     <div class="comments-loading" style="display: none; text-align: center; padding: 2rem;">
@@ -58,6 +60,15 @@
 <script>
   (function () {
     'use strict';
+
+    // Move the comment box to the end of the article section so it renders
+    // below the post (and its footnotes) rather than below the site footer.
+    var wrapper = document.getElementById('giscus-wrapper');
+    var main = document.getElementById('main-content');
+    if (wrapper && main && wrapper.parentNode !== main) {
+      main.appendChild(wrapper);
+    }
+
     var loaded = false;
     var loadButton = document.getElementById('load-giscus');
     var container = document.getElementById('giscus-container');
@@ -126,4 +137,3 @@
     }
   })();
 </script>
-```

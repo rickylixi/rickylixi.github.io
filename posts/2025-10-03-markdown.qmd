@@ -7,7 +7,7 @@ aliases:
   - /blog/2025/10/03/markdown.html
 format:
   html:
-    include-after-body: ../includes/giscus.md
+    include-after-body: ../includes/giscus.html
 ---
 
 <h1 class="post-title">How to write Markdown in this blog</h1>

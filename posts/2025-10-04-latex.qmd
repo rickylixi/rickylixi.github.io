@@ -7,7 +7,7 @@ aliases:
   - /blog/2025/10/04/latex.html
 format:
   html:
-    include-after-body: ../includes/giscus.md
+    include-after-body: ../includes/giscus.html
 ---
 
 <h1 class="post-title">How to write LaTeX in this blog</h1>
