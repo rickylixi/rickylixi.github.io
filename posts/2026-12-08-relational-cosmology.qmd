@@ -8,7 +8,7 @@ aliases:
 lang: zh-Hans
 institute: "Department of Philosophy, Central South University"
 image: /image/tree-face.jpg
-image-alt: "由树叶与树枝构成的人脸意象"
+image-alt: "由树枝与枝叶构成的人脸意象"
 format:
   revealjs:
     theme: simple
@@ -62,7 +62,7 @@ citation_online_date: "2026-12-08"
   --- 事物既不自己产生自己, 也不由他者产生, 也不由自己和他者共生, 也不随机产生, 所以, 事物没有独立实体, 一切依赖关系.
 - **因缘所生法, 我说即是空, 亦为是假名, 亦是中道义.**  
   --- “事物”不过是在特定关系网中被赋予的一个“假名”.
-- **涅槃与世间, 无有少分别; 世间与涅槃, 亦无少分别. 涅槃之实际, 即为世间际. 如是二际者, 无毫厘差别.**  
+- **涅槃与世间, 无有少分别; 世间与涅槃, 亦无少分别. 涅槃之实际, 即为世间际.**  
   --- 意义(涅槃)不在宇宙(世间)之外, 宇宙之外一无所有.
 
 ---
@@ -105,16 +105,16 @@ citation_online_date: "2026-12-08"
 > 如是变化人, 复变作化人.  
 > 如初变化人, 是名为作者;  
 > 变化人所作, 是则名为业.  
->诸烦恼及业, 作者及果报,  
->皆如幻如梦, 如焰亦如响.
+> 诸烦恼及业, 作者及果报,  
+> 皆如幻如梦, 如焰亦如响.
 
 </div>
 
 <div class="column right">
 
-![手指拨动绳子形成传播的波形](../image/wave1.png){width="95%" fig-alt="手指拨动绳子形成传播的波形"}
+![用手抖动绳子形成传播的波形](../image/wave1.png){width="80%" fig-alt="用手抖动绳子形成传播的波形"}
 
-![波包向右传播的示意图](../image/wave.png){width="95%" fig-alt="波包向右传播的示意图"}
+![波包向右传播的示意图](../image/wave.png){width="80%" fig-alt="波包向右传播的示意图"}
 
 </div>
 
@@ -163,7 +163,7 @@ citation_online_date: "2026-12-08"
 
 <div class="column left">
 
-![树木与枝叶构成的人脸意象](../image/tree-face.jpg){width="90%" fig-alt="树木与枝叶构成的人脸意象"}
+![树枝与枝叶构成的人脸意象](../image/tree-face.jpg){width="99%" fig-alt="树枝与枝叶构成的人脸意象"}
 
 </div>
 
