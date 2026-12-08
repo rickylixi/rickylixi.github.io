@@ -11,22 +11,20 @@
 
 Undergraduate course on Elementary Logic
 
-[Advanced Lecture Notes](/teaching/s-logic.pdf){.advanced-material target="_blank" rel="noopener noreferrer"}
-
 - [Textbook](https://builds.openlogicproject.org/){target="_blank" rel="noopener noreferrer"}
 - [Slides](/teaching/s-logic-intro.pdf){target="_blank" rel="noopener noreferrer"}
 - [Answers to the Exercises](/teaching/answers.pdf){target="_blank" rel="noopener noreferrer"}
 - [Sample Exam Questions](/teaching/exam-logic.pdf){target="_blank" rel="noopener noreferrer"}
+- [Advanced Lecture Notes](/teaching/s-logic.pdf){target="_blank" rel="noopener noreferrer"}
 
 ## Philosophy of Artificial Intelligence
 
 Graduate course on Universal Induction and Causal Inference
 
-[Advanced Lecture Notes](/teaching/s-uai.pdf){.advanced-material target="_blank" rel="noopener noreferrer"}
-
 - [Textbook](https://www.hutter1.net/publ/uaibook2.pdf){target="_blank" rel="noopener noreferrer"}
 - [Slides](/teaching/s-uai-intro.pdf){target="_blank" rel="noopener noreferrer"}
 - [Sample Exam Questions](/teaching/exam-ai.pdf){target="_blank" rel="noopener noreferrer"}
+- [Advanced Lecture Notes](/teaching/s-uai.pdf){target="_blank" rel="noopener noreferrer"}
 
 ## Introduction to Philosophy
 
