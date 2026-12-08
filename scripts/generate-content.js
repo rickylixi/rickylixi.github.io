@@ -96,7 +96,7 @@ const courseKeys = Object.keys(teaching).filter(
 );
 const courseSections = courseKeys.map((key) => {
   const course = teaching[key];
-  return `## ${course.title}\n\n${course.description}\n${linkList(course.resources)}\n`;
+  return `## ${course.title}\n\n${course.description}\n\n${linkList(course.resources)}\n`;
 });
 
 const group = teaching.causality_reading_group;
