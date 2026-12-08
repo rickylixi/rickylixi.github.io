@@ -115,12 +115,9 @@ async function purgeUnusedCSS(css) {
         /^active$/,
         /^show$/,
         /^loading$/,
-        /^sr-only$/,
         /^aria-/,
-        // Visitor counter & annotated figures
+        // Visitor counter elements are updated at runtime.
         /^visitor-/,
-        /^annotated-line/,
-        /^marker/,
         // MathJax writes these into the DOM at runtime, so they never appear
         // in the content scan — PurgeCSS would drop the display-math overflow
         // rule and let wide equations break the mobile layout again.
@@ -143,7 +140,10 @@ async function purgeUnusedCSS(css) {
   // font-family via var(--font-sans), so the self-hosted Inter faces would
   // be dropped. Re-insert them from the source instead.
   const fontFaceBlocks = (css.toString().match(/@font-face\s*\{[^}]*\}/g) || []).join("\n");
-  const finalCSS = fontFaceBlocks ? fontFaceBlocks + "\n" + purgedCSS : purgedCSS;
+  const purgedWithoutFontFaces = purgedCSS.replace(/@font-face\s*\{[^}]*\}/g, "");
+  const finalCSS = fontFaceBlocks
+    ? fontFaceBlocks + "\n" + purgedWithoutFontFaces
+    : purgedWithoutFontFaces;
 
   // Safety net: a purged stylesheet missing core layout selectors means the
   // content scan failed. Fail loudly instead of deploying a broken page.

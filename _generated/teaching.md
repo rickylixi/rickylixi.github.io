@@ -10,6 +10,7 @@
 ## Logic
 
 Undergraduate course on Elementary Logic
+
 - [Textbook](https://builds.openlogicproject.org/){target="_blank" rel="noopener noreferrer"}
 - [Slides](/teaching/s-logic-intro.pdf){target="_blank" rel="noopener noreferrer"}
 - [Answers to the Exercises](/teaching/answers.pdf){target="_blank" rel="noopener noreferrer"}
@@ -19,6 +20,7 @@ Undergraduate course on Elementary Logic
 ## Philosophy of Artificial Intelligence
 
 Graduate course on Universal Induction and Causal Inference
+
 - [Textbook](https://www.hutter1.net/publ/uaibook2.pdf){target="_blank" rel="noopener noreferrer"}
 - [Slides](/teaching/s-uai-intro.pdf){target="_blank" rel="noopener noreferrer"}
 - [Sample Exam Questions](/teaching/exam-ai.pdf){target="_blank" rel="noopener noreferrer"}
@@ -27,6 +29,7 @@ Graduate course on Universal Induction and Causal Inference
 ## Introduction to Philosophy
 
 Graduate course on Introduction to Philosophy
+
 - [Textbook](https://www.researchgate.net/publication/340870248_The_Philosophy_Major's_Introduction_to_Philosophy_Concepts_and_Distinctions?_tp=eyJjb250ZXh0Ijp7ImZpcnN0UGFnZSI6InByb2ZpbGUiLCJwYWdlIjoicHJvZmlsZSJ9fQ){target="_blank" rel="noopener noreferrer"}
 - [Slides](/teaching/s-philo.pdf){target="_blank" rel="noopener noreferrer"}
 - [Sample Exam Questions](/teaching/exam-philo.pdf){target="_blank" rel="noopener noreferrer"}
@@ -34,6 +37,7 @@ Graduate course on Introduction to Philosophy
 ## Game Theory and Ethics
 
 Undergraduate course on Game Theory
+
 - [Textbook](https://www.masfoundations.org/mas.pdf){target="_blank" rel="noopener noreferrer"}
 - [Slides](/teaching/s-game.pdf){target="_blank" rel="noopener noreferrer"}
 

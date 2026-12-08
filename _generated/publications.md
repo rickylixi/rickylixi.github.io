@@ -1,8 +1,8 @@
 <article class="publication-entry">
-<p class="publication-meta no-margin"><a class="publication-link" href="https://journal.hep.com.cn/fpc/EN/10.3868/s030-008-019-0029-6" target="_blank" rel="noopener noreferrer">Some Applications of Lawvere's Fixpoint Theorem</a><br>
+<p class="publication-meta no-margin"><a href="https://journal.hep.com.cn/fpc/EN/10.3868/s030-008-019-0029-6" target="_blank" rel="noopener noreferrer">Some Applications of Lawvere's Fixpoint Theorem</a><br>
 <i>Frontiers of Philosophy in China</i>, 2019, 14 (3): 490–510.</p>
 
-<div class="button-container publication-entry-button-container">
+<div class="publication-entry-button-container">
 
 <button class="accordion" type="button">Abstract</button>
 
@@ -52,10 +52,10 @@ The famous diagonal argument plays a prominent role in set theory as well as in 
 </article>
 
 <article class="publication-entry">
-<p class="publication-meta no-margin"><a class="publication-link" href="https://kns.cnki.net/kcms2/article/abstract?v=45FX-MmhZ-G0-piEgrQa31XAZGsBAcKsu2LTCbPuBBUnf6BlzCPkkT14qfcl3LwkeBD77issEFEleH4l24SgUEOeJ9Ug-Yhe-JIfNA0yvIohv06n1xlt9co8PvCASL28-YOS1V3a11UGIrfcI-xHExVuwwgbGnWHGYlZzpg1aq8c7JoMapLCDw==&uniplatform=NZKPT&language=CHS" target="_blank" rel="noopener noreferrer">Why Inductive Logic Needs Solomonoff Prior?</a><br>
+<p class="publication-meta no-margin"><a href="https://kns.cnki.net/kcms2/article/abstract?v=45FX-MmhZ-G0-piEgrQa31XAZGsBAcKsu2LTCbPuBBUnf6BlzCPkkT14qfcl3LwkeBD77issEFEleH4l24SgUEOeJ9Ug-Yhe-JIfNA0yvIohv06n1xlt9co8PvCASL28-YOS1V3a11UGIrfcI-xHExVuwwgbGnWHGYlZzpg1aq8c7JoMapLCDw==&uniplatform=NZKPT&language=CHS" target="_blank" rel="noopener noreferrer">Why Inductive Logic Needs Solomonoff Prior?</a><br>
 <i>Studies in Logic</i>, 2014, 7 (4): 48–68.</p>
 
-<div class="button-container publication-entry-button-container">
+<div class="publication-entry-button-container">
 
 <button class="accordion" type="button">Abstract</button>
 
@@ -99,10 +99,10 @@ doi = {CNKI:SUN:LJXJ.0.2014-04-005}
 </article>
 
 <article class="publication-entry">
-<p class="publication-meta no-margin"><a class="publication-link" href="https://kns.cnki.net/kcms2/article/abstract?v=45FX-MmhZ-Eqsyrc0293mf0qMG4GGObcGjchGJg7o4jebEXebLzs891UgntyejeKT71wvdCsU2NcM48kgFMzgWq3k-JZPGKsPLea0mmKIPuINcOHR5moRzV7g22z89SypnLGi6qn7cDdKG7Gy4yNKNVOpFCnNxt0_SpV1ITugD7HsrKnETYBdw==&uniplatform=NZKPT&language=CHS" target="_blank" rel="noopener noreferrer">自我升级智能体的逻辑与认知问题</a><br>
+<p class="publication-meta no-margin"><a href="https://kns.cnki.net/kcms2/article/abstract?v=45FX-MmhZ-Eqsyrc0293mf0qMG4GGObcGjchGJg7o4jebEXebLzs891UgntyejeKT71wvdCsU2NcM48kgFMzgWq3k-JZPGKsPLea0mmKIPuINcOHR5moRzV7g22z89SypnLGi6qn7cDdKG7Gy4yNKNVOpFCnNxt0_SpV1ITugD7HsrKnETYBdw==&uniplatform=NZKPT&language=CHS" target="_blank" rel="noopener noreferrer">自我升级智能体的逻辑与认知问题</a><br>
 <i>中国社会科学</i>, 2019 (12): 46–61.</p>
 
-<div class="button-container publication-entry-button-container">
+<div class="publication-entry-button-container">
 
 <button class="accordion" type="button">Abstract</button>
 
@@ -145,10 +145,10 @@ doi = {CNKI:SUN:ZSHK.0.2019-12-003}
 </article>
 
 <article class="publication-entry">
-<p class="publication-meta no-margin"><a class="publication-link" href="https://kns.cnki.net/kcms2/article/abstract?v=45FX-MmhZ-ELRIKRcgOmvxhWGIaGuBcC3BT9yzgs822TX-kz9biAmo55OZM39sFdH7pg54UQBEabjIf7e-6G6Lte_iRq7tuqsLQhW-0ziyk0j_-g3-CRlZW3Ah8GXV93-xZ6zbl0_WY1XZ4n2qY5fJF1KWko6l_r&uniplatform=NZKPT&language=CHS" target="_blank" rel="noopener noreferrer">卡尔纳普式的归纳逻辑的局限与所罗门诺夫先验的优势</a><br>
+<p class="publication-meta no-margin"><a href="https://kns.cnki.net/kcms2/article/abstract?v=45FX-MmhZ-ELRIKRcgOmvxhWGIaGuBcC3BT9yzgs822TX-kz9biAmo55OZM39sFdH7pg54UQBEabjIf7e-6G6Lte_iRq7tuqsLQhW-0ziyk0j_-g3-CRlZW3Ah8GXV93-xZ6zbl0_WY1XZ4n2qY5fJF1KWko6l_r&uniplatform=NZKPT&language=CHS" target="_blank" rel="noopener noreferrer">卡尔纳普式的归纳逻辑的局限与所罗门诺夫先验的优势</a><br>
 <i>自然辩证法研究</i>, 2018, 34 (12): 23–28.</p>
 
-<div class="button-container publication-entry-button-container">
+<div class="publication-entry-button-container">
 
 <button class="accordion" type="button">Abstract</button>
 
@@ -192,10 +192,10 @@ doi = {10.19484/j.cnki.1000-8934.2018.12.005}
 </article>
 
 <article class="publication-entry">
-<p class="publication-meta no-margin"><a class="publication-link" href="https://kns.cnki.net/kcms2/article/abstract?v=45FX-MmhZ-ELRIKRcgOmvxhWGIaGuBcC3BT9yzgs820W2EkR4ZJ1vlJecWPTZWRIAXdtU677EU9yybElv8ZVF4EpguyaIXdy48mfVChaxpvNeLD0faTl30fnfR_uTzuSNuUtGG6wggdjYJcR8bp6zxKtcwcg6NMb&uniplatform=NZKPT&language=CHS" target="_blank" rel="noopener noreferrer">通用智能框架下的纽康姆难题</a><br>
+<p class="publication-meta no-margin"><a href="https://kns.cnki.net/kcms2/article/abstract?v=45FX-MmhZ-ELRIKRcgOmvxhWGIaGuBcC3BT9yzgs820W2EkR4ZJ1vlJecWPTZWRIAXdtU677EU9yybElv8ZVF4EpguyaIXdy48mfVChaxpvNeLD0faTl30fnfR_uTzuSNuUtGG6wggdjYJcR8bp6zxKtcwcg6NMb&uniplatform=NZKPT&language=CHS" target="_blank" rel="noopener noreferrer">通用智能框架下的纽康姆难题</a><br>
 <i>逻辑学研究</i>, 2019, 12 (04): 52–63.</p>
 
-<div class="button-container publication-entry-button-container">
+<div class="publication-entry-button-container">
 
 <button class="accordion" type="button">Abstract</button>
 
@@ -239,10 +239,10 @@ doi = {CNKI:SUN:LJXJ.0.2019-04-004}
 </article>
 
 <article class="publication-entry">
-<p class="publication-meta no-margin"><a class="publication-link" href="https://kns.cnki.net/kcms2/article/abstract?v=45FX-MmhZ-ELRIKRcgOmvxhWGIaGuBcC3BT9yzgs821M5WHCjbRaZkNDnZIw8YyMnA3RzOy-DEtau7RuLDojimmYT7vILLyrufo_zWYyXDNLtq8r5dSEDmsLNgQ8QecZ19j3PHHllMhXp6EKNDL1qFMLGUla992g&uniplatform=NZKPT&language=CHS" target="_blank" rel="noopener noreferrer">莱布尼茨、计算主义与两个哲学难题</a><br>
+<p class="publication-meta no-margin"><a href="https://kns.cnki.net/kcms2/article/abstract?v=45FX-MmhZ-ELRIKRcgOmvxhWGIaGuBcC3BT9yzgs821M5WHCjbRaZkNDnZIw8YyMnA3RzOy-DEtau7RuLDojimmYT7vILLyrufo_zWYyXDNLtq8r5dSEDmsLNgQ8QecZ19j3PHHllMhXp6EKNDL1qFMLGUla992g&uniplatform=NZKPT&language=CHS" target="_blank" rel="noopener noreferrer">莱布尼茨、计算主义与两个哲学难题</a><br>
 <i>科学技术哲学研究</i>, 2019, 36 (06): 26–31.</p>
 
-<div class="button-container publication-entry-button-container">
+<div class="publication-entry-button-container">
 
 <button class="accordion" type="button">Abstract</button>
 
@@ -286,10 +286,10 @@ doi = {CNKI:SUN:KXBZ.0.2019-06-005}
 </article>
 
 <article class="publication-entry">
-<p class="publication-meta no-margin"><a class="publication-link" href="https://kns.cnki.net/kcms2/article/abstract?v=45FX-MmhZ-HNIlkj_wN5BedavnQxumd0FttzbD39laGDiNMGoXN5mCY3FPSIBMq1nI8YcGObicCtuFRdg3ae9yMnpd-MCxq3uTbHjcMXMF3yJAIVtuwacjA4tI7ak7kD9jDLLKuwkxFJr98nQVTsqkujTif0FFgM&uniplatform=NZKPT&language=CHS" target="_blank" rel="noopener noreferrer">莱布尼茨哲学的一种现代阐释及其对通用人工智能的启示</a><br>
+<p class="publication-meta no-margin"><a href="https://kns.cnki.net/kcms2/article/abstract?v=45FX-MmhZ-HNIlkj_wN5BedavnQxumd0FttzbD39laGDiNMGoXN5mCY3FPSIBMq1nI8YcGObicCtuFRdg3ae9yMnpd-MCxq3uTbHjcMXMF3yJAIVtuwacjA4tI7ak7kD9jDLLKuwkxFJr98nQVTsqkujTif0FFgM&uniplatform=NZKPT&language=CHS" target="_blank" rel="noopener noreferrer">莱布尼茨哲学的一种现代阐释及其对通用人工智能的启示</a><br>
 <i>科学技术哲学研究</i>, 2020, 37 (04): 27–32.</p>
 
-<div class="button-container publication-entry-button-container">
+<div class="publication-entry-button-container">
 
 <button class="accordion" type="button">Abstract</button>
 
@@ -333,10 +333,10 @@ doi = {CNKI:SUN:KXBZ.0.2020-04-005}
 </article>
 
 <article class="publication-entry">
-<p class="publication-meta no-margin"><a class="publication-link" href="https://book.douban.com/subject/30408706/" target="_blank" rel="noopener noreferrer">通用强化学习中的"善"与"先验"</a><br>
+<p class="publication-meta no-margin"><a href="https://book.douban.com/subject/30408706/" target="_blank" rel="noopener noreferrer">通用强化学习中的"善"与"先验"</a><br>
 <i>人工智能与大数据伦理, 科学出版社</i>, 2018, 9: 122–142.</p>
 
-<div class="button-container publication-entry-button-container">
+<div class="publication-entry-button-container">
 
 <button class="accordion" type="button">Abstract</button>
 
@@ -379,10 +379,10 @@ isbn = {9787030598721}
 </article>
 
 <article class="publication-entry">
-<p class="publication-meta no-margin"><a class="publication-link" href="https://pattern.swarma.org/book/1373bf24-b8ed-11ed-a7ef-0242ac170006" target="_blank" rel="noopener noreferrer">从算法复杂性到通用人工智能</a><br>
+<p class="publication-meta no-margin"><a href="https://pattern.swarma.org/book/1373bf24-b8ed-11ed-a7ef-0242ac170006" target="_blank" rel="noopener noreferrer">从算法复杂性到通用人工智能</a><br>
 <i>科学的极致——漫谈人工智能, 人民邮电出版社</i>, 2015, 5: 102–131.</p>
 
-<div class="button-container publication-entry-button-container">
+<div class="publication-entry-button-container">
 
 <button class="accordion" type="button">Abstract</button>
 
