@@ -27,8 +27,12 @@ walk(siteRoot);
 const failures = [];
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file, "utf8");
-  const label = path.relative(siteRoot, file);
+  const label = path.relative(siteRoot, file).replace(/\\/g, "/");
   if (/^(?:google|yandex)[^/]*\.html$|^(?:404|offline)\.html$/i.test(label)) continue;
+  // Quarto RevealJS pages and generated presentation support files are
+  // standalone presentations, not normal document-layout pages.
+  if (/^posts\/.*\.html$/i.test(label) && /class=["'][^"']*\breveal\b/i.test(html)) continue;
+  if (/^site_libs\//i.test(label)) continue;
   // Quarto alias pages are JS redirects, not authored content pages.
   if (/<title>Redirect<\/title>/i.test(html)) continue;
   if (!/<meta\b[^>]*\bname=["']description["'][^>]*\bcontent=["'][^"']+["']/i.test(html)) failures.push(`${label}: missing meta description`);

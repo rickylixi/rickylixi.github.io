@@ -60,6 +60,7 @@ if (!fs.existsSync(site)) throw new Error("Missing _site directory");
 
 const urls = walk(site)
   .map((file) => path.relative(site, file).replace(/\\/g, "/"))
+  .filter((relative) => !relative.startsWith("site_libs/"))
   .filter((relative) => !/^(404|offline)\.html$/.test(relative))
   .filter((relative) => !/^(google|yandex)[^/]*\.html$/i.test(relative))
   .filter((relative) => {

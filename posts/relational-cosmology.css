@@ -1,0 +1,63 @@
+.reveal {
+  font-family: "Inter", "Noto Serif CJK SC", "Microsoft YaHei", sans-serif;
+}
+
+.reveal h1,
+.reveal h2,
+.reveal h3 {
+  text-transform: none;
+}
+
+.reveal h1 {
+  font-size: 1.8em;
+}
+
+.reveal h2 {
+  font-size: 1.45em;
+}
+
+.reveal h3 {
+  font-size: 1.15em;
+  font-weight: 500;
+}
+
+.reveal li {
+  margin-bottom: 0.28em;
+  line-height: 1.28;
+}
+
+.reveal .slides section.smaller,
+.reveal section.smaller {
+  font-size: 0.74em;
+}
+
+.reveal blockquote {
+  width: 92%;
+  margin: 0.5em auto;
+  font-size: 0.82em;
+  line-height: 1.45;
+  box-shadow: none;
+}
+
+.reveal .columns {
+  display: flex;
+  align-items: center;
+  gap: 2%;
+}
+
+.reveal .column {
+  min-width: 0;
+}
+
+.reveal .column.left {
+  width: 47%;
+}
+
+.reveal .column.right {
+  width: 51%;
+}
+
+.reveal .final-slide img {
+  max-height: 52vh;
+  object-fit: contain;
+}
