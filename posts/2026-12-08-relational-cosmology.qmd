@@ -8,7 +8,7 @@ aliases:
 lang: zh-Hans
 institute: "Department of Philosophy, Central South University"
 image: /image/tree-face.jpg
-image-alt: "由树枝与枝叶构成的人脸意象"
+image-alt: "树枝与枝叶构成的人脸意象"
 format:
   revealjs:
     theme: simple
@@ -112,9 +112,9 @@ citation_online_date: "2026-12-08"
 
 <div class="column right">
 
-![用手抖动绳子形成传播的波形](../image/wave1.png){width="80%" fig-alt="用手抖动绳子形成传播的波形"}
+![用手抖动绳子形成传播的波形](../image/wave1.png){width="70%" fig-alt="用手抖动绳子形成传播的波形"}
 
-![波包向右传播的示意图](../image/wave.png){width="80%" fig-alt="波包向右传播的示意图"}
+![波包向右传播的示意图](../image/wave.png){width="70%" fig-alt="波包向右传播的示意图"}
 
 </div>
 
