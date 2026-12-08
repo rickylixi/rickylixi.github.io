@@ -20,7 +20,7 @@ function write(name, content) {
 
 const newTab = '{target="_blank" rel="noopener noreferrer"}';
 
-function mdLink(title, href, className) {
+function mdLink(title, href) {
   let isInternal = false;
   try {
     const url = new URL(href, "https://rickylixi.github.io");
@@ -30,8 +30,8 @@ function mdLink(title, href, className) {
   const isPdf = /\.pdf$/i.test(href.split(/[?#]/, 1)[0]);
   const shouldOpenNewTab = !isInternal || isPdf;
   const attrs = shouldOpenNewTab
-    ? (className ? `{.${className} target="_blank" rel="noopener noreferrer"}` : newTab)
-    : (className ? `{.${className}}` : "");
+    ? newTab
+    : "";
   return `[${title}](${href})${attrs}`;
 }
 
@@ -96,10 +96,7 @@ const courseKeys = Object.keys(teaching).filter(
 );
 const courseSections = courseKeys.map((key) => {
   const course = teaching[key];
-  const advanced = course.advanced_material
-    ? `\n${mdLink(course.advanced_material.text, course.advanced_material.link, "advanced-material")}\n`
-    : "";
-  return `## ${course.title}\n\n${course.description}\n${advanced}\n${linkList(course.resources)}\n`;
+  return `## ${course.title}\n\n${course.description}\n${linkList(course.resources)}\n`;
 });
 
 const group = teaching.causality_reading_group;
