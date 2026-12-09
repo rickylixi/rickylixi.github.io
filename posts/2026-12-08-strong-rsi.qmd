@@ -26,7 +26,7 @@ citation_online_date: "2026-12-08"
 
 ## Abstract
 
-Recursive Self-Improvement (RSI) represents the theoretical pinnacle of autonomous machine intelligence, originating in John von Neumann's conjecture of a critical complexity threshold separating evolutionary degeneration from open-ended growth. In this paper, we establish a rigorous computability and information-theoretic foundation for RSI. First, we identify a fundamental impossibility barrier in closed systems: standard (unparameterized) Kleene fixpoint recursion cannot sustain genuine RSI in unknown environments. By integrating Levin's Laws of Information Conservation with recent results establishing that general goal-directed agents necessarily contain predictive world models, we prove that deterministic closed-loop self-rewriting cannot generate environmental mutual information *ex nihilo*. To break informational closure, we formulate *Weak RSI* via Kleene's Fixpoint Theorem with Parameters, where history and computational budget are absorbed as environmental parameters. Crucially, we demonstrate that Weak RSI is weakly dominated by direct "Scaling Up" of compute and data: when the optimizer remains fixed, local iterative mutation confers no asymptotic advantage over global synthesis. Consequently, RSI is mathematically non-trivial if and only if the optimizer itself undergoes recursive modification (*Strong RSI*). To overcome the threat of an infinite regress of meta-optimizers, we establish the *Uniform Kleene Fixpoint Theorem with Parameters* by extending Lawvere's categorical fixpoint theorem to pointed magmoidal categories with diagonals and parameters. This yields a single, total computable fixpoint generator that uniformly governs the recursive transformation of both policy and optimizer across all generations without requiring external meta-level supervision. Finally, we formulate an operational architecture and execution protocol for a Strong RSI Agent, establish the formal conditions under which self-modification halts (evolutionary stasis), propose a dual safety framework combining soft parameter priors with proof-carrying hard constraints, and bridge self-referential optimization with the computational study of consciousness via Integrated Information Theory.
+Recursive Self-Improvement (RSI) represents the theoretical pinnacle of autonomous machine intelligence, originating in John von Neumann's conjecture of a critical complexity threshold separating evolutionary degeneration from open-ended growth. Recently, Zhang et al. (2026) established a computability and information-theoretic foundation for RSI. Inspired by Zhang et al. (2026), in this paper, we identify a fundamental impossibility barrier in closed systems: standard (unparameterized) Kleene fixpoint recursion cannot sustain genuine RSI in unknown environments. By integrating Levin's Laws of Information Conservation with recent results establishing that general goal-directed agents necessarily contain predictive world models, we prove that deterministic closed-loop self-rewriting cannot generate environmental mutual information *ex nihilo*. To break informational closure, we formulate *Weak RSI* via Kleene's Fixpoint Theorem with Parameters, where history and computational budget are absorbed as environmental parameters. Crucially, we demonstrate that Weak RSI is weakly dominated by direct "Scaling Up" of compute and data: when the optimizer remains fixed, local iterative mutation confers no asymptotic advantage over global synthesis. Consequently, RSI is mathematically non-trivial if and only if the optimizer itself undergoes recursive modification (*Strong RSI*). To overcome the threat of an infinite regress of meta-optimizers, we establish the *Uniform Kleene Fixpoint Theorem with Parameters* by extending Lawvere's categorical fixpoint theorem to pointed magmoidal categories with diagonals and parameters. This yields a single, total computable fixpoint generator that uniformly governs the recursive transformation of both policy and optimizer across all generations without requiring external meta-level supervision. Finally, we formulate an operational architecture and execution protocol for a Strong RSI Agent, establish the formal conditions under which self-modification halts (evolutionary stasis), propose a dual safety framework combining soft parameter priors with proof-carrying hard constraints, and bridge self-referential optimization with the computational study of consciousness via Integrated Information Theory.
 
 **Keywords:** Recursive Self-Improvement, Von Neumann's Complexity Threshold, Kleene Fixpoint Theorem, Levin Information Conservation.
 
@@ -66,7 +66,7 @@ is depicted as a self-amplifying cascade:
 
 <script type="text/tikz">
 \usetikzlibrary{cd}
-\begin{tikzcd}[column sep=small]
+\begin{tikzcd}
 & & & \reflectbox{$\ddots$} \\
 & & \text{Synthesizes smarter $\mathtt{AI}^{++}$} \ar[ur] \\
 & \text{Synthesizes smarter $\mathtt{AI}^{+}$} \ar[ur] \\
@@ -77,9 +77,9 @@ is depicted as a self-amplifying cascade:
 ### Manin's self-referential room
 
 Yuri Manin's 1987 example of a room and its map provides an even more
-concrete picture of self-reference. Imagine a detailed plan of a room placed
-on a table inside the room. The plan also marks the table and the plan itself.
-If the furniture depicted on the plan can be cut out and rearranged, the plan
+concrete picture of self-reference. Imagine a detailed map of a room placed
+on a table inside the room. The map also marks the table and the map itself.
+If the furniture depicted on the map can be cut out and rearranged, the map
 becomes a model of possible states of the room, and the actual furniture can
 be moved according to the diagram. The map is both about the room and situated
 inside the room it represents.
@@ -627,7 +627,7 @@ Strong RSI:
 
 <script type="text/tikz">
 \usetikzlibrary{cd}
-\begin{tikzcd}[column sep=huge,row sep=large]
+\begin{tikzcd}
 S_t=\langle g_t,\pi_t\rangle \ar[r,"r"]
 & e_t(y):=r(\ulcorner g_t\urcorner,y) \ar[r,"y_t"]
 & S_{t+1}:=e_t(y_t)=\langle g_{t+1},\pi_{t+1}\rangle
@@ -707,7 +707,7 @@ RSI Agent interacting with an unknown stochastic environment $Q$:
 
 <script type="text/tikz">
 \usetikzlibrary{cd}
-\begin{tikzcd}[column sep=huge]
+\begin{tikzcd}
 \text{Strong RSI Agent }S_t
 \ar[r,bend left=25,"{\langle a_t,S_{t+1}\rangle}"]
 & \text{Environment }Q
@@ -969,7 +969,7 @@ Consider the commutative diagram below:
 
 <script type="text/tikz">
 \usetikzlibrary{cd}
-\begin{tikzcd}[column sep=huge,row sep=large]
+\begin{tikzcd}
 T\otimes(X\otimes X)\ar[rrr,"1_T\otimes f"]
 & & & T\otimes Z\ar[d,"\alpha"]\\
 T\otimes X\ar[u,"1_T\otimes\Delta_X"]
