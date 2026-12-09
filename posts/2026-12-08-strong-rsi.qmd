@@ -914,6 +914,7 @@ parameterized categorical fixpoint of $\alpha$: $$\begin{equation}
 ::: proof
 Consider the commutative diagram below:
 
+<div class="tikz-scroll">
 <script type="text/tikz">
 \usetikzlibrary{cd}
 \begin{tikzcd}[column sep=huge, row sep=huge]
@@ -922,6 +923,7 @@ T \otimes X \ar[u,"1_T \otimes \Delta_X"] & T\otimes T \ar[l,"1_T\otimes y"'] \a
 & T \ar[r,"y"'] \ar[u,"\Delta_T"] & X \ar[u,"\Delta_X"'] 
 \end{tikzcd}
 </script>
+</div>
 
 *Figure: Commutative diagram for the Lawvere Fixpoint Theorem with Parameters.*
 

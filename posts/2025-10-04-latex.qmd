@@ -52,6 +52,7 @@ $$P_k(x)=\sum\limits_{n=0}^k\dfrac{f^{(n)}(a)}{n!}(x-a)^n$$
 
 ## TikZ画图
 
+<div class="tikz-scroll">
 <script type="text/tikz">
 \usetikzlibrary{cd}
 \begin{tikzcd}[column sep=huge, row sep=huge]
@@ -60,7 +61,9 @@ T \otimes X \ar[u,"1_T \otimes \Delta_X"] & T\otimes T \ar[l,"1_T\otimes y"'] \a
 & T \ar[r,"y"'] \ar[u,"\Delta_T"] & X \ar[u,"\Delta_X"'] 
 \end{tikzcd}
 </script>
+</div>
 
+<div class="tikz-scroll">
 <script type="text/tikz">
 \begin{tikzpicture}[line width=7pt,line cap=round,line join=round]
   \draw[green] (0,0) circle (2);
@@ -68,4 +71,5 @@ T \otimes X \ar[u,"1_T \otimes \Delta_X"] & T\otimes T \ar[l,"1_T\otimes y"'] \a
   \draw[red] (1.2,0.45) -- (0.72,0.9) -- (0,0) -- (0.72,-0.9) -- (1.2,-0.2);
 \end{tikzpicture}
 </script>
+</div>
 
