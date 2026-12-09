@@ -10,6 +10,8 @@ format:
   html:
     toc: true
     toc-depth: 3
+    include-in-header:
+      - ../includes/tikzjax.html
     include-after-body: ../includes/giscus.html
 author: "Xi Li"
 image: /image/agent-world-model.jpg

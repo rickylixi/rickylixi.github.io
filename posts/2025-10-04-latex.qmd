@@ -7,6 +7,8 @@ aliases:
   - /blog/2025/10/04/latex.html
 format:
   html:
+    include-in-header:
+      - ../includes/tikzjax.html
     include-after-body: ../includes/giscus.html
 author: "Xi Li"
 image: /image/optimized/turing-machine1.avif
