@@ -1,6 +1,10 @@
-### [Omega](/posts/2026-12-08-relational-cosmology.html)
+### [缘起性空的关系主义宇宙](/posts/2026-12-08-relational-cosmology.html)
 
-2026-12-08 — 基于斯莫林的关系主义宇宙观，及龙树菩萨对实体、时空、因果、语言与观察者的论述.
+2026-12-08 — 基于斯莫林对莱布尼茨关系主义宇宙观、以及罗韦利对龙树菩萨中观思想的论述制作的幻灯片.
+
+### [Strong Recursive Self-Improvement Agent](/posts/2026-12-08-strong-rsi.html)
+
+2026-12-08 — A computability and information-theoretic foundation for recursive self-improvement, weak RSI, strong RSI, safety, and machine consciousness.
 
 ### [白居易眼中的音乐及后来的致敬者](/posts/2025-10-27-music.html)
 

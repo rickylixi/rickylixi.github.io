@@ -896,6 +896,48 @@ div.panel.show {
   margin-top: 0.75rem;
 }
 
+.theorem,
+.proposition,
+.corollary,
+.proof,
+.algorithm,
+.algorithmic {
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  background-color: var(--surface-soft);
+}
+
+.theorem,
+.proposition,
+.corollary {
+  border-left: 4px solid var(--color-primary);
+}
+
+.proof {
+  border-left: 4px solid var(--color-text-light);
+}
+
+
+.theorem-title {
+  margin-bottom: 0.75rem;
+  color: var(--color-heading);
+  font-size: 1.05em;
+  font-weight: 700;
+}
+
+.strong-rsi-algorithm {
+  margin-bottom: 1.5rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  background-color: var(--surface-soft);
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  line-height: 1.55;
+}
+
 /* Mobile Responsiveness */
 @media (max-width: 768px) {
   .wrapper {

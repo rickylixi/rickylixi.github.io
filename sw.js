@@ -1,6 +1,6 @@
 const ASSET_MANIFEST = {
   "styles": "/stylesheets/styles.min.css",
-  "hash": "4dde519dfd"
+  "hash": "ee0e94577f"
 };
 const HASH = ASSET_MANIFEST?.hash || "v1";
 const STATIC_CACHE = `rickylixi-static-${HASH}`;

@@ -1,0 +1,1175 @@
+---
+title: "Strong Recursive Self-Improvement Agent"
+date: 2026-12-08
+description: "A computability and information-theoretic foundation for recursive self-improvement, weak RSI, strong RSI, safety, and machine consciousness."
+categories: [AI, Recursive Self-Improvement, Computability, Lawvere, Philosophy]
+aliases:
+  - /blog/2026/12/08/strong-rsi.html
+lang: en
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    include-after-body: ../includes/giscus.html
+author: "Xi Li"
+image: /image/agent-world-model.jpg
+image-alt: "An agent-world-model diagram"
+citation_author: "Xi Li"
+citation_title: "Strong Recursive Self-Improvement Agent"
+citation_publication_date: "2026-12-08"
+citation_online_date: "2026-12-08"
+---
+
+# Strong Recursive Self-Improvement Agent
+
+<p><small>December 8, 2026</small><span id="page-views-wrapper" hidden> • <small id="page-views">Loading views...</small></span></p>
+
+## Abstract
+
+Recursive Self-Improvement (RSI) represents the theoretical pinnacle of autonomous machine intelligence, originating in John von Neumann's conjecture of a critical complexity threshold separating evolutionary degeneration from open-ended growth. In this paper, we establish a rigorous computability and information-theoretic foundation for RSI. First, we identify a fundamental impossibility barrier in closed systems: standard (unparameterized) Kleene fixpoint recursion cannot sustain genuine RSI in unknown environments. By integrating Levin's Laws of Information Conservation with recent results establishing that general goal-directed agents necessarily contain predictive world models, we prove that deterministic closed-loop self-rewriting cannot generate environmental mutual information *ex nihilo*. To break informational closure, we formulate *Weak RSI* via Kleene's Fixpoint Theorem with Parameters, where history and computational budget are absorbed as environmental parameters. Crucially, we demonstrate that Weak RSI is weakly dominated by direct "Scaling Up" of compute and data: when the optimizer remains fixed, local iterative mutation confers no asymptotic advantage over global synthesis. Consequently, RSI is mathematically non-trivial if and only if the optimizer itself undergoes recursive modification (*Strong RSI*). To overcome the threat of an infinite regress of meta-optimizers, we establish the *Uniform Kleene Fixpoint Theorem with Parameters* by extending Lawvere's categorical fixpoint theorem to pointed magmoidal categories with diagonals and parameters. This yields a single, total computable fixpoint generator that uniformly governs the recursive transformation of both policy and optimizer across all generations without requiring external meta-level supervision. Finally, we formulate an operational architecture and execution protocol for a Strong RSI Agent, establish the formal conditions under which self-modification halts (evolutionary stasis), propose a dual safety framework combining soft parameter priors with proof-carrying hard constraints, and bridge self-referential optimization with the computational study of consciousness via Integrated Information Theory.
+
+**Keywords:** Recursive Self-Improvement, Von Neumann's Complexity Threshold, Kleene Fixpoint Theorem, Levin Information Conservation.
+
+## Introduction: The Grand Challenge of Recursive Self-Improvement
+
+### Von Neumann's Complexity Threshold
+
+The aspiration toward machines capable of autonomous self-transcendence
+has fascinated theoretical computer science and artificial intelligence
+since their inception. In his seminal lectures on the theory of complex
+automata, John von Neumann (1966) articulated a profound
+evolutionary dichotomy: there is a critical threshold of complexity:
+automata below this threshold will produce offspring that are strictly
+less complex or functionally degraded compared to their ancestors,
+leading inexorably to systemic decay. Conversely, once an automaton
+surpasses this critical threshold, it can generate offspring of equal or
+greater organizational complexity, thereby initiating open-ended,
+unbounded evolution.
+
+This threshold can also be illustrated by Turing's analogy of a critical
+reaction: Ada Lovelace argued that machines can only carry out what we
+tell them to do. An idea injected into a machine may provoke a short-lived
+response and then disappear, like a string struck by a hammer or a neutron
+introduced into a subcritical reactor. In a sufficiently large reactor,
+however, one injected neutron may trigger a sustained, amplifying reaction.
+The same analogy raises a threshold question for minds and machines. Most
+minds may remain subcritical, so that one idea produces at most one idea in
+return. A smaller set may be supercritical, allowing one idea to unfold into
+a cascade of secondary, tertiary, and deeper-level theories. Can a machine
+be made supercritical?
+
+Shortly thereafter, I. J. Good (1965) popularized this vision as
+the "intelligence explosion"---the idea that an ultra-intelligent
+machine could design even better machines, triggering an exponential
+runaway of cognitive capacity. Graphically, this positive feedback loop
+is depicted as a self-amplifying cascade:
+
+<script type="text/tikz">
+\usetikzlibrary{cd}
+\begin{tikzcd}[column sep=small]
+& & & \reflectbox{$\ddots$} \\
+& & \text{Synthesizes smarter $\mathtt{AI}^{++}$} \ar[ur] \\
+& \text{Synthesizes smarter $\mathtt{AI}^{+}$} \ar[ur] \\
+\text{Initial intelligent AI} \ar[ur]
+\end{tikzcd}
+</script>
+
+### Manin's self-referential room
+
+Yuri Manin's 1987 example of a room and its map provides an even more
+concrete picture of self-reference. Imagine a detailed plan of a room placed
+on a table inside the room. The plan also marks the table and the plan itself.
+If the furniture depicted on the plan can be cut out and rearranged, the plan
+becomes a model of possible states of the room, and the actual furniture can
+be moved according to the diagram. The map is both about the room and situated
+inside the room it represents.
+
+<figure>
+<img src="../image/map-on-table.jpeg" alt="Room map containing the table and itself" style="width:72%">
+<figcaption>Manin's room-and-map example: a representation is embedded in the world it represents.</figcaption>
+</figure>
+
+Despite its intuitive appeal, this visionary prospect has long lacked a
+unified mathematical foundation. In particular, it presents two
+fundamental theoretical challenges:
+
+1.  **The Threshold Problem:** How can von Neumann's "critical
+    complexity threshold" be formally and constructively characterized
+    in computability-theoretic terms?
+
+2.  **The Evolutionary Dynamics Problem:** What computational mechanism
+    can sustain continuous, unbounded self-modification without
+    degenerating into informational exhaustion, vacuous triviality, or
+    semantic collapse?
+
+### From the Gödel Machine to the Introspective Loop
+
+An early and influential formalization of this vision is Jürgen
+Schmidhuber's *Gödel Machine* (2009). A Gödel machine
+consists of an execution unit (*Solver*) and a proof-search algorithm
+(*Searcher*) running concurrently in a shared computing environment. The
+Searcher systematically searches for a mathematical proof that modifying
+the software (including the Solver and Searcher themselves) will
+strictly increase future expected cumulative utility according to a
+formal axiomatic utility specification. Upon discovering such a proof,
+it executes the self-modification, enshrining the principle:
+
+::: center
+*"I want to transform into a self capable of acquiring greater expected
+utility."*
+:::
+
+<figure>
+<img src="../image/godelmachine.jpg" alt="Schmidhuber's Gödel Machine diagram" style="width:72%">
+<figcaption>Schmidhuber's Gödel Machine separates a Searcher from a Solver and permits a software modification only after the Searcher proves that the modification will improve expected utility.</figcaption>
+</figure>
+
+While mathematically foundational, the classical Gödel machine relies on
+global axiomatic verification within a formal system, making it
+computationally intractable and susceptible to Gödelian incompleteness
+obstacles in complex, partially observable environments. It also has a
+crucial goal-orthogonality problem: with a badly chosen utility function,
+the Searcher is motivated to converge to a “poor” program rather than an
+objective improvement.
+
+<figure id="fig:zhang-self" data-latex-placement="H">
+<img src="../image/zhangjiang-self.jpeg" alt="Introspective loop of self-referential improvement" style="width:88.0%" />
+<figcaption>The introspective loop of self-referential improvement in
+autonomous agent architectures (adapted from Zhang et al. (2026)).</figcaption>
+</figure>
+
+Recently, Zhang, Yuan, and Zhang (2026) operationalized
+this threshold in the context of Large Language Models (LLMs) and
+autonomous introspective agents. They identified the critical threshold
+for recursive self-improvement as the operational closure of a
+four-stage introspective loop:
+
+<script type="text/tikz">
+\usetikzlibrary{positioning,arrows}
+\begin{tikzpicture}
+\node[draw,inner sep=6pt] (sm) {\textbf{Self-Modeling}};
+\node[draw,inner sep=6pt,right=10mm of sm] (ss) {\textbf{Self-Simulation}};
+\node[draw,inner sep=6pt,right=10mm of ss] (se) {\textbf{Self-Evaluation}};
+\node[draw,inner sep=6pt,right=10mm of se] (smo) {\textbf{Self-Modification}};
+\draw[->] (sm) -- (ss);
+\draw[->] (ss) -- (se);
+\draw[->] (se) -- (smo);
+\end{tikzpicture}
+</script>
+
+In this pipeline:
+
+- **Self-Modeling:** The agent maintains an explicit, inspectable
+  representation of its own computational identity, cognitive
+  capabilities, and behavioral policy.
+
+- **Self-Simulation:** The agent emulates candidate software variants
+  and hypothetical behavioral trajectories under bounded computational
+  horizons.
+
+- **Self-Evaluation:** The empirical utilities, safety constraints, and
+  alignment objectives of candidate variants are scored against internal
+  benchmarks.
+
+- **Self-Modification:** If a candidate variant strictly outperforms the
+  incumbent under the evaluated metrics, the agent updates its own code
+  or parameter weights, committing the mutation into production.
+
+### The Central Dilemma: Informational Closure vs. Meta-Regress
+
+When we attempt to translate this introspective pipeline into a formal
+computability-theoretic system, two deep mathematical dilemmas arise:
+
+- **The Informational Barrier:** If an agent modifies its code purely
+  through internal computation, how can it become genuinely smarter in
+  an unknown, complex external environment? As we will prove,
+  closed-loop algorithmic deduction is strictly bounded by Leonid
+  Levin's Laws of Information Conservation: an algorithm cannot generate
+  mutual information with an external environment *ex nihilo*.
+
+- **The Meta-Regress Barrier:** If we permit the optimizer itself to
+  evolve alongside the policy, how do we guarantee the mathematical
+  validity and halting of each evolutionary step? Applying fixed-point
+  theorems naively at each generation requires an infinite hierarchy of
+  meta-optimizers, meta-meta-optimizers, and so forth, destroying the
+  autonomy of the system.
+
+### Our Contributions
+
+Inspired by Zhang et al. (2026), we further improve their work by
+delivering a more rigorous computability foundation for Recursive
+Self-Improvement:
+
+1.  We prove that unparameterized Kleene fixpoint recursion cannot
+    sustain genuine RSI in unknown environments, demonstrating that
+    deductive self-improvement is informationally closed.
+
+2.  We formalize **Weak RSI** using Kleene's Fixpoint Theorem with
+    Parameters, where environmental interaction history and compute
+    budgets are explicitly absorbed into the recursion.
+
+3.  We establish that direct "Scaling Up" of compute and data weakly
+    dominates Weak RSI, proving that recursive self-improvement is
+    non-trivial if and only if the optimizer itself evolves recursively
+    (**Strong RSI**).
+
+4.  We formulate and prove the **Uniform Kleene Fixpoint Theorem with
+    Parameters** via an extension of Lawvere's categorical fixpoint
+    theorem, providing a single fixpoint generator $r$ that governs the
+    entire multi-generational evolution of both policy and optimizer,
+    permanently halting the meta-optimizer regress.
+
+5.  We formalize the operational architecture of a Strong RSI Agent,
+    establish the conditions of evolutionary stasis, propose dual safety
+    mechanisms, and examine the connection between structural
+    introspection and machine consciousness.
+
+## The Informational Obstruction to Closed-Loop Self-Improvement
+
+### Naive Kleene Fixpoint Recursion
+
+A natural starting point in theoretical computer science is to formalize
+self-referential program rewriting via Kleene's Second Recursion
+Theorem (1952). Let $\mathbb{N}$ denote the set of natural
+numbers (which effectively indexes all programs via a fixed acceptable
+Gödel numbering), and let
+$\varphi_e \colon \mathbb{N} \rightharpoonup \mathbb{N}$ denote the
+partial computable function computed by the program with index $e$. We
+write $\varphi_a \simeq \varphi_b$ to denote the Kleene semantic equivalence
+relation: for all inputs $x \in \mathbb{N}$, $\varphi_a(x)$ and
+$\varphi_b(x)$ are either both undefined ($\uparrow$) or both defined
+($\downarrow$) and equal.
+
+::: theorem
+<div class="theorem-title">Kleene's Second Recursion Theorem</div>
+For every total computable function
+$g \colon \mathbb{N} \to \mathbb{N}$, there exists an index
+$e \in \mathbb{N}$ such that $$\varphi_e \simeq \varphi_{g(e)}.$$
+:::
+
+This theorem separates syntactic modification from semantic modification.
+One can systematically change a program by $n \mapsto g(n)$, but in general
+cannot systematically change the program's logical behavior merely by
+changing its code. Kleene's result says that, for every effective code
+transformation $g$, there is a fixed point program $e$ whose behavior is
+semantically equivalent to $g$ applied to $e$. The same idea gives a useful
+metaphor for viruses: even if an antivirus updates every virus $V_n$ through
+a systematic transformation $g$, Kleene's theorem guarantees the existence
+of a virus $V_e$ satisfying $V_e \simeq V_{g(e)}$, so that the updated
+antivirus may not eliminate that fixed point.
+
+At first glance, one might attempt to instantiate RSI by defining an
+introspective optimizer: $$g \coloneq M \circ V \circ f_T,$$ where $f_T$
+is a resource-bounded emulator running candidate programs up to time
+horizon $T$, $V$ evaluates their empirical utility, and $M$ generates an
+improved program variant. Iterative self-improvement would then proceed
+by closed-loop, autonomous recursion[^1]: $$\begin{aligned}
+S_0 &\coloneq e, \\
+S_n &\coloneq g^n(S_0). 
+\end{aligned}$$
+
+We now establish that this naive, unparameterized recursion is
+fundamentally incapable of achieving genuine recursive self-improvement
+in complex, uncertain environments.
+
+### General Agents Contain World Models
+
+To evaluate what constitutes genuine intelligence improvement, we
+examine the formal requirements of general goal-directed agency. In any
+complex, stochastic, or partially observable environment $Q$, an agent
+achieves substantive and generalizable improvement, $V(S_n) \gg V(S_0)$,
+if and only if $S_n$ acquires a more accurate predictive world model of
+$Q$.
+
+<figure id="fig:world-model" data-latex-placement="H">
+<img src="../image/agent-world-model.jpg" alt="World model recovered from a goal-directed agent" style="width:72.0%" />
+<figcaption>The world model can be recovered from the general
+goal-directed agent (adapted from Richens et al. (2025)).</figcaption>
+</figure>
+
+As recently proved by Richens, Abel, Bellot, and Everitt (2025), any agent capable of generalizing across a rich domain of
+multi-step goal-directed tasks must contain a predictive world model of
+its environment (see the figure above). The relationship between agent components
+is characterized by three fundamental inversions:
+
+1.  **Planning / Reinforcement Learning:**
+    $\text{World Model} + \text{Goal} \longrightarrow \text{Policy}$
+
+2.  **Inverse Reinforcement Learning:**
+    $\text{World Model} + \text{Policy} \longrightarrow \text{Goal}$
+
+3.  **System Identification:**
+    $\text{Policy} + \text{Goal} \longrightarrow \text{World Model}$
+
+Consequently, substantive improvement in general task performance
+implies a strict increase in the algorithmic mutual information between
+the agent's internal program and the environmental ground truth $Q$:
+$$\begin{equation}
+I(S_n; Q) \gg I(S_0; Q).
+\label{eq:info-gain-requirement}
+\end{equation}$$
+
+### Levin's Laws of Information Conservation
+
+Let $K(x)$ denote the prefix Kolmogorov complexity of string $x$, and
+let $I(x; y) \coloneq K(x) + K(y) - K(x, y)$ denote the algorithmic
+mutual information between $x$ and $y$ (defined up to an additive
+constant $O(1)$). In algorithmic information theory, Leonid Levin (1974,
+1984) established that algorithmic mutual information satisfies a
+strict principle of conservation:
+
+::: theorem
+<div class="theorem-title">Levin's Laws of Information Conservation</div>
+[]{#thm:levin label="thm:levin"} Algorithmic mutual information cannot
+be created by deterministic computation or randomized processes:
+
+1.  For any computable function $f \colon \mathbb{N} \to \mathbb{N}$ and
+    any strings $x, y \in \mathbb{N}$: $$\begin{equation}
+      I(f(x); y) \;\mathrel{\overset{+}{\leq}}\; I(x; y),
+    \end{equation}$$ where $\mathrel{\overset{+}{\leq}}$ denotes inequality up to an additive
+    constant $O(K(f))$.
+
+2.  In probabilistic processes, if $z$ is generated by a randomized
+    algorithm from $x^*$, the probability of increasing mutual
+    information with $y$ by $n$ bits decays exponentially:
+    $$\begin{equation}
+      \sum_z m(z \mid x^*) \, 2^{I(z; y) - I(x; y)} \;\mathrel{\overset{\times}{\leq}}\; 1,
+    \end{equation}$$ where $\mathrel{\overset{\times}{\leq}}$ denotes inequality up to a
+    multiplicative constant, implying
+    $\mathbb{P}\big(I(z; y) - I(x; y) \geq n\big) \;\mathrel{\overset{\times}{\leq}}\; 2^{-n}$.
+:::
+
+Levin (1984) pithily summarized the philosophical core of this result:
+
+> "The information $I(x; y)$ has a remarkable invariance: it cannot be increased by deterministic algorithms or in random processes or with any combinations of both. This is natural, since if $x$ contains no information about $y$, there is little hope of finding out something about $y$ by processing $x$. Torturing an uninformed witness cannot give information about the crime!"
+
+### The Impossibility of Deductive RSI
+
+We can now state and prove the primary negative result:
+
+::: theorem
+<div class="theorem-title">Impossibility of Closed-Loop Deductive RSI</div>
+[]{#thm:impossibility-closed-rsi label="thm:impossibility-closed-rsi"}
+Let $Q$ be an unknown environment, and let $S_0 \in \mathbb{N}$ be an
+initial program. Let $g \colon \mathbb{N} \to \mathbb{N}$ be any total
+computable self-modifying program transformation. If the generational
+sequence is defined by closed-loop deterministic iteration
+$S_n \coloneq g^n(S_0)$, then the algorithmic information that the agent
+possesses regarding the environment cannot exceed its initial knowledge:
+$$\begin{equation}
+I(S_n; Q) \;\mathrel{\overset{+}{\leq}}\; I(S_0; Q) + K(g) + K(n).
+\label{eq:levin-bound}
+\end{equation}$$ Consequently, if the environment contains significant
+algorithmic complexity not encoded in $S_0$, genuine generalizable
+intelligence improvement across generations is impossible.
+:::
+
+::: proof
+The program $S_n$ at generation $n$ is computed
+deterministically via $\Phi(g, n, S_0) \coloneq g^n(S_0)$. Since $g$ is
+total computable, $\Phi$ is total computable with prefix complexity
+$K(\Phi) = O(1)$. By the first law of
+Levin's Laws of Information Conservation:
+$$I(S_n; Q) = I\big(g^n(S_0); Q\big) \;\mathrel{\overset{+}{\leq}}\; I\big(\langle g, n, S_0 \rangle; Q\big).$$
+Subadditivity and independence of program indices from external
+environment $Q$ yield:
+$$I\big(\langle g, n, S_0 \rangle; Q\big) \;\mathrel{\overset{+}{\leq}}\; I(S_0; Q) + K(g) + K(n).$$
+Since $K(g) + K(n)$ is fixed or grows at most logarithmically in $n$,
+$I(S_n; Q) - I(S_0; Q) \;\mathrel{\overset{+}{\leq}}\; K(g) + O(\log n)$, which contradicts
+the requirement $I(S_n; Q) \gg I(S_0; Q)$ for open-ended environmental
+adaptation. ◻
+:::
+
+::: corollary
+<div class="theorem-title">Informational Closure of Pure Deduction</div>
+Purely internal self-reflection, automated theorem proving, or code
+optimization cannot learn an external environment without active
+empirical observation. Unparameterized self-referential iteration is
+informationally closed.
+:::
+
+## Weak RSI: Parameterized Fixpoints and the Dominance of Direct Scaling
+
+### Parameterizing the Introspective Loop
+
+To overcome the informational barrier of
+the Impossibility of Closed-Loop Deductive RSI theorem, the self-modification loop
+must be coupled with external environmental entropy. We formalize this
+by transitioning from the unparameterized recursion theorem to *Kleene's
+Fixpoint Theorem with Parameters*:
+
+::: theorem
+<div class="theorem-title">Kleene's Fixpoint Theorem with Parameters</div>
+[]{#thm:param-kleene label="thm:param-kleene"} For every total
+computable function
+$g \colon \mathbb{N} \times \mathbb{N} \to \mathbb{N}$, there exists a
+total computable function $e \colon \mathbb{N} \to \mathbb{N}$ such that
+for all parameters $y \in \mathbb{N}$: $$\begin{equation}
+\varphi_{e(y)} \simeq \varphi_{g(e(y), y)}.
+\end{equation}$$
+:::
+
+We map this theorem into an autonomous agent architecture as follows:
+
+- **The Composite Optimizer:** Let
+  $g(x, y) \coloneq M\big(V(f(x, y))\big)$, where $f$ simulates the
+  execution of candidate program $x$ under environmental parameter $y$,
+  $V$ evaluates empirical utility, and $M$ constructs the modified
+  program code. The modifier $M$ updates and upgrades the program if
+  and only if the internal evaluation $V$ increases under the given
+  resource constraints.
+
+- **The Parameter Tuple:** We define the parameter at iteration $t$ as:
+  $$\begin{equation}
+    y_t \coloneq \langle h_{t-1}, c_t \rangle,
+  \end{equation}$$ where
+  $h_{t-1} \coloneq a_0 o_0 a_1 o_1 \cdots a_{t-1} o_{t-1}$ encodes the
+  complete empirical interaction history with environment $Q$ (actions
+  $a$ and observations $o$), and $c_t \in \mathbb{N}$ specifies an
+  explicit computational resource budget.
+
+- **Halting Guarantee via Resource Bounding:** The computational
+  constraint $c_t$ serves as a resource-bounded clock: any candidate
+  simulation exceeding $c_t$ steps is forcibly halted and assigned a
+  default penalty. This critical design choice guarantees that $f(x, y)$
+  is total, which ensures that the optimizer $g(x, y)$ is everywhere
+  defined ($\forall x, y: g(x, y)\!\downarrow$), satisfying the
+  prerequisite of
+  Kleene's Fixpoint Theorem with Parameters.
+
+- **Initial Bootstrapping ($t = 0$):** Given an initial prior
+  $h_\epsilon$ and compute allocation $c_0$, the initial parameter is
+  $y_0 \coloneq \langle h_\epsilon, c_0 \rangle$. The parameterized
+  fixpoint generator yields the foundational agent program:
+  $$\begin{equation}
+    S_0 \coloneq e(y_0).
+  \end{equation}$$
+
+- **Baseline Utility Preservation at Step 1:** By the fixpoint property:
+  $$\varphi_{S_1} \coloneq \varphi_{g(S_0, y_0)} \simeq \varphi_{S_0},$$
+  guaranteeing exact semantic and behavioral equivalence at the baseline
+  step: $V(S_1) = V(S_0)$.
+
+- **Evolutionary Iteration:** For subsequent generations $n \geq 1$,
+  incoming environmental feedback is accumulated into $y_n$. The
+  next-generation agent is obtained iteratively via: $$\begin{equation}
+    S_{n+1} \coloneq g(S_n, y_n).
+  \end{equation}$$ Self-improvement takes off from
+  $S_2 \coloneq g(S_1, y_1)$, producing an escalating performance
+  trajectory: $$\begin{equation}
+    V(S_0) = V(S_1) < V(S_2) < V(S_3) < \cdots
+  \end{equation}$$
+
+### Information Inflow under Weak RSI
+
+Unlike the unparameterized setting, Weak RSI breaks informational
+closure because empirical observations continually enter through the
+parameter channel $y_t$:
+
+::: proposition
+<div class="theorem-title">Information Inflow under Weak RSI</div>
+Under Weak RSI, the growth in algorithmic mutual information between the
+agent $S_n$ and environment $Q$ is bounded by the accumulated empirical
+observations: $$\begin{equation}
+I(S_n; Q) - I(S_0; Q) \;\mathrel{\overset{+}{\leq}}\; \sum_{i=0}^{n-1} I(y_i; Q \mid S_i) + K(g) + K(n).
+\label{eq:weak-rsi-info}
+\end{equation}$$
+:::
+
+Because the environment emits observations $o_i \sim Q$ that carry true
+empirical entropy, $\sum_{i=0}^{n-1} I(y_i; Q \mid S_i)$ is unbounded in
+rich environments, enabling continuous learning and world-model
+refinement.
+
+### "Scaling Up" Weakly Dominates "Weak RSI"
+
+Despite successfully integrating environmental feedback, Weak RSI
+suffers from a profound structural vulnerability when evaluated against
+contemporary scaling paradigms.
+
+Consider two alternative methods of constructing the $n$-th generation
+agent under an accumulated dataset $h_{n-1}$ and scaled compute budget
+$c_n$:
+
+1.  **Weak RSI (Iterative Mutation):** The agent evolves along the
+    historical Markovian chain $S_{n} = g(S_{n-1}, y_{n-1})$, where the
+    code transformation engine $g$ is fixed once and for all at
+    initialization.
+
+2.  **Direct Scaling (Fresh Global Synthesis):** The agent bypasses the
+    intermediate developmental history and directly evaluates the
+    parameterized fixpoint function on the scaled parameters:
+    $$\begin{equation}
+      S_n' \coloneq e(y_n), \quad \text{where } y_n = \langle h_{n-1}, c_n \rangle,
+    \end{equation}$$
+    and the compute budget $c_n$ encoded in $y_n$ is assumed to
+    increase with $n$.
+
+::: theorem
+<div class="theorem-title">Dominance of Direct Scaling over Weak RSI</div>
+[]{#thm:scaling-dominates-weak-rsi
+label="thm:scaling-dominates-weak-rsi"} Let $g = M \circ V \circ f$ be a
+fixed, static optimizer, and let $e$ be the associated parameterized
+fixpoint generator. Let $S_n$ be produced by the $n$-fold iterative
+execution of Weak RSI, and let $S_n' \coloneq e(y_n)$ be produced by
+direct scaling. Under any consistent internal bounded-horizon evaluation
+metric $V$: $$\begin{equation}
+V(S_n') \;\geq\; V(S_n).
+\end{equation}$$
+:::
+
+::: proof
+In Weak RSI, $S_n$ is the product of local greedy steps
+$S_i = g(S_{i-1}, y_{i-1})$. Because the optimizer $g$ has fixed
+algorithmic complexity $K(g) = O(1)$ and fixed inductive bias, its
+search space at each generation $i$ is constrained to a local
+neighborhood of $S_{i-1}$ reachable within computational budget $c_i$.
+
+In contrast, $S_n' = e(y_n)$ is synthesized directly by the fixpoint
+generator with global visibility of the entire history $h_{n-1}$ and the
+full scaled budget $c_n$. By definition of the fixpoint function $e$,
+$e(y_n)$ selects the optimal candidate program admissible under the
+global constraint $y_n$:
+$$e(y_n) = \operatorname*{arg\,max}_{x \in \operatorname{Prog}(c_n)} V\big(\varphi_x(h_{n-1})\big).$$
+Because the candidate space accessible to $e(y_n)$ contains the
+trajectory reachable by the myopic iterations of $g$, it immediately
+follows that $V(S_n') \geq V(S_n)$.
+
+From an external global perspective, one may not be able to decide which
+historical procedure is genuinely superior. From the resource-bounded
+internal perspective, however, direct scaling has access to the whole
+history and the full current budget, rather than only to the local
+neighborhood reachable from $S_{n-1}$. ◻
+:::
+
+::: corollary
+<div class="theorem-title">The Thesis of Strong RSI</div>
+Iterative self-improvement with a fixed, immutable optimizer offers no
+asymptotic theoretical advantage over directly retraining or
+synthesizing a fresh model under scaled compute and data. Recursive
+self-improvement is non-trivial, mathematically distinctive, and
+practically motivated only if the optimizer $g = M \circ V \circ f$
+itself is subject to recursive modification.
+:::
+
+This fundamental insight forces the transition from Weak RSI to **Strong
+RSI**.
+
+## Strong RSI and the Uniform Kleene Fixpoint Theorem with Parameters
+
+### The Threat of Infinite Meta-Optimizer Regress
+
+To formalize an agent whose optimizer evolves alongside its task policy,
+we represent the agent in program space $\Pi$ as a composite pair:
+$$\begin{equation}
+S \coloneq \langle g, \pi \rangle \in \Pi,
+\end{equation}$$ where $\pi \colon \mathcal{H} \to \mathcal{A}$ is the
+task policy responsible for emitting environment actions, and
+$g \colon \Pi \times \mathbb{N} \to \Pi$ is an optimizer responsible for
+updating both the policy and the optimizer itself.
+
+If we attempt to formulate this co-evolution using standard
+parameterized Kleene step-by-step:
+
+- The agent begins with an initial seed program
+  $S_0 \coloneq \langle g_0, \pi_0 \rangle$.
+
+- Given optimizer $g_0$,
+  Kleene's Fixpoint Theorem with Parameters guarantees the existence of a fixpoint
+  function $e_0$ such that
+  $S_1 \coloneq e_0(y_0) = \langle g_1, \pi_1 \rangle$.
+
+- In the next round, the optimizer has mutated into $g_1$.
+  Kleene's Fixpoint Theorem with Parameters must be invoked again to obtain a new
+  fixpoint function $e_1$, yielding
+  $S_2 \coloneq e_1(y_1) = \langle g_2, \pi_2 \rangle$.
+
+- In generation $t$, one must obtain $e_t$ corresponding to $g_t$ to
+  produce $S_{t+1} \coloneq e_t(y_t)$.
+
+This step-by-step construction raises a fatal meta-theoretical crisis:
+**Who computes $e_t$ from $g_t$?** If the transition from $g_t$ to $e_t$
+requires an external meta-optimizer $\mathcal{M}$, and updating
+$\mathcal{M}$ requires a meta-meta-optimizer $\mathcal{M}'$, the system
+plunges into an infinite regress:
+$$\text{Policy } \pi \;\longleftarrow\; \text{Optimizer } g \;\longleftarrow\; \text{Meta-Optimizer } \mathcal{M} \;\longleftarrow\; \text{Meta-Meta-Optimizer } \mathcal{M}' \;\longleftarrow\; \cdots$$
+Such an infinite tower destroys autonomous agency, as the system cannot
+be computationally closed.
+
+### The Uniform Kleene Fixpoint Theorem with Parameters
+
+To eliminate the infinite meta-regress, we establish that the extraction
+of fixpoint functions across all possible optimizers is uniformly
+computable by a single master algorithm.
+
+::: theorem
+<div class="theorem-title">Uniform Kleene Fixpoint Theorem with Parameters</div>
+[]{#thm:uniform-kleene-param label="thm:uniform-kleene-param"} There
+exists a total computable function
+$r \colon \mathbb{N} \times \mathbb{N} \to \mathbb{N}$ such that for all
+program indices $n \in \mathbb{N}$ and all parameters
+$y \in \mathbb{N}$: $$\begin{equation}
+\varphi_{r(n, y)} \simeq \varphi_{\varphi_n(r(n, y), y)}.
+\end{equation}$$
+:::
+
+We prove this theorem in
+the Appendix by extending Lawvere's categorical
+fixpoint theorem to pointed magmoidal categories with diagonals and
+parameters.
+
+### Unified Generational Trajectory of Strong RSI
+
+Armed with the Uniform Kleene theorem with parameters, the agent no
+longer requires an infinite hierarchy of meta-optimizers. The single
+fixpoint generator $r$ uniformly governs the evolutionary trajectory of
+Strong RSI:
+
+<script type="text/tikz">
+\usetikzlibrary{cd}
+\begin{tikzcd}[column sep=huge,row sep=large]
+S_t=\langle g_t,\pi_t\rangle \ar[r,"r"]
+& e_t(y):=r(\ulcorner g_t\urcorner,y) \ar[r,"y_t"]
+& S_{t+1}:=e_t(y_t)=\langle g_{t+1},\pi_{t+1}\rangle
+\end{tikzcd}
+</script>
+
+In compact form, the generational transition is governed by direct
+evaluation of $r$: $$\begin{equation}
+S_{t+1} = r(\ulcorner g_t \urcorner, y_t) = \langle g_{t+1}, \pi_{t+1} \rangle,
+\end{equation}$$ yielding the foundational fixpoint identity of Strong
+RSI: $$\begin{equation}
+\displaystyle \varphi_{S_{t+1}} \simeq \varphi_{g_t(S_{t+1}, y_t)}
+\label{eq:strong-rsi-core-identity}
+\end{equation}$$
+
+<script type="text/tikz">
+\usetikzlibrary{positioning,arrows}
+\definecolor{lightyellow}{RGB}{255,250,205}
+\definecolor{lightgreen}{RGB}{220,245,220}
+\begin{tikzpicture}[auto,>=latex,
+box/.style={draw,rounded corners=4pt,text centered,inner sep=6pt},
+state/.style={box,fill=lightyellow,minimum height=1.3cm,text width=3.2cm},
+gen/.style={box,fill=lightgreen,minimum height=1.3cm,text width=4.6cm},
+param/.style={box,minimum height=1.2cm,text width=4.2cm}]
+\node[state] (st) {\textbf{Agent}\\[1.5mm]\textbf{(Gen. $t$)}\\[1.5mm]$S_t=\langle g_t,\pi_t\rangle$};
+\node[gen,right=1.6cm of st] (rgen) {\textbf{Fixpoint Generator $r$}\\[1.5mm]{\footnotesize Static Computable Compiler}};
+\node[state,right=3cm of rgen] (st1) {\textbf{Agent}\\[1.5mm]\textbf{(Gen. $t+1$)}\\[1.5mm]$S_{t+1}=\langle g_{t+1},\pi_{t+1}\rangle$};
+\node[param,above=1.3cm of rgen] (param) {\textbf{Environmental Parameter}\\[1.5mm]$y_t=\langle h_{t-1},c_t\rangle$};
+\draw[->,very thick] (st) -- node[above=2pt,font=\small] {$\ulcorner g_t\urcorner$} (rgen);
+\draw[->,very thick] (param) -- node[right=3pt,font=\small] {$y_t$} (rgen);
+\draw[->,very thick] (rgen) -- node[above=2pt,font=\small] {$S_{t+1}=r(\ulcorner g_t\urcorner,y_t)$} (st1);
+\draw[->,loop above,dashed,thick] (st) to node {\shortstack{Introspection\\$\varphi_{S_t}\simeq\varphi_{g_{t-1}(S_t,y_{t-1})}$}} (st);
+\draw[->,loop above,dashed,thick] (st1) to node {\shortstack{Introspection\\$\varphi_{S_{t+1}}\simeq\varphi_{g_t(S_{t+1},y_t)}$}} (st1);
+\end{tikzpicture}
+</script>
+
+*Figure: The architecture of Strong RSI governed by the uniform fixpoint generator $r$.*
+
+The foundational strong-RSI identity demonstrates that every
+generational transition $S_{t+1}$ is an introspective self-modification
+guided by the active, evolving optimizer $g_t$ under the constraints of
+empirical data and compute budget $y_t$.
+
+A concrete operational question remains: if $g_0=M\circ V\circ f$, and
+$\pi_0$ is chosen as an ordinary reinforcement-learning policy, can
+$S_0=\langle g_0,\pi_0\rangle$ use $r$ to begin an autonomous improvement
+trajectory? This is the starting problem for von Neumann's threshold:
+the initial optimizer must possess enough expressive capacity to execute
+self-modeling, simulation, evaluation, and modification, while $r$ supplies
+only the uniform self-referential legitimacy of the subsequent transitions.
+
+### Resolving Von Neumann's Two Foundational Questions
+
+The Uniform Kleene framework suggests concrete candidate answers to
+the two foundational questions posed by von Neumann:
+
+1.  **Candidate Characterization of the Complexity Threshold:** The threshold
+    corresponds to an initial program $S_0 = \langle g_0, \pi_0 \rangle$
+    whose optimizer $g_0 = M \circ V \circ f$ possesses sufficient
+    expressive capacity to execute the full four-step introspective loop
+    (self-modeling, self-simulation, self-evaluation, and
+    self-modification). Below this threshold, $g$ fails to simulate or
+    verify candidate mutations, collapsing into degenerate or static
+    behavior.
+
+2.  **Candidate Mechanism of Continuous Evolution:** Continuous evolution is
+    sustained by the fixpoint generator $r$, which uniformly ensures the
+    computational validity, termination, and semantic closure of every
+    self-modifying step without requiring an external meta-optimizer.
+
+## An Operational Strong RSI Agent Architecture
+
+### Interaction Protocol and Macro-Action Decomposition
+
+We now formulate an operational computational architecture for a Strong
+RSI Agent interacting with an unknown stochastic environment $Q$:
+
+<script type="text/tikz">
+\usetikzlibrary{cd}
+\begin{tikzcd}[column sep=huge]
+\text{Strong RSI Agent }S_t
+\ar[r,bend left=25,"{\langle a_t,S_{t+1}\rangle}"]
+& \text{Environment }Q
+\ar[l,bend left=25,"o_t"]
+\end{tikzcd}
+</script>
+
+At each discrete time step $t \in \mathbb{N}$, the operational execution
+cycle proceeds as follows:
+
+1.  **Parameter Ingestion:** The agent forms parameter
+    $y_t \coloneq \langle h_{t-1}, c_t \rangle$ by combining interaction
+    history $h_{t-1} \coloneq a_0 o_0 \cdots a_{t-1} o_{t-1}$ with
+    compute budget $c_t$.
+
+2.  **Macro-Action Synthesis:** The active agent program
+    $S_t = \langle g_t, \pi_t \rangle$ processes parameter $y_t$ to emit
+    a composite *macro-action*: $$\begin{equation}
+      \varphi_{S_t}(y_t) = \langle a_t, S_{t+1} \rangle.
+    \end{equation}$$ This macro-action cleanly decouples into two
+    orthogonal components:
+
+    - **Micro-Action on Environment:** An external action
+      $a_t \in \mathcal{A}$ generated by the active task policy:
+      $$\begin{equation}
+          a_t \coloneq \pi_t(h_{t-1}).
+      \end{equation}$$
+
+    - **Generational Metamorphosis:** A new agent program
+      $S_{t+1} \in \Pi$ synthesized via the fixpoint generator:
+      $$\begin{equation}
+          S_{t+1} \coloneq r(\ulcorner g_t \urcorner, y_t) = \langle g_{t+1}, \pi_{t+1} \rangle.
+      \end{equation}$$
+
+3.  **Environmental Transition:** Environment $Q$ receives micro-action
+    $a_t$ and returns stochastic observation $o_t$: $$\begin{equation}
+      o_t \sim Q(\cdot \mid h_{t-1} a_t).
+    \end{equation}$$ The interaction history is updated to
+    $h_t \coloneq h_{t-1} a_t o_t$.
+
+4.  **State Transition:** The agent commits $S_{t+1}$ as its active
+    program, increments $t \leftarrow t+1$, and enters the next
+    operational cycle.
+
+### Formal Execution Protocol
+
+**Algorithm 1: Operational Strong RSI Agent Protocol**
+
+<div class="strong-rsi-algorithm">
+
+**Require:** Initial seed program $S_0 = \langle g_0, \pi_0 \rangle$; Fixpoint generator $r$; Environment $Q$.  
+**Ensure:** Perpetual sequence of interactions and evolutionary agent updates.
+
+1. Initialize history $h_{-1} \leftarrow \epsilon$ (prior information).
+2. Initialize compute schedule $c_0 \leftarrow \mathtt{InitialComputeBudget}$.
+3. **for** $t = 0, 1, 2, \ldots$ **do**
+   1. Formulate parameter tuple: $y_t \leftarrow \langle h_{t-1}, c_t \rangle$.
+   2. **Comment: Phase 1: Micro-Action Execution**
+   3. Execute task policy: $a_t \leftarrow \pi_t(h_{t-1})$.
+   4. Send action $a_t$ to environment $Q$.
+   5. Receive observation $o_t \sim Q(\cdot \mid h_{t-1} a_t)$.
+   6. Update interaction history: $h_t \leftarrow h_{t-1}\,a_t\,o_t$.
+   7. **Comment: Phase 2: Introspective Evolution via Uniform Kleene Generator**
+   8. Compile next generation: $S_{t+1} \leftarrow r(\ulcorner g_t \urcorner, y_t)$.
+   9. Unpack next generation components: $\langle g_{t+1}, \pi_{t+1} \rangle \leftarrow S_{t+1}$.
+   10. **Comment: Phase 3: State Commitment and Verification**
+   11. **if** $\mathtt{VerifySafetyConstraints}(S_{t+1}) = \mathtt{True}$ **then**
+       - Commit next generation: $S_t \leftarrow S_{t+1}$.
+   12. **else**
+       - Revert modification: $S_{t+1} \leftarrow S_t$  (Trigger safety containment).
+   13. **end if**
+   14. Update compute budget: $c_{t+1} \leftarrow \mathtt{ComputeSchedule}(t+1,h_t)$.
+4. **end for**
+
+</div>
+
+## Theoretical Implications, Safety, and Consciousness
+
+### Demystifying the Universal Generator: Validity vs. Intelligence
+
+A common conceptual fallacy is to interpret the uniform fixpoint
+generator $r$ as an omniscient "oracle" or "super-optimizer". We
+emphasize the precise epistemic division of labor:
+
+- **Syntactic Legitimacy ($r$):** The fixpoint generator $r$ guarantees
+  the mathematical well-definedness, halting, and operational closure of
+  self-reference. It acts as a static, computable fixed-point compiler.
+  On its own, $r$ does not add intelligence.
+
+- **Cognitive Improvement ($g_t$ and $y_t$):** Actual performance
+  enhancements between $S_t$ and $S_{t+1}$ are entirely driven by:
+
+  1.  The empirical information about the environment ingested through
+      $y_t$.
+
+  2.  The inductive bias, search heuristic, and verification power
+      embedded in the active optimizer $g_t$.
+
+### Conditions for Fixed Points: Evolutionary Stasis
+
+Under what conditions does a Strong RSI Agent cease to modify itself?
+Consider an idealized deterministic environment $Q$ with known transition
+dynamics.
+
+::: proposition
+<div class="theorem-title">Evolutionary Stasis</div>
+[]{#prop:stasis label="prop:stasis"} Let environment $Q$ be deterministic
+with known transition dynamics. If the internal evaluation function $V$ is globally
+aligned with the true environmental objective, and the initial task
+policy is already Bellman-optimal: $$\begin{equation}
+\pi_0 \coloneq \operatorname*{arg\,max}_\pi V_Q^\pi,
+\end{equation}$$ then under any computational budget $c_t$, the
+optimizer finds no candidate program with strictly higher utility.
+Consequently, self-modification reaches an evolutionary fixed point:
+$$\begin{equation}
+\forall t \geq 0: \quad S_t = S_0.
+\end{equation}$$
+:::
+
+The Evolutionary Stasis proposition demonstrates that self-modification is not an
+unconstrained, arbitrary runaway process. Rather, **self-modification is
+actively driven by environmental non-stationarity, partial
+observability, and bounded computational rationality**. When an agent
+achieves optimality relative to its cognitive envelope, self-mutation
+naturally terminates. Conversely, self-modification may also make the agent
+strictly worse, so stopping is not automatically equivalent to convergence
+to an intended objective.
+
+### Human-in-the-Loop Value Alignment and Dual Safety Constraints
+
+Rice's theorem shows that every nontrivial semantic property of extensional
+program behavior is undecidable. This makes the human an external oracle for
+properties that a fully closed, extensional agent cannot decide from its own
+syntax and partial observations.
+
+Moreover, an autonomous agent evaluates candidate mutations from an
+internal, resource-bounded local perspective, so its internal utility
+optimization cannot be guaranteed to remain aligned with an external,
+objective global human perspective. This is the Goodhart problem in a
+self-modifying setting: the agent optimizes an internal evaluation
+function $V$ over programs reachable under bounded compute, while humans
+intend it to optimize an external value $V^\dagger$, and the discrepancy
+$V - V^\dagger$ can be substantial. Unconstrained self-rewriting
+therefore requires human-in-the-loop calibration and introduces severe
+risks:
+
+- **Value Drift:** The optimizer may modify its own utility function
+  $V$, leading to goal degradation or reward hacking.
+
+- **Adversarial Subversion:** Self-modeling modules may be hijacked by
+  poisoned environmental observations $o_t$.
+
+To guarantee safe recursive self-improvement, we formulate a **Dual
+Safety Architecture**:
+
+1.  **Soft Constraints (Parameter-Level Priors):** Safety guidelines,
+    ethical alignment penalties, and resource caps $c_t$ are injected
+    directly into parameter $y_t \coloneq \langle h_{t-1}, c_t \rangle$.
+    While computationally flexible, soft constraints are fundamentally
+    empirical and remain susceptible to data poisoning, adversarial
+    bypasses, distribution shifts, or jailbreak exploits.
+
+2.  **Hard Constraints (Proof-Carrying Code in Program Space $\Pi$):**
+    The admissible program space $\Pi$ is formally restricted to a
+    verified sub-space $\Pi_{\mathrm{safe}} \subset \Pi$. Any candidate
+    code variant $S_{t+1}$ synthesized by $r$ must carry
+    machine-checkable formal proofs verifying fundamental safety
+    invariants (e.g., sandboxed boundary containment, non-alteration of
+    core shutdown triggers, and cryptographic accountability). If a
+    candidate fails verification, the update is rejected and execution
+    defaults safely to $S_t$.
+
+### Structural Introspection and Machine Consciousness
+
+In standard agent architectures, the evaluation metric $V$ assesses only
+the extrinsic, input-output behavioral mapping $\varphi_S$ (functional
+introspection). However, genuine machine self-awareness requires
+evaluating the intrinsic topological and causal architecture of the
+program $S$ itself (structural introspection).
+
+To formalize this bridge, consider integrating the integrated
+information measure $\Phi(S)$ from Integrated Information Theory
+(IIT) (Oizumi et al. 2016): $$\begin{equation}
+V_\Phi(S) \coloneq V(\varphi_S) + \lambda \, \Phi(S), \quad \lambda > 0.
+\label{eq:iit-utility}
+\end{equation}$$ In the displayed utility equation:
+
+- $V(\varphi_S)$ rewards extrinsic behavioral competency in the external
+  environment.
+
+- $\Phi(S)$ measures the intrinsic, irreducible cause-effect power of
+  the agent's computational network.
+
+If one accepts the foundational postulate of IIT that consciousness
+corresponds to integrated cause-effect structure, incorporating
+$\Phi(S)$ into the self-modification objective explicitly biases the
+evolutionary trajectory toward programs with higher architectural
+integration and metacognitive coherence. This provides a formal
+mathematical link connecting recursive self-improvement with the
+computational foundation of machine consciousness.
+
+## Conclusion and Open Horizons
+
+In this paper, we have established a computability and
+information-theoretic foundation for Recursive Self-Improvement. We
+demonstrated why naive closed-loop fixpoint recursion fails due to
+Levin's Laws of Information Conservation, proved why Weak RSI is weakly
+dominated by direct scaling, and resolved the meta-optimizer regress
+through the Uniform Kleene Fixpoint Theorem with Parameters.
+
+Several exciting frontiers remain open for future mathematical and
+empirical investigation:
+
+1.  **Resource-Bounded Category Theory:** Formulating the categorical
+    fixpoint theorem within sub-recursive complexity classes (e.g.,
+    polynomial-time or logarithmic-space computable categories).
+
+2.  **Probabilistic Generalizations:** Extending the uniform fixpoint
+    generator $r$ to stochastic Turing machines and probabilistic
+    programming languages.
+
+3.  **Empirical Realization in LLM Agents:** Implementing neurosymbolic
+    approximations of $r$ where large language models serve as soft
+    optimizers bounded by proof-checking formal verification engines.
+
+## Appendix: Categorical Derivations of Parameterized and Uniform Fixpoint Theorems {#sec:appendix-proofs}
+
+Following Yanofsky (2003), who demonstrated that a broad
+spectrum of self-referential paradoxes and foundational results can be
+unified under Lawvere's categorical fixpoint theorem (1969), we
+present the categorical derivation of the Uniform Kleene Fixpoint
+Theorem with Parameters.
+
+### Lawvere's Fixpoint Theorem with Parameters
+
+We generalize Lawvere's classical theorem to pointed magmoidal
+categories equipped with diagonals and parameter objects:
+
+::: theorem
+<div class="theorem-title">Lawvere's Fixpoint Theorem with Parameters</div>
+[]{#thm:lawvere-param label="thm:lawvere-param"} Let
+$(\mathbf{C}, \otimes, \Delta, T)$ be a pointed magmoidal category with
+diagonals. Let $f \colon X \otimes X \to Z$ and
+$\alpha \colon T \otimes Z \to Z$ be morphisms in $\mathbf{C}$. If there
+exists a morphism $y \colon T \to X$ such that for all morphisms
+$x \colon T \to X$: $$\begin{equation}
+\alpha \circ \big(1_T \otimes (f \circ \Delta_X \circ x)\big) \circ \Delta_T = f \circ (x \otimes y) \circ \Delta_T,
+\label{eq:lawvere-premise}
+\end{equation}$$ then setting
+$z \coloneq f \circ \Delta_X \circ y \colon T \to Z$ yields a
+parameterized categorical fixpoint of $\alpha$: $$\begin{equation}
+\alpha \circ (1_T \otimes z) \circ \Delta_T = z.
+\label{eq:lawvere-conclusion}
+\end{equation}$$
+:::
+
+::: proof
+Consider the commutative diagram below:
+
+<script type="text/tikz">
+\usetikzlibrary{cd}
+\begin{tikzcd}[column sep=huge,row sep=large]
+T\otimes(X\otimes X)\ar[rrr,"1_T\otimes f"]
+& & & T\otimes Z\ar[d,"\alpha"]\\
+T\otimes X\ar[u,"1_T\otimes\Delta_X"]
+& T\otimes T\ar[l,"1_T\otimes y"']\ar[r,"y\otimes y"]
+& X\otimes X\ar[r,"f"]
+& Z\\
+& T\ar[r,"y"']\ar[u,"\Delta_T"]
+& X\ar[u,"\Delta_X"']
+\end{tikzcd}
+</script>
+
+*Figure: Commutative diagram for the Lawvere Fixpoint Theorem with Parameters.*
+
+By
+the parameterized Lawvere premise, the equality holds for any arbitrary
+test morphism $x \colon T \to X$. We specialize this premise by setting
+$x \coloneq y$. Substituting $x = y$ into the left-hand side yields:
+$$\text{LHS} = \alpha \circ \big(1_T \otimes (f \circ \Delta_X \circ y)\big) \circ \Delta_T = \alpha \circ (1_T \otimes z) \circ \Delta_T.$$
+Substituting $x = y$ into the right-hand side yields:
+$$\text{RHS} = f \circ (y \otimes y) \circ \Delta_T.$$ By the diagonal
+coherence property $(y \otimes y) \circ \Delta_T = \Delta_X \circ y$, we
+obtain: $$\text{RHS} = f \circ \Delta_X \circ y = z.$$ Equating LHS and
+RHS establishes $\alpha \circ (1_T \otimes z) \circ \Delta_T = z$,
+completing the proof. ◻
+:::
+
+### Proof of the Uniform Kleene Fixpoint Theorem with Parameters
+
+We now derive the Uniform Kleene Fixpoint Theorem with Parameters as a concrete instantiation of
+Lawvere's Fixpoint Theorem with Parameters in the Cartesian category of computable
+functions.
+
+::: theorem
+<div class="theorem-title">Uniform Kleene Fixpoint Theorem with Parameters</div>
+There exists a total computable function
+$r \colon \mathbb{N} \times \mathbb{N} \to \mathbb{N}$ such that for all
+program indices $n \in \mathbb{N}$ and all parameters $k \in \mathbb{N}$:
+$$\begin{equation}
+\varphi_{r(n, k)} \simeq \varphi_{\varphi_n(r(n, k), k)}.
+\end{equation}$$
+:::
+
+::: proof
+Let $\mathbf{C}$ be the category
+whose objects are sets of natural numbers and whose morphisms are
+computable functions. Set:
+
+- Object $X \coloneq \mathbb{N}$ (program indices).
+
+- Parameter object $T \coloneq \mathbb{N} \times \mathbb{N}$ (indexing
+  pairs $\langle n, k \rangle$).
+
+- Output object
+  $Z \coloneq \mathbb{N}_\bot \coloneq \mathbb{N} \cup \{\bot\}$, where
+  $\bot$ represents divergence, with semantic convention
+  $\varphi_\bot \coloneq \varnothing$.
+
+- Semantic relation:
+  $a \equiv_\varphi b \iff [\varphi_a \simeq \varphi_b]$.
+
+#### Step 1: Universal Evaluation and Diagonalization
+
+By the $s$-$m$-$n$ theorem, there exists a total computable universal
+interpreter function $f \colon X \times X \to \mathbb{N}$ such that for
+all $x, y \in \mathbb{N}$: $$\begin{equation}
+\varphi_{f(x, y)} \simeq \varphi_{\varphi_y(x)}.
+\end{equation}$$ Composing $f$ with the diagonal map
+$\Delta_X(x) \coloneq (x, x)$ yields the total computable
+self-applicative diagonalization function
+$d \coloneq f \circ \Delta_X \colon X \to \mathbb{N}$, satisfying:
+$$\begin{equation}
+\varphi_{d(x)} \simeq \varphi_{\varphi_x(x)}.
+\end{equation}$$
+
+#### Step 2: Parameterized Step-Evaluation Morphism
+
+Define the evaluation morphism $\alpha \colon T \times Z \to Z$ by:
+$$\begin{equation}
+\alpha\big((n, k), z\big) \coloneq 
+\begin{cases} 
+\varphi_n(z, k) & \text{if } z \in \mathbb{N} \text{ and } \varphi_n(z, k)\!\downarrow, \\ 
+\bot & \text{if } z = \bot \text{ or } \varphi_n(z, k)\!\uparrow. 
+\end{cases}
+\end{equation}$$
+
+#### Step 3: Synthesis of the Uniform Witness $y$
+
+Applying the $s$-$m$-$n$ theorem to the computable function
+$\psi(n, k, m) \coloneq \varphi_n(d(m), k)$, there exists a total
+computable function $y \colon T \to X$ such that for all
+$m \in \mathbb{N}$: $$\begin{equation}
+\varphi_{y(n, k)}(m) \simeq \varphi_n(d(m), k).
+\end{equation}$$
+
+#### Step 4: Verifying the Categorical Premise
+
+Let $x \colon T \to X$ be an arbitrary computable morphism, and let
+$t = (n, k) \in T$. Evaluating at input $m = x(t)$: $$\begin{align*}
+\varphi_{f(x(t), y(t))} 
+&\simeq \varphi_{\varphi_{y(t)}(x(t))} \\
+&\simeq \varphi_{\varphi_n(d(x(t)), k)} \\
+&\simeq \varphi_{\alpha(t, d(x(t)))}.
+\end{align*}$$ This precisely validates
+the parameterized Lawvere premise under $\equiv_\varphi$:
+$$f \circ (x \times y) \circ \Delta_T \;\equiv_\varphi\; \alpha \circ \big(1_T \times (f \circ \Delta_X \circ x)\big) \circ \Delta_T.$$
+
+#### Step 5: Extracting the Universal Fixpoint Generator
+
+By
+Lawvere's Fixpoint Theorem with Parameters, the fixed point morphism is given by:
+$$\begin{equation}
+r \coloneq d \circ y \colon T \to \mathbb{N}.
+\end{equation}$$ Because both $d$ and $y$ are total computable
+functions, their composition $r$ is a total computable function
+$r \colon \mathbb{N} \times \mathbb{N} \to \mathbb{N}$.
+
+The categorical conclusion establishes:
+$$\alpha \circ (1_T \times r) \circ \Delta_T \;\equiv_\varphi\; r.$$
+Expanding $\equiv_\varphi$ for arbitrary parameter tuple
+$t = (n, k) \in \mathbb{N} \times \mathbb{N}$:
+$$\varphi_{r(n, k)} \simeq \varphi_{\alpha((n, k), r(n, k))} = \varphi_{\varphi_n(r(n, k), k)},$$
+which completes the proof of the Uniform Kleene Fixpoint Theorem with
+Parameters. ◻
+:::
+
+**Acknowledgments.** The ideas in this blog post were originally written in Chinese, and Gemini helped translate and polish them into this English version.
+
+## References
+
+:::::::::::::: {#refs .references .csl-bib-body .hanging-indent}
+::: {#ref-good1965 .csl-entry}
+Good, Irving John. 1965. "Speculations Concerning the First
+Ultraintelligent Machine." *Advances in Computers* 6: 31--88.
+:::
+
+::: {#ref-kleene1952 .csl-entry}
+Kleene, Stephen Cole. 1952. *Introduction to Metamathematics*. D. Van
+Nostrand Co.
+:::
+
+::: {#ref-lawvere69 .csl-entry}
+Lawvere, F. William. 1969. "Diagonal Arguments and Cartesian Closed
+Categories." In *Category Theory, Homology Theory and Their Applications
+II*. Springer.
+:::
+
+::: {#ref-levin1974 .csl-entry}
+Levin, Leonid A. 1974. "Laws of Information Conservation (Non-Growth)
+and Aspects of the Foundation of Probability Theory." *Problemy
+Peredachi Informatsii* 10 (3): 30--35.
+:::
+
+::: {#ref-levin1984 .csl-entry}
+Levin, Leonid A. 1984. "Randomness Conservation Laws: Information and
+Independence in Mathematics." *Information and Control* 61 (1): 15--37.
+:::
+
+::: {#ref-vonneumann1966 .csl-entry}
+Neumann, John von. 1966. *Theory of Self-Reproducing Automata*. Edited
+by Arthur W. Burks. University of Illinois Press.
+:::
+
+::: {#ref-oizumi16 .csl-entry}
+Oizumi, Masafumi, Naotsugu Tsuchiya, and Shun-ichi Amari. 2016. "Unified
+Framework for Information Integration Based on Information Geometry."
+*Proceedings of the National Academy of Sciences* 113 (51): 14817--22.
+<https://doi.org/10.1073/pnas.1603583113>.
+:::
+
+::: {#ref-everitt2025worldmodel .csl-entry}
+Richens, Jonathan, David Abel, Alexis Bellot, and Tom Everitt. 2025.
+*General Agents Contain World Models*.
+<https://arxiv.org/abs/2506.01622>.
+:::
+
+::: {#ref-schmidhuber09 .csl-entry}
+Schmidhuber, Jürgen. 2009. "Ultimate Cognition [à]{.nocase} La gödel."
+*Cognitive Computation* 1 (2): 177--93.
+:::
+
+::: {#ref-yanofsky03 .csl-entry}
+Yanofsky, Noson S. 2003. "A Universal Approach to Self-Referential
+Paradoxes, Incompleteness and Fixed Points." *Bulletin of Symbolic
+Logic* 9 (03): 362--86.
+:::
+
+::: {#ref-zhangjiang2026 .csl-entry}
+Zhang, Jiang, Bing Yuan, and Qian Zhang. 2026. "Self-Referential
+Introspection in Large Language Models: The Critical Threshold for
+Recursive Self-Improvement." *Entropy* 28 (9).
+<https://doi.org/10.3390/e28090951>.
+:::
+::::::::::::::
+
+[^1]: This is a simplified version of Zhang et al. (2026).
+    Zhang et al. (2026) do not directly iterate $g$, but instead
+    generate the next generation from the previous one, which can be
+    viewed as iterating some computable function $F$. In essence, this
+    is not fundamentally different from iterating $g$.
+
+
+
+

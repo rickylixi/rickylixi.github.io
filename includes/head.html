@@ -9,6 +9,19 @@
 <link rel="apple-touch-icon" href="/image/apple-touch-icon.png">
 <meta name="theme-color" content="#16a34a">
 <script>
+  window.MathJax = Object.assign(window.MathJax || {}, {
+    tex: {
+      macros: {
+        coloneq: "\\mathrel{:=}",
+        leqa: "\\mathrel{\\overset{+}{\\leq}}",
+        leqm: "\\mathrel{\\overset{\\times}{\\leq}}",
+        Prog: "\\mathrm{Prog}",
+        argmax: "\\mathop{\\arg\\!\\max}"
+      }
+    }
+  });
+</script>
+<script>
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;

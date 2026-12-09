@@ -102,9 +102,6 @@
       script.async = true;
       script.crossOrigin = 'anonymous';
       script.onload = function () {
-        // TikZJax renders every script[type="text/tikz"] from a window.onload
-        // handler. Injecting after DOMContentLoaded/load means we invoke it
-        // directly (it is idempotent).
         if (typeof window.onload === 'function') {
           try { Promise.resolve(window.onload()).catch(function () {}); } catch (e) {}
         }
@@ -119,3 +116,4 @@
     }
   })();
 </script>
+
