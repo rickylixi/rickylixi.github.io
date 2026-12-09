@@ -64,7 +64,7 @@ machine could design even better machines, triggering an exponential
 runaway of cognitive capacity. Graphically, this positive feedback loop
 is depicted as a self-amplifying cascade:
 
-$$ \fbox{Initial intelligent $\mathtt{AI}$} \to\fbox{\text{Synthesizes smarter $\mathtt{AI}^+$}}\to\fbox{\text{Synthesizes smarter $\mathtt{AI}^{++}$}}\to\cdots $$
+$$ \fbox{Initial intelligent $\mathtt{AI}$} \to\fbox{Synthesizes smarter $\mathtt{AI}^+$}\to\fbox{Synthesizes smarter $\mathtt{AI}^{++}$}\to\cdots $$
 
 ### Manin's self-referential room
 
