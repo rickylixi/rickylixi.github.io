@@ -1097,6 +1097,13 @@ Parameters. ◻
 
 **Acknowledgments.** The ideas in this blog post were originally written in Chinese, and Gemini helped translate and polish them into this English version.
 
+<iframe
+  src="/image/s-strong-rsi.pdf"
+  width="100%" 
+  height="800" 
+  style="border: none;">
+</iframe>
+
 ## References
 
 :::::::::::::: {#refs .references .csl-bib-body .hanging-indent}
