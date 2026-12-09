@@ -136,7 +136,7 @@ autonomous introspective agents. They identified the critical threshold
 for recursive self-improvement as the operational closure of a
 four-stage introspective loop:
 
-$$ \fbox{\text{Self-Modeling}} \longrightarrow \fbox{\text{Self-Simulation}}\longrightarrow  \fbox{\text{Self-Evaluation}}\longrightarrow\fbox{\text{Self-Modification}} $$
+$$ \fbox{Self-Modeling} \longrightarrow \fbox{Self-Simulation}\longrightarrow  \fbox{Self-Evaluation}\longrightarrow\fbox{Self-Modification} $$
 
 In this pipeline:
 
