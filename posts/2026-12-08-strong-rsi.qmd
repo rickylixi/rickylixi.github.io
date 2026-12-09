@@ -64,7 +64,7 @@ machine could design even better machines, triggering an exponential
 runaway of cognitive capacity. Graphically, this positive feedback loop
 is depicted as a self-amplifying cascade:
 
-<div class="tikz-scroll"><img src="/assets/tikz/rsi-cascade.svg" alt="Self-amplifying cascade of increasingly intelligent AI generations"></div>
+$$ \fbox{Initial intelligent $\mathtt{AI}$} \to\fbox{\text{Synthesizes smarter $\mathtt{AI}^+$}}\to\fbox{\text{Synthesizes smarter $\mathtt{AI}^{++}$}}\to\cdots $$
 
 ### Manin's self-referential room
 
@@ -914,7 +914,14 @@ parameterized categorical fixpoint of $\alpha$: $$\begin{equation}
 ::: proof
 Consider the commutative diagram below:
 
-<div class="tikz-scroll"><img src="/assets/tikz/rsi-lawvere-cd.svg" alt="Commutative diagram for the Lawvere fixpoint theorem with parameters"></div>
+<script type="text/tikz">
+\usetikzlibrary{cd}
+\begin{tikzcd}[column sep=huge, row sep=huge]
+T \otimes (X\otimes X) \ar[rrr,"1_T \otimes f"] &&& T \otimes Z \ar[d,"\alpha"] \\
+T \otimes X \ar[u,"1_T \otimes \Delta_X"] & T\otimes T \ar[l,"1_T\otimes y"'] \ar[r,"y\otimes y"] & X\otimes X \ar[r,"f"] & Z \\
+& T \ar[r,"y"'] \ar[u,"\Delta_T"] & X \ar[u,"\Delta_X"'] 
+\end{tikzcd}
+</script>
 
 *Figure: Commutative diagram for the Lawvere Fixpoint Theorem with Parameters.*
 

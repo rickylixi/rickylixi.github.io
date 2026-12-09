@@ -52,9 +52,20 @@ $$P_k(x)=\sum\limits_{n=0}^k\dfrac{f^{(n)}(a)}{n!}(x-a)^n$$
 
 ## TikZ画图
 
-TikZ 图在构建前用 LaTeX 预编译为静态 SVG，浏览器不再需要下载 TikZJax：
+<script type="text/tikz">
+\usetikzlibrary{cd}
+\begin{tikzcd}[column sep=huge, row sep=huge]
+T \otimes (X\otimes X) \ar[rrr,"1_T \otimes f"] &&& T \otimes Z \ar[d,"\alpha"] \\
+T \otimes X \ar[u,"1_T \otimes \Delta_X"] & T\otimes T \ar[l,"1_T\otimes y"'] \ar[r,"y\otimes y"] & X\otimes X \ar[r,"f"] & Z \\
+& T \ar[r,"y"'] \ar[u,"\Delta_T"] & X \ar[u,"\Delta_X"'] 
+\end{tikzcd}
+</script>
 
-<div class="tikz-scroll"><img src="/assets/tikz/latex-cd-lawvere.svg" alt="Commutative diagram for the parametrized Lawvere fixed point theorem"></div>
-
-<div class="tikz-scroll"><img src="/assets/tikz/latex-bowtie.svg" alt="A green circle with two red bowtie arms"></div>
+<script type="text/tikz">
+\begin{tikzpicture}[line width=7pt,line cap=round,line join=round]
+  \draw[green] (0,0) circle (2);
+  \draw[red] (-1.2,0.45) -- (-0.72,0.9) -- (0,0) -- (-0.72,-0.9) -- (-1.2,-0.2);
+  \draw[red] (1.2,0.45) -- (0.72,0.9) -- (0,0) -- (0.72,-0.9) -- (1.2,-0.2);
+\end{tikzpicture}
+</script>
 
