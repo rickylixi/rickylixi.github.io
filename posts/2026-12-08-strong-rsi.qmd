@@ -136,7 +136,7 @@ autonomous introspective agents. They identified the critical threshold
 for recursive self-improvement as the operational closure of a
 four-stage introspective loop:
 
-<div class="tikz-scroll"><img src="/assets/tikz/rsi-loop.svg" alt="Four-stage introspection loop: modeling, simulation, evaluation, modification"></div>
+$$ \fbox{\text{Self-Modeling}} \longrightarrow \fbox{\text{Self-Simulation}}\longrightarrow  \fbox{\text{Self-Evaluation}}\longrightarrow\fbox{\text{Self-Modification}} $$
 
 In this pipeline:
 
@@ -606,7 +606,7 @@ longer requires an infinite hierarchy of meta-optimizers. The single
 fixpoint generator $r$ uniformly governs the evolutionary trajectory of
 Strong RSI:
 
-<div class="tikz-scroll"><img src="/assets/tikz/rsi-transition-cd.svg" alt="Generational transition of a Strong RSI agent under the fixpoint generator r"></div>
+$$ S_t = \langle g_t, \pi_t \rangle \xrightarrow{r} e_t(y) \coloneq r(\ulcorner g_t\urcorner, y) \xrightarrow{y_t} S_{t+1} \coloneq e_t(y_t) = \langle g_{t+1}, \pi_{t+1} \rangle $$
 
 In compact form, the generational transition is governed by direct
 evaluation of $r$: $$\begin{equation}
@@ -721,7 +721,7 @@ cycle proceeds as follows:
    8. Compile next generation: $S_{t+1} \leftarrow r(\ulcorner g_t \urcorner, y_t)$.
    9. Unpack next generation components: $\langle g_{t+1}, \pi_{t+1} \rangle \leftarrow S_{t+1}$.
    10. **Comment: Phase 3: State Commitment and Verification**
-   11. **if** $\mathtt{VerifySafetyConstraints}(S_{t+1}) = \mathtt{True}$ **then**
+   11. **if** $\mathtt{VerifySafety}$<wbr>$\mathtt{Constraints}$<wbr>$(S_{t+1}) = \mathtt{True}$ **then**
        - Commit next generation: $S_t \leftarrow S_{t+1}$.
    12. **else**
        - Revert modification: $S_{t+1} \leftarrow S_t$  (Trigger safety containment).

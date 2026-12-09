@@ -408,20 +408,6 @@ mjx-container[display="true"] {
   overflow-y: hidden;
 }
 
-/* Inline math is one unbreakable box too: a long identifier such as
-   VerifySafetyConstraint(S_{t+1}) pushed a 320px phone out to 386px. Scrolling
-   needs a block box, but `display:inline-block` moves the baseline from
-   MathJax's math axis to the box's bottom edge, raising every formula ~0.2em.
-   Shift it back down; `-0.2em` tracks MathJax's own font size at any scale.
-   The /^mjx-/ safelist in build.js covers this runtime-only selector. */
-mjx-container:not([display]) {
-  display: inline-block;
-  max-width: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
-  vertical-align: -0.2em;
-}
-
 /* Markdown syntax demo: raw source and rendered result side by side.
    The rendered side uses styled divs, NOT real h1-h6 — otherwise a tutorial
    page demonstrating heading syntax pollutes its own document outline with a
@@ -524,6 +510,13 @@ td {
   padding: 12px;
   text-align: left;
   border-bottom: 1px solid var(--color-border);
+  overflow-wrap: anywhere;
+}
+
+/* Long emphasised identifiers (e.g. "omnibenevolence/sovereign goodness") are
+   otherwise unbreakable and push a narrow phone past the viewport. */
+strong {
+  overflow-wrap: anywhere;
 }
 
 th {
