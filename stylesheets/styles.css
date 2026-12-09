@@ -409,16 +409,17 @@ mjx-container[display="true"] {
 }
 
 /* Inline math is one unbreakable box too: a long identifier such as
-   VerifySafetyConstraint(S_{t+1}) pushed a 320px phone out to 386px. Treat it
-   like display math, but keep it in the text flow and preserve MathJax's
-   default baseline alignment. The /^mjx-/ safelist in build.js covers this
-   selector (MathJax writes these elements at runtime). */
+   VerifySafetyConstraint(S_{t+1}) pushed a 320px phone out to 386px. Scrolling
+   needs a block box, but `display:inline-block` moves the baseline from
+   MathJax's math axis to the box's bottom edge, raising every formula ~0.2em.
+   Shift it back down; `-0.2em` tracks MathJax's own font size at any scale.
+   The /^mjx-/ safelist in build.js covers this runtime-only selector. */
 mjx-container:not([display]) {
   display: inline-block;
   max-width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
-  vertical-align: baseline;
+  vertical-align: -0.2em;
 }
 
 /* Markdown syntax demo: raw source and rendered result side by side.
