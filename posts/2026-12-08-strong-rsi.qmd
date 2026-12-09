@@ -113,10 +113,7 @@ it executes the self-modification, enshrining the principle:
 utility."*
 :::
 
-<figure>
-<img src="../image/godel-machine.pdf" alt="Schmidhuber's Gödel Machine diagram" style="width:72%">
-<figcaption>Schmidhuber's Gödel Machine separates a Searcher from a Solver and permits a software modification only after the Searcher proves that the modification will improve expected utility.</figcaption>
-</figure>
+<div class="tikz-scroll"><img src="/assets/tikz/godel-machine.svg" alt="Schmidhuber's Gödel Machine separates a Searcher from a Solver and permits a software modification only after the Searcher proves that the modification will improve expected utility."></div>
 
 While mathematically foundational, the classical Gödel machine relies on
 global axiomatic verification within a formal system, making it

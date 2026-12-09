@@ -1,0 +1,28 @@
+\documentclass{standalone}
+\usepackage{newtxmath}
+\usepackage{tikz}
+\usepackage[UTF8,heading=false,scheme=plain]{ctex}
+
+\begin{document}
+
+
+\begin{tikzpicture}[scale=.55]
+	\draw(0,0)circle(6 and 4)node(C){\phantom{\Huge abc$\dfrac{\dfrac{a}{b}}{\dfrac{a}{b}}$}};
+	\draw(3,0)circle(3 and 2)node(F){\huge\textcolor{cyan}{\textbf{Solver}}};
+	\draw(16,0)circle(7 and 5)node(P){\Huge\textbf{\underline{Environment}}};
+	\begin{scope}
+	\clip(3,0)circle(3 and 2);
+	\filldraw[green!30,fill=green!30,nearly transparent](-5,-3)rectangle(6,6);
+	\end{scope}
+	\begin{scope}
+	\clip(0,0)circle(6 and 4);
+	\filldraw[gray,fill=gray,nearly transparent](-6,-6)rectangle(12,12);
+	\end{scope}
+	\node at (0,3){\huge\textcolor{cyan}{\textbf{Searcher}}};
+	\node at (-2.5,0){\Huge\textcolor{red}{\textbf{\underline{Agent}}}};
+	\draw [-latex,very thick,loop above] (C) to node {\textcolor{cyan}{\huge read/write}} (C);
+	\draw [-latex,very thick,bend right,above] (P) to node {\!\!\!\!\!\!\!\!\!\!\!\!\! perception} (F);
+	\draw [-latex,very thick,bend right,below] (F) to node {\!\!\!\!\!\!\!\!\!\!\!\!\! action} (P);
+\end{tikzpicture}
+
+\end{document}
