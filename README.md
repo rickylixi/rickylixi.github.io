@@ -11,7 +11,7 @@ rendered to `_site`, and deployed to GitHub Pages by GitHub Actions.
 - **Responsive & accessible**: dark mode, skip link, breadcrumbs
 - **Interactive**: Supabase-backed guestbook and visitor counter
 - **Analytics**: GA4 (IP anonymized), loaded unconditionally
-- **Math**: MathJax via Quarto; TikZ diagrams pre-compiled to static SVG from `tikz-src/` (no browser-side TikZJax)
+- **Math**: MathJax via Quarto; TikZ rendered in the browser by TikZJax from `<script type="text/tikz">` blocks (precompiled SVG diagrams are also supported)
 
 ## Prerequisites
 
