@@ -1,0 +1,14 @@
+\documentclass[border=2mm]{standalone}
+\usepackage{amsmath,amssymb,graphicx,tikz}
+\usetikzlibrary{cd,positioning,arrows}
+\begin{document}
+\begin{tikzpicture}
+\node[draw,inner sep=6pt] (sm) {\textbf{Self-Modeling}};
+\node[draw,inner sep=6pt,right=10mm of sm] (ss) {\textbf{Self-Simulation}};
+\node[draw,inner sep=6pt,right=10mm of ss] (se) {\textbf{Self-Evaluation}};
+\node[draw,inner sep=6pt,right=10mm of se] (smo) {\textbf{Self-Modification}};
+\draw[->] (sm) -- (ss);
+\draw[->] (ss) -- (se);
+\draw[->] (se) -- (smo);
+\end{tikzpicture}
+\end{document}

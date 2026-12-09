@@ -87,33 +87,3 @@
 <script src="/assets/js/theme.js" defer></script>
 <script src="/assets/js/visitor-counter.js" defer></script>
 
-<script>
-  (function () {
-    if (!document.querySelector('script[type="text/tikz"]')) return;
-
-    function loadTikzJax() {
-      var fonts = document.createElement('link');
-      fonts.rel = 'stylesheet';
-      fonts.href = 'https://tikzjax.com/v1/fonts.css';
-      document.head.appendChild(fonts);
-
-      var script = document.createElement('script');
-      script.src = 'https://tikzjax.com/v1/tikzjax.js';
-      script.async = true;
-      script.crossOrigin = 'anonymous';
-      script.onload = function () {
-        if (typeof window.onload === 'function') {
-          try { Promise.resolve(window.onload()).catch(function () {}); } catch (e) {}
-        }
-      };
-      document.head.appendChild(script);
-    }
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', loadTikzJax, { once: true });
-    } else {
-      loadTikzJax();
-    }
-  })();
-</script>
-

@@ -1,0 +1,22 @@
+\documentclass[border=2mm]{standalone}
+\usepackage{amsmath,amssymb,graphicx,tikz}
+\usetikzlibrary{cd,positioning,arrows}
+\begin{document}
+\definecolor{lightyellow}{RGB}{255,250,205}
+\definecolor{lightgreen}{RGB}{220,245,220}
+\begin{tikzpicture}[auto,>=latex,
+box/.style={draw,rounded corners=4pt,text centered,inner sep=6pt},
+state/.style={box,fill=lightyellow,minimum height=1.3cm,text width=3.2cm},
+gen/.style={box,fill=lightgreen,minimum height=1.3cm,text width=4.6cm},
+param/.style={box,minimum height=1.2cm,text width=4.2cm}]
+\node[state] (st) {\textbf{Agent}\\[1.5mm]\textbf{(Gen. $t$)}\\[1.5mm]$S_t=\langle g_t,\pi_t\rangle$};
+\node[gen,right=1.6cm of st] (rgen) {\textbf{Fixpoint Generator $r$}\\[1.5mm]{\footnotesize Static Computable Compiler}};
+\node[state,right=3cm of rgen] (st1) {\textbf{Agent}\\[1.5mm]\textbf{(Gen. $t+1$)}\\[1.5mm]$S_{t+1}=\langle g_{t+1},\pi_{t+1}\rangle$};
+\node[param,above=1.3cm of rgen] (param) {\textbf{Environmental Parameter}\\[1.5mm]$y_t=\langle h_{t-1},c_t\rangle$};
+\draw[->,very thick] (st) -- node[above=2pt,font=\small] {$\ulcorner g_t\urcorner$} (rgen);
+\draw[->,very thick] (param) -- node[right=3pt,font=\small] {$y_t$} (rgen);
+\draw[->,very thick] (rgen) -- node[above=2pt,font=\small] {$S_{t+1}=r(\ulcorner g_t\urcorner,y_t)$} (st1);
+\draw[->,loop above,dashed,thick] (st) to node {\shortstack{Introspection\\$\varphi_{S_t}\simeq\varphi_{g_{t-1}(S_t,y_{t-1})}$}} (st);
+\draw[->,loop above,dashed,thick] (st1) to node {\shortstack{Introspection\\$\varphi_{S_{t+1}}\simeq\varphi_{g_t(S_{t+1},y_t)}$}} (st1);
+\end{tikzpicture}
+\end{document}

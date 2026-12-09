@@ -64,15 +64,7 @@ machine could design even better machines, triggering an exponential
 runaway of cognitive capacity. Graphically, this positive feedback loop
 is depicted as a self-amplifying cascade:
 
-<script type="text/tikz">
-\usetikzlibrary{cd}
-\begin{tikzcd}
-& & & \reflectbox{$\ddots$} \\
-& & \text{Synthesizes smarter $\mathtt{AI}^{++}$} \ar[ur] \\
-& \text{Synthesizes smarter $\mathtt{AI}^{+}$} \ar[ur] \\
-\text{Initial intelligent AI} \ar[ur]
-\end{tikzcd}
-</script>
+<div class="tikz-scroll"><img src="/assets/tikz/rsi-cascade.svg" alt="Self-amplifying cascade of increasingly intelligent AI generations"></div>
 
 ### Manin's self-referential room
 
@@ -144,18 +136,7 @@ autonomous introspective agents. They identified the critical threshold
 for recursive self-improvement as the operational closure of a
 four-stage introspective loop:
 
-<script type="text/tikz">
-\usetikzlibrary{positioning,arrows}
-\begin{tikzpicture}
-\node[draw,inner sep=6pt] (sm) {\textbf{Self-Modeling}};
-\node[draw,inner sep=6pt,right=10mm of sm] (ss) {\textbf{Self-Simulation}};
-\node[draw,inner sep=6pt,right=10mm of ss] (se) {\textbf{Self-Evaluation}};
-\node[draw,inner sep=6pt,right=10mm of se] (smo) {\textbf{Self-Modification}};
-\draw[->] (sm) -- (ss);
-\draw[->] (ss) -- (se);
-\draw[->] (se) -- (smo);
-\end{tikzpicture}
-</script>
+<div class="tikz-scroll"><img src="/assets/tikz/rsi-loop.svg" alt="Four-stage introspection loop: modeling, simulation, evaluation, modification"></div>
 
 In this pipeline:
 
@@ -625,14 +606,7 @@ longer requires an infinite hierarchy of meta-optimizers. The single
 fixpoint generator $r$ uniformly governs the evolutionary trajectory of
 Strong RSI:
 
-<script type="text/tikz">
-\usetikzlibrary{cd}
-\begin{tikzcd}
-S_t=\langle g_t,\pi_t\rangle \ar[r,"r"]
-& e_t(y):=r(\ulcorner g_t\urcorner,y) \ar[r,"y_t"]
-& S_{t+1}:=e_t(y_t)=\langle g_{t+1},\pi_{t+1}\rangle
-\end{tikzcd}
-</script>
+<div class="tikz-scroll"><img src="/assets/tikz/rsi-transition-cd.svg" alt="Generational transition of a Strong RSI agent under the fixpoint generator r"></div>
 
 In compact form, the generational transition is governed by direct
 evaluation of $r$: $$\begin{equation}
@@ -643,26 +617,7 @@ RSI: $$\begin{equation}
 \label{eq:strong-rsi-core-identity}
 \end{equation}$$
 
-<script type="text/tikz">
-\usetikzlibrary{positioning,arrows}
-\definecolor{lightyellow}{RGB}{255,250,205}
-\definecolor{lightgreen}{RGB}{220,245,220}
-\begin{tikzpicture}[auto,>=latex,
-box/.style={draw,rounded corners=4pt,text centered,inner sep=6pt},
-state/.style={box,fill=lightyellow,minimum height=1.3cm,text width=3.2cm},
-gen/.style={box,fill=lightgreen,minimum height=1.3cm,text width=4.6cm},
-param/.style={box,minimum height=1.2cm,text width=4.2cm}]
-\node[state] (st) {\textbf{Agent}\\[1.5mm]\textbf{(Gen. $t$)}\\[1.5mm]$S_t=\langle g_t,\pi_t\rangle$};
-\node[gen,right=1.6cm of st] (rgen) {\textbf{Fixpoint Generator $r$}\\[1.5mm]{\footnotesize Static Computable Compiler}};
-\node[state,right=3cm of rgen] (st1) {\textbf{Agent}\\[1.5mm]\textbf{(Gen. $t+1$)}\\[1.5mm]$S_{t+1}=\langle g_{t+1},\pi_{t+1}\rangle$};
-\node[param,above=1.3cm of rgen] (param) {\textbf{Environmental Parameter}\\[1.5mm]$y_t=\langle h_{t-1},c_t\rangle$};
-\draw[->,very thick] (st) -- node[above=2pt,font=\small] {$\ulcorner g_t\urcorner$} (rgen);
-\draw[->,very thick] (param) -- node[right=3pt,font=\small] {$y_t$} (rgen);
-\draw[->,very thick] (rgen) -- node[above=2pt,font=\small] {$S_{t+1}=r(\ulcorner g_t\urcorner,y_t)$} (st1);
-\draw[->,loop above,dashed,thick] (st) to node {\shortstack{Introspection\\$\varphi_{S_t}\simeq\varphi_{g_{t-1}(S_t,y_{t-1})}$}} (st);
-\draw[->,loop above,dashed,thick] (st1) to node {\shortstack{Introspection\\$\varphi_{S_{t+1}}\simeq\varphi_{g_t(S_{t+1},y_t)}$}} (st1);
-\end{tikzpicture}
-</script>
+<div class="tikz-scroll"><img src="/assets/tikz/rsi-architecture.svg" alt="Architecture of a Strong RSI agent governed by the uniform fixpoint generator r"></div>
 
 *Figure: The architecture of Strong RSI governed by the uniform fixpoint generator $r$.*
 
@@ -705,15 +660,7 @@ the two foundational questions posed by von Neumann:
 We now formulate an operational computational architecture for a Strong
 RSI Agent interacting with an unknown stochastic environment $Q$:
 
-<script type="text/tikz">
-\usetikzlibrary{cd}
-\begin{tikzcd}
-\text{Strong RSI Agent }S_t
-\ar[r,bend left=25,"{\langle a_t,S_{t+1}\rangle}"]
-& \text{Environment }Q
-\ar[l,bend left=25,"o_t"]
-\end{tikzcd}
-</script>
+<div class="tikz-scroll"><img src="/assets/tikz/rsi-agent-environment.svg" alt="Interaction cycle between a Strong RSI agent and its environment"></div>
 
 At each discrete time step $t \in \mathbb{N}$, the operational execution
 cycle proceeds as follows:
@@ -967,19 +914,7 @@ parameterized categorical fixpoint of $\alpha$: $$\begin{equation}
 ::: proof
 Consider the commutative diagram below:
 
-<script type="text/tikz">
-\usetikzlibrary{cd}
-\begin{tikzcd}
-T\otimes(X\otimes X)\ar[rrr,"1_T\otimes f"]
-& & & T\otimes Z\ar[d,"\alpha"]\\
-T\otimes X\ar[u,"1_T\otimes\Delta_X"]
-& T\otimes T\ar[l,"1_T\otimes y"']\ar[r,"y\otimes y"]
-& X\otimes X\ar[r,"f"]
-& Z\\
-& T\ar[r,"y"']\ar[u,"\Delta_T"]
-& X\ar[u,"\Delta_X"']
-\end{tikzcd}
-</script>
+<div class="tikz-scroll"><img src="/assets/tikz/rsi-lawvere-cd.svg" alt="Commutative diagram for the Lawvere fixpoint theorem with parameters"></div>
 
 *Figure: Commutative diagram for the Lawvere Fixpoint Theorem with Parameters.*
 

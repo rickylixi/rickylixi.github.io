@@ -10,6 +10,7 @@ stylesheets/dist/
 .tooling-tmp/
 .playwright-cli/
 output/
+tikz-src/.build/
 
 .quarto/
 **/*.quarto_ipynb
