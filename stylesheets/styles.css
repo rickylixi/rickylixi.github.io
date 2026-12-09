@@ -396,6 +396,19 @@ mjx-container[display="true"] {
   overflow-y: hidden;
 }
 
+/* Inline math is one unbreakable box too: a long identifier such as
+   VerifySafetyConstraint(S_{t+1}) pushed a 320px phone out to 386px. Treat it
+   like display math, but keep it in the text flow and preserve MathJax's
+   default baseline alignment. The /^mjx-/ safelist in build.js covers this
+   selector (MathJax writes these elements at runtime). */
+mjx-container:not([display]) {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  vertical-align: baseline;
+}
+
 /* TikZJax swaps each <script type="text/tikz"> for
      <div style="display: flex; width: 323.603pt; height: 123.247pt">
        <div class="page" style="position: relative; width: 100%; height: 0pt">
@@ -410,10 +423,11 @@ mjx-container[display="true"] {
    `xMidYMid meet`, so a narrower box scales the picture down instead of
    distorting it. Nothing is capped on desktop, where the column is wider than
    the diagram.
+   Diagrams can be nested (e.g. inside a `.proof`), so match at any depth —
+   restricting this to direct children of `section` misses those.
    NOTE: this only works on browsers with :has() (Safari 15.4+, Chrome 105+);
    elsewhere the selector is dropped and the diagram is merely cut off again. */
-section > div:has(svg),
-section > div:has(svg) svg,
+section div:has(svg),
 section svg {
   max-width: 100%;
 }
@@ -882,6 +896,14 @@ div.panel.show {
 
 .no-margin {
   margin: 0 !important;
+}
+
+/* Quarto's CSL bibliography prints DOI/arXiv links as one unbreakable string.
+   A 40-character URL is wider than a phone's text column, so it pushed the
+   whole page sideways (measured 481px wide on a 320px screen). `anywhere` also
+   lowers the min-content width, which matters inside grid/flex columns. */
+.csl-entry {
+  overflow-wrap: anywhere;
 }
 
 .publication-entry {
