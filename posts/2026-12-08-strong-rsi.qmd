@@ -114,7 +114,7 @@ utility."*
 :::
 
 <figure>
-<img src="../image/godelmachine.jpg" alt="Schmidhuber's Gödel Machine diagram" style="width:72%">
+<img src="../image/godel-machine.pdf" alt="Schmidhuber's Gödel Machine diagram" style="width:72%">
 <figcaption>Schmidhuber's Gödel Machine separates a Searcher from a Solver and permits a software modification only after the Searcher proves that the modification will improve expected utility.</figcaption>
 </figure>
 
