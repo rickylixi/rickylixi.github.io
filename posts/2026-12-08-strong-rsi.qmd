@@ -656,7 +656,7 @@ the two foundational questions posed by von Neumann:
 We now formulate an operational computational architecture for a Strong
 RSI Agent interacting with an unknown stochastic environment $Q$:
 
-<div class="tikz-scroll"><img src="/assets/tikz/rsi-agent-environment.svg" width="300" loading="lazy" decoding="async" alt="Interaction cycle between a Strong RSI agent and its environment"></div>
+<div class="tikz-scroll"><img src="/assets/tikz/rsi-agent-environment.svg" width="400" loading="lazy" decoding="async" alt="Interaction cycle between a Strong RSI agent and its environment"></div>
 
 At each discrete time step $t \in \mathbb{N}$, the operational execution
 cycle proceeds as follows:
