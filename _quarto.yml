@@ -52,6 +52,8 @@ project:
     - google39aaf1b852e972c8.html
     - yandex_1c34ea3d45b3678b.html
     - BingSiteAuth.xml
+    # IndexNow ownership key file (public by protocol; see indexnow.org).
+    - 80ea40aecaa4140ba4b2bd64a674769c.txt
   pre-render:
     - node scripts/generate-content.js
     - node build.js

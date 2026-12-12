@@ -201,6 +201,7 @@ for (const [relative, from] of referenced) {
 // source file means adding it here on purpose, not widening a glob.
 const unlinkedAllowed = new Set([
   "robots.txt", "sitemap.xml", "feed.xml", "rss.xml", "BingSiteAuth.xml", "favicon.ico",
+  "80ea40aecaa4140ba4b2bd64a674769c.txt", // IndexNow ownership key, fetched by search engines
 ]);
 const linkedTex = new Set(["teaching/latex-article.tex", "teaching/latex-beamer.tex"]);
 for (const label of allFiles) {
