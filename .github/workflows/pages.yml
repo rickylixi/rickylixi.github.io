@@ -24,7 +24,7 @@ jobs:
 
       - uses: actions/setup-node@v7
         with:
-          node-version: '20'
+          node-version: '22'
           cache: npm
 
       - run: npm ci
@@ -34,7 +34,11 @@ jobs:
       # refresh them here so data changes take effect on the first render.
       - run: node scripts/generate-content.js
 
+      - run: npm test
+
       - run: quarto render
+
+      - run: npm run validate:site
 
       - uses: actions/configure-pages@v6
 
