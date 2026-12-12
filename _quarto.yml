@@ -25,7 +25,9 @@ project:
     - node build.js
   post-render:
     - node scripts/clean-output.js
+    - node scripts/normalize-aliases.js
     - node scripts/generate-sitemap.js
+    - node scripts/generate-feeds.js
 
 website:
   title: "李熙 | Xi Li"
