@@ -98,6 +98,10 @@ Course materials, slides, and reading lists are available on the [Teaching](/tea
 
 My recent work addresses the philosophical foundations of machine learning, the relationship between Kolmogorov complexity and inductive bias, and causal accounts of rational agency. Some of my publications, with abstracts and download links, are on the [Research](/research.html) page.
 
+## Recent Posts
+
+{{< include _generated/recent-posts.md >}}
+
 ## Contact
 
 I welcome inquiries from students and researchers interested in logic, algorithmic information theory, causal inference, or the philosophy of AI. The best way to reach me is by email or through the [Guestbook](/guestbook.html).

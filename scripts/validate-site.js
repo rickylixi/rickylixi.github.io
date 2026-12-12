@@ -1,6 +1,6 @@
 const fs = require("fs");
 const path = require("path");
-const { loadPosts } = require("./posts");
+const { loadPosts, loadRecentPosts } = require("./posts");
 const { citationMetadata } = require("./add-citation-metadata");
 
 const siteRoot = path.resolve(process.argv[2] || "_site");
@@ -101,6 +101,22 @@ for (const file of htmlFiles) {
 for (const label of expectedCitation.keys()) {
   if (!fs.existsSync(path.join(siteRoot, label))) {
     failures.push(`${label}: published post missing from built site`);
+  }
+}
+
+// --- Homepage recent posts -----------------------------------------------
+// Exactly the newest posts, in listing order, as plain static links: the
+// point is a one-hop crawl path from the indexed homepage, so a stale,
+// reordered, or script-loaded list must fail the build.
+{
+  const homepage = fs.readFileSync(path.join(siteRoot, "index.html"), "utf8");
+  const actual = [...homepage.matchAll(/<h3\b[^>]*\bclass="post-title"[^>]*>\s*<a\b[^>]*\bhref="([^"]+)"/gi)]
+    .map((match) => match[1].replace(/^\.\//, "/")); // Quarto relativizes root links
+  const expected = loadRecentPosts().map((post) => `/posts/${post.slug}`);
+  if (JSON.stringify(actual) !== JSON.stringify(expected)) {
+    failures.push(
+      `index.html: recent posts ${JSON.stringify(actual)}, expected ${JSON.stringify(expected)}`,
+    );
   }
 }
 

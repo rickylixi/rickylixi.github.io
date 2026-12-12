@@ -1,5 +1,6 @@
-// Shared post front-matter reader for the static listing, feeds, and citation
-// metadata, so draft handling, required fields, and ordering cannot drift.
+// Shared post front-matter reader for the static listings, feeds, citation
+// metadata, and sitemap dates, so draft handling, required fields, and
+// ordering cannot drift.
 const fs = require("fs");
 const path = require("path");
 const yaml = require("js-yaml");
@@ -56,4 +57,12 @@ function loadPosts() {
     .sort((a, b) => b.date.localeCompare(a.date) || a.filename.localeCompare(b.filename));
 }
 
-module.exports = { loadPosts };
+// The homepage shows this many newest posts; the generator, sitemap date
+// dependency, and validator all read the same selection.
+const recentPostCount = 3;
+
+function loadRecentPosts() {
+  return loadPosts().slice(0, recentPostCount);
+}
+
+module.exports = { loadPosts, loadRecentPosts };

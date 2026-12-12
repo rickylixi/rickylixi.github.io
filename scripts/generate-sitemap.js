@@ -2,6 +2,7 @@ const fs = require("fs");
 const path = require("path");
 const yaml = require("js-yaml");
 const { modified, dependencies } = require("./sitemap-dates");
+const { loadRecentPosts } = require("./posts");
 
 const root = path.resolve(__dirname, "..");
 const site = path.join(root, "_site");
@@ -40,7 +41,7 @@ for (const [file, deps] of Object.entries(dependencies)) {
     throw new Error(`sitemap-dates.js: no such file ${file}`);
   }
   for (const dep of deps) {
-    if (dep !== "@posts" && !modified[dep]) {
+    if (!["@posts", "@recent-posts"].includes(dep) && !modified[dep]) {
       throw new Error(`sitemap-dates.js: dependency ${dep} of ${file} has no date`);
     }
   }
@@ -77,13 +78,21 @@ function newestPostDate() {
   return posts.map(ownDate).sort().at(-1);
 }
 
+function newestRecentPostDate() {
+  const recent = loadRecentPosts();
+  if (!recent.length) throw new Error("sitemap: @recent-posts dependency but no articles");
+  return recent.map((post) => ownDate(`posts/${post.filename}`)).sort().at(-1);
+}
+
 function getLastModified(relative) {
   if (!fs.existsSync(path.join(root, relative))) {
     throw new Error(`sitemap: rendered page has no source file ${relative}`);
   }
   const dates = [ownDate(relative)];
   for (const dep of dependencies[relative] || []) {
-    dates.push(dep === "@posts" ? newestPostDate() : modified[dep]);
+    dates.push(dep === "@posts" ? newestPostDate()
+      : dep === "@recent-posts" ? newestRecentPostDate()
+      : modified[dep]);
   }
   return dates.sort().at(-1);
 }

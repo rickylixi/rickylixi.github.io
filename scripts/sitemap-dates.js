@@ -16,7 +16,7 @@
 // styling, and other mechanical edits are deliberately not re-dated.
 module.exports = {
   modified: {
-    "index.qmd": "2026-12-07",
+    "index.qmd": "2026-12-12", // Recent Posts section added
     "guestbook.qmd": "2026-12-07",
     "personal.qmd": "2026-12-07",
     "research.qmd": "2026-12-07",
@@ -35,8 +35,11 @@ module.exports = {
     "_data/teaching.yml": "2026-12-08",
   },
   // A page's lastmod is the newest of its own date and these dependencies.
-  // "@posts" means every non-draft article, for the blog listing.
+  // "@posts" means every non-draft article, for the blog listing;
+  // "@recent-posts" only the newest few the homepage actually shows, so
+  // revising an older article does not re-date the homepage.
   dependencies: {
+    "index.qmd": ["@recent-posts"],
     "personal.qmd": ["_data/books.yml"],
     "research.qmd": ["_data/publications.yml"],
     "teaching.qmd": ["_data/teaching.yml"],

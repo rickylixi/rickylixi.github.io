@@ -36,7 +36,7 @@ quarto preview
 ## Authoring
 
 - Main pages: `index.qmd`, `research.qmd`, `teaching.qmd`, `personal.qmd`, `guestbook.qmd`
-- Blog posts: `posts/*.qmd` (use `YYYY-MM-DD-slug.qmd`; add old URLs under `aliases`). The listing on `posts/index.qmd` is generated from these files into `_generated/posts.md` — a static list that avoids Quarto's listing scripts.
+- Blog posts: `posts/*.qmd` (use `YYYY-MM-DD-slug.qmd`; add old URLs under `aliases`). The listing on `posts/index.qmd` is generated from these files into `_generated/posts.md` — a static list that avoids Quarto's listing scripts. The homepage Recent Posts section is generated the same way into `_generated/recent-posts.md` (newest three).
 - Publications/teaching/books data: `_data/*.yml`, rendered through `_generated/*.md`
 - Site config: `_quarto.yml`
 - Shared chrome: `includes/head.html`, `header.html`, `footer.html`

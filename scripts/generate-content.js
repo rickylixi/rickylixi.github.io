@@ -3,7 +3,7 @@
 const fs = require("fs");
 const path = require("path");
 const yaml = require("js-yaml");
-const { loadPosts } = require("./posts");
+const { loadPosts, loadRecentPosts } = require("./posts");
 
 const ROOT = path.join(__dirname, "..");
 const DATA_DIR = path.join(ROOT, "_data");
@@ -178,9 +178,26 @@ write(
 // h3 size so the outline fix does not change the listing's appearance.
 const posts = loadPosts();
 
+function escapeHtml(value) {
+  return value.replace(/[&<>"']/g, (ch) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+  }[ch]));
+}
+
 write(
   "posts.md",
   posts.map((post) => `## ${mdLink(post.title, "/posts/" + post.slug)} {.post-title}\n\n${post.date} — ${post.description}\n`).join("\n")
+);
+
+// The newest posts, linked directly from the homepage so crawlers that
+// have indexed it need not pass through the blog listing first. Plain
+// static HTML (crawlable without JavaScript), h3 under the homepage
+// "Recent Posts" h2, reusing the listing's .post-title style.
+write(
+  "recent-posts.md",
+  loadRecentPosts().map((post) =>
+    `<h3 class="post-title"><a href="/posts/${escapeHtml(post.slug)}">${escapeHtml(post.title)}</a></h3>\n\n<p><time datetime="${post.date}">${post.date}</time> — ${escapeHtml(post.description)}</p>\n`
+  ).join("\n")
 );
 
 console.log("内容生成完成。");
