@@ -31,7 +31,7 @@ quarto preview
 2. `node build.js` — minifies CSS, writes the asset manifest and `sw.js`
 3. Quarto renders all `.qmd` files into `_site`
 4. `node scripts/clean-output.js` — removes `_site/.quarto` and `_site/search.json`
-5. `node scripts/normalize-aliases.js`, `generate-sitemap.js`, and `generate-feeds.js` — canonical alias redirects, sitemap, and hidden Atom/RSS feeds
+5. `node scripts/normalize-aliases.js`, `add-citation-metadata.js`, `generate-sitemap.js`, and `generate-feeds.js` — canonical alias redirects, generated Highwire citation metadata for posts, sitemap, and hidden Atom/RSS feeds
 
 ## Authoring
 
@@ -42,8 +42,9 @@ quarto preview
 - Shared chrome: `includes/head.html`, `header.html`, `footer.html`
 
 To add a blog post, copy an existing `posts/*.qmd` and set `title`, `date`,
-`description`, `categories` and `aliases`. When revising published content,
-add or bump `date-modified`; dates for undated pages and `_data` dependencies
+`description`, `lang`, `categories` and `aliases`. Do not add `citation_*`
+fields: citation metadata is generated from that front matter. When revising
+published content, add or bump `date-modified`; dates for undated pages and `_data` dependencies
 live in `scripts/sitemap-dates.js`. Sitemap dates are explicit, never derived
 from checkout depth or build time.
 

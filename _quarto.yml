@@ -58,6 +58,7 @@ project:
   post-render:
     - node scripts/clean-output.js
     - node scripts/normalize-aliases.js
+    - node scripts/add-citation-metadata.js
     - node scripts/generate-sitemap.js
     - node scripts/generate-feeds.js
 

@@ -25,10 +25,6 @@ format:
     open-graph: true
     twitter-card:
       card-style: summary_large_image
-citation_author: "Xi Li"
-citation_title: "缘起性空的关系主义宇宙"
-citation_publication_date: "2026-12-08"
-citation_online_date: "2026-12-08"
 ---
 
 ## 李·斯莫林对莱布尼茨“关系主义”宇宙观的解释 {.smaller}

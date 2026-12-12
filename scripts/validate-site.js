@@ -1,5 +1,7 @@
 const fs = require("fs");
 const path = require("path");
+const { loadPosts } = require("./posts");
+const { citationMetadata } = require("./add-citation-metadata");
 
 const siteRoot = path.resolve(process.argv[2] || "_site");
 if (!fs.existsSync(siteRoot)) throw new Error(`Built site directory does not exist: ${siteRoot}`);
@@ -63,6 +65,43 @@ for (const file of htmlFiles) {
   }
   // Local references are checked for every file below, including the
   // RevealJS, alias, 404 and offline pages skipped by this quality loop.
+}
+
+// --- Citation metadata ---------------------------------------------------
+// Published posts, and only published posts, carry exactly the Highwire set
+// generated from their front matter. loadPosts() also rejects citation_*
+// fields in QMD, so the dead duplicate metadata cannot return.
+function decodeHtml(value) {
+  return value
+    .replace(/&quot;/g, '"')
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&amp;/g, "&");
+}
+const expectedCitation = new Map(
+  loadPosts().map((post) => [`posts/${post.slug}`, citationMetadata(post)]),
+);
+for (const file of htmlFiles) {
+  const label = path.relative(siteRoot, file).replace(/\\/g, "/");
+  const html = fs.readFileSync(file, "utf8");
+  const actual = [...html.matchAll(/<meta\b[^>]*>/gi)].flatMap((match) => {
+    const name = (match[0].match(/\bname=["'](citation_[^"']*)["']/i) || [])[1];
+    if (!name) return [];
+    const contentMatch = match[0].match(/\bcontent=(?:"([^"]*)"|'([^']*)')/i);
+    const content = contentMatch?.[1] ?? contentMatch?.[2];
+    return [[name, content === undefined ? null : decodeHtml(content)]];
+  });
+  const expected = expectedCitation.get(label) || [];
+  if (JSON.stringify(actual) !== JSON.stringify(expected)) {
+    failures.push(
+      `${label}: citation metadata ${JSON.stringify(actual)}, expected ${JSON.stringify(expected)}`,
+    );
+  }
+}
+for (const label of expectedCitation.keys()) {
+  if (!fs.existsSync(path.join(siteRoot, label))) {
+    failures.push(`${label}: published post missing from built site`);
+  }
 }
 
 // --- Public resource boundary -------------------------------------------
