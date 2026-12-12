@@ -31,13 +31,16 @@
 :root {
   /* Color Palette - Light Mode. offline.html is intentionally standalone and
      retains the small fallback palette required when this stylesheet is unavailable. */
-  --color-primary: #16a34a;
-  /* Green 600 */
-  --color-primary-hover: #15803d;
-  /* Green 700 */
+  --color-primary: #15803d;
+  /* Green 700: AA for normal text on every light surface */
+  --color-primary-hover: #166534;
+  /* Green 800 */
+  --color-on-primary: #ffffff;
+  --color-error: #b91c1c;
+  --color-control-border: #6b7280;
   --color-text: #374151;
   /* Gray 700 */
-  --color-text-light: #6b7280;
+  --color-text-light: #626b79;
   /* Gray 500 */
   --color-heading: #111827;
   /* Gray 900 */
@@ -48,7 +51,6 @@
   /* Gray 200 */
   --surface-soft: #f4f6f8;
   --shadow-soft: 0 2px 8px rgba(15, 23, 42, 0.06);
-  --shadow-hover: 0 8px 18px rgba(15, 23, 42, 0.1);
 
   /* Typography */
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
@@ -69,6 +71,9 @@
   /* Softer green for dark mode */
   --color-primary-hover: #86dfb4;
   /* Softer hover green */
+  --color-on-primary: #0f172a;
+  --color-error: #f87171;
+  --color-control-border: #7c8da1;
   --color-text: #c8d2df;
   /* Slightly softer than before */
   --color-text-light: #97a7ba;
@@ -83,7 +88,6 @@
   /* Slate 700 */
   --surface-soft: #223046;
   --shadow-soft: 0 2px 10px rgba(0, 0, 0, 0.22);
-  --shadow-hover: 0 8px 20px rgba(0, 0, 0, 0.28);
 }
 
 /* Theme Toggle Button */
@@ -93,7 +97,7 @@
   right: 20px;
   z-index: 1000;
   background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-control-border);
   color: var(--color-text);
   padding: 8px;
   border-radius: 50%;
@@ -112,7 +116,7 @@
   transform: scale(1.1);
 }
 
-.theme-toggle:focus-visible {
+:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
@@ -208,6 +212,16 @@ h3 {
   letter-spacing: -0.01em;
 }
 
+/* Blog listing titles are h2 under the page h1, styled at the former h3
+   size without the section-heading rule. */
+.post-title {
+  font-size: 1.35rem;
+  margin-top: 2rem;
+  letter-spacing: -0.01em;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
 h4 {
   font-size: 1.15rem;
   margin-top: 1.5rem;
@@ -231,7 +245,7 @@ a:hover {
   color: var(--color-primary-hover);
 }
 
-a:not(.social-link):not(.accordion):hover {
+a:not(.social-link):hover {
   text-decoration: underline;
   text-decoration-color: var(--color-primary-hover);
 }
@@ -251,10 +265,8 @@ header {
   gap: 24px;
 }
 
-/* Site name in the sidebar. On the homepage it is an h1 (no other page title
-   exists there); on all other pages it is a p, so each page keeps exactly one
-   h1. margin-top/line-height are set explicitly because the h1 and p defaults
-   differ and would otherwise shift the sidebar. */
+/* Site name in the sidebar. It is always a p (the homepage carries its own
+   visually hidden h1), so each page keeps exactly one h1. */
 header .site-title {
   margin-top: 0;
   margin-bottom: 0.5rem;
@@ -303,13 +315,11 @@ nav[aria-label="Social media links"] a {
   color: var(--color-text-light);
   background: transparent;
   font-weight: 500;
-  opacity: 0.92;
 }
 
 nav[aria-label="Social media links"] a:hover {
   color: var(--color-primary);
   background-color: var(--surface-soft);
-  opacity: 1;
 }
 
 /* Navigation links hover effect */
@@ -548,6 +558,8 @@ footer {
   margin: 0 10px;
 }
 
+.visitor-badge[hidden] { display: none; }
+
 .visitor-badge {
   display: inline-flex;
   align-items: center;
@@ -600,7 +612,7 @@ footer {
   display: inline-block;
   padding: 12px 24px;
   background-color: var(--color-primary);
-  color: #fff;
+  color: var(--color-on-primary);
   border-radius: var(--border-radius);
   text-decoration: none;
   font-weight: 500;
@@ -611,7 +623,7 @@ footer {
 
 .error-home-btn:hover {
   background-color: var(--color-primary-hover);
-  color: #fff;
+  color: var(--color-on-primary);
   transform: translateY(-2px);
   text-decoration: none;
 }
@@ -630,68 +642,61 @@ footer {
   margin: 10px 0;
 }
 
-/* Accordion */
-button.accordion {
+/* Publication disclosures: native details need no JavaScript and cannot
+   clip long abstracts. */
+.publication-disclosure {
   background-color: var(--surface-soft);
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-soft);
+  margin-bottom: 10px;
+}
+
+.publication-disclosure summary {
   color: var(--color-heading);
   cursor: pointer;
   padding: 16px;
-  width: 100%;
-  border: 1px solid var(--color-border);
-  text-align: left;
-  outline: none;
-  font-size: 1rem;
   font-weight: 500;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  border-radius: var(--border-radius);
-  margin-bottom: 10px;
+  list-style: none;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  box-shadow: var(--shadow-soft);
+  gap: 1rem;
+  border-radius: var(--border-radius);
+  transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-button.accordion:hover {
+.publication-disclosure summary::-webkit-details-marker {
+  display: none;
+}
+
+.publication-disclosure summary:hover {
   background-color: var(--color-surface);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-hover);
 }
 
-button.accordion.active {
-  background-color: var(--color-surface);
-  border-color: var(--color-primary);
-  color: var(--color-primary);
-}
-
-button.accordion:after {
+.publication-disclosure summary::after {
   content: "+";
   font-size: 1.2rem;
   font-weight: bold;
-  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  line-height: 1;
 }
 
-button.accordion.active:after {
+.publication-disclosure[open] summary {
+  background-color: var(--color-surface);
+  color: var(--color-primary);
+  border-radius: var(--border-radius) var(--border-radius) 0 0;
+}
+
+.publication-disclosure[open] summary::after {
   content: "−";
-  transform: rotate(180deg);
 }
 
-div.panel {
-  padding: 0 16px;
-  background-color: var(--surface-soft);
-  border: 1px solid var(--color-border);
-  border-radius: var(--border-radius);
-  max-height: 0;
-  overflow: hidden;
-  margin-bottom: 16px;
-  transition:
-    max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-    padding 0.3s ease;
-}
-
-div.panel.show {
-  max-height: 2000px;
+.publication-disclosure-content {
   padding: 16px;
-  display: block !important;
+}
+
+.publication-disclosure-content > :last-child {
+  margin-bottom: 0;
 }
 
 /* Annotated Line */
@@ -750,14 +755,14 @@ div.panel.show {
   z-index: 1001;
   padding: 8px 16px;
   background-color: var(--color-primary);
-  color: #fff;
+  color: var(--color-on-primary);
   border-radius: var(--border-radius);
   font-weight: 500;
 }
 
 .skip-link:focus {
   top: 8px;
-  color: #fff;
+  color: var(--color-on-primary);
   text-decoration: none;
 }
 
@@ -786,7 +791,7 @@ div.panel.show {
 .gb-field textarea {
   width: 100%;
   padding: 0.5rem;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-control-border);
   border-radius: 4px;
   background-color: var(--color-background);
   color: var(--color-text);
@@ -798,7 +803,6 @@ div.panel.show {
 
 .gb-field input:focus,
 .gb-field textarea:focus {
-  outline: none;
   border-color: var(--color-primary);
 }
 
@@ -812,7 +816,7 @@ div.panel.show {
 
 .gb-submit-btn {
   background-color: var(--color-primary);
-  color: #fff;
+  color: var(--color-on-primary);
   border: none;
   padding: 0.6rem 1.2rem;
   border-radius: var(--border-radius);
@@ -845,8 +849,8 @@ div.panel.show {
 }
 
 .gb-status-error {
-  color: #ef4444;
-  border-color: #ef4444;
+  color: var(--color-error);
+  border-color: var(--color-error);
 }
 
 .gb-honeypot {
@@ -897,16 +901,14 @@ div.panel.show {
   line-height: 1.5;
 }
 
-.publication-entry-button-container {
+.publication-disclosures {
   margin-top: 0.75rem;
 }
 
 .theorem,
 .proposition,
 .corollary,
-.proof,
-.algorithm,
-.algorithmic {
+.proof {
   margin-bottom: 1.5rem;
   padding: 1rem 1.25rem;
   border: 1px solid var(--color-border);
@@ -958,10 +960,6 @@ div.panel.show {
     margin-bottom: 24px;
   }
 
-  header h1 {
-    font-size: 1.5rem;
-  }
-
   .social-row {
     flex-direction: row;
     flex-wrap: wrap;
@@ -989,13 +987,32 @@ div.panel.show {
 }
 
 @media print {
+  :root,
+  [data-theme="dark"] {
+    --color-primary: #14532d;
+    --color-primary-hover: #14532d;
+    --color-on-primary: #ffffff;
+    --color-error: #991b1b;
+    --color-control-border: #4b5563;
+    --color-text: #111827;
+    --color-text-light: #374151;
+    --color-heading: #000000;
+    --color-background: #ffffff;
+    --color-surface: #ffffff;
+    --color-border: #9ca3af;
+    --surface-soft: #ffffff;
+    --shadow-soft: none;
+  }
+
   body {
     background: #fff;
-    color: #000;
+    color: #111827;
   }
 
   .wrapper {
     display: block;
+    max-width: none;
+    padding: 0;
   }
 
   header,
@@ -1003,9 +1020,29 @@ div.panel.show {
     position: static;
   }
 
+  .theme-toggle,
+  .skip-link,
+  .visitor-badge {
+    display: none !important;
+  }
+
   a {
     text-decoration: underline;
-    color: #000;
+    color: #14532d;
+  }
+
+  pre {
+    overflow: visible;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .publication-disclosure,
+  .theorem,
+  .proposition,
+  .corollary,
+  .proof {
+    break-inside: avoid;
   }
 }
 
@@ -1023,7 +1060,6 @@ div.panel.show {
 
   .social-row a:hover,
   .theme-toggle:hover,
-  button.accordion:hover,
   .error-home-btn:hover,
   .gb-submit-btn:hover:not(:disabled) {
     transform: none !important;

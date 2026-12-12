@@ -9,7 +9,7 @@
 <link rel="alternate" type="application/rss+xml" title="Xi's Blog (RSS)" href="/rss.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/image/x-logo-32.png">
 <link rel="apple-touch-icon" href="/image/apple-touch-icon.png">
-<meta name="theme-color" content="#16a34a">
+<meta name="theme-color" content="#15803d">
 <script>
   window.MathJax = Object.assign(window.MathJax || {}, {
     tex: {
@@ -32,6 +32,7 @@
   function trackNavigationClick(text, url) { trackEvent("navigation_click", { link_text: text, link_url: url }); }
   function trackSocialClick(platform) { trackEvent("social_click", { platform: platform }); }
   gtag("js", new Date());
-  gtag("config", "G-GNJD50R0Z7", { anonymize_ip: true });
+  gtag("config", "G-GNJD50R0Z7");
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-GNJD50R0Z7"></script>
+<script src="/assets/js/supabase-client.js" defer></script>

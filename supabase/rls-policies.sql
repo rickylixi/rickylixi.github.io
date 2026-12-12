@@ -1,7 +1,11 @@
--- Deprecated RLS-only entry point.
+-- Deprecated RLS-only entry point; there are no policies in this file.
 --
--- RLS is now managed together with constraints, rate limits, and RPC functions:
---   supabase/migrations/20260214_guestbook_and_counter_hardening.sql
+-- RLS is managed together with constraints, rate limits, RPC functions and
+-- grants, and the current state is defined by:
+--   supabase/migrations/20261212_fixed_window_rate_limits_and_convergence.sql
+-- (public reads on page_views and guestbook_messages, no client policy on
+-- request_limits, direct writes denied by default). See supabase/HARDENING.md
+-- for the full migration sequence and which file to run where.
 --
 -- Keeping the policies in one migration prevents drift between direct table
 -- permissions and the frontend's RPC-only write path.

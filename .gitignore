@@ -1,7 +1,6 @@
 .DS_Store
 _site/
 node_modules/
-stylesheets/dist/
 
 # Generated or editor-specific local files
 .workbuddy-ai/
@@ -14,5 +13,10 @@ tikz-src/.build/
 
 .quarto/
 **/*.quarto_ipynb
+
+
+.env
+.env.*
+!.env.example
 
 /.quarto/

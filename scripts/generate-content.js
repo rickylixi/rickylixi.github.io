@@ -3,6 +3,7 @@
 const fs = require("fs");
 const path = require("path");
 const yaml = require("js-yaml");
+const { loadPosts } = require("./posts");
 
 const ROOT = path.join(__dirname, "..");
 const DATA_DIR = path.join(ROOT, "_data");
@@ -54,33 +55,36 @@ const pubMarkdown = publications
 <p class="publication-meta no-margin"><a href="${pub.link}" target="_blank" rel="noopener noreferrer">${pub.title}</a><br>
 <i>${pub.journal}</i>, ${pub.year}${volume}${issue}${pages}.</p>
 
-<div class="publication-entry-button-container">
+<div class="publication-disclosures">
 
-<button class="accordion" type="button">Abstract</button>
-
-<div class="panel">
+<details class="publication-disclosure">
+<summary>Abstract</summary>
+<div class="publication-disclosure-content">
 
 ${pub.abstract}
 
 </div>
+</details>
 
-<button class="accordion" type="button">PDF Document</button>
-
-<div class="panel">
+<details class="publication-disclosure">
+<summary>PDF Document</summary>
+<div class="publication-disclosure-content">
 
 [Download PDF](${pub.replication_link}){target="_blank" rel="noopener noreferrer"}
 
 </div>
+</details>
 
-<button class="accordion" type="button">BibTeX citation</button>
-
-<div class="panel">
+<details class="publication-disclosure">
+<summary>BibTeX citation</summary>
+<div class="publication-disclosure-content">
 
 \`\`\`text
 ${pub.bibtex}
 \`\`\`
 
 </div>
+</details>
 
 </div>
 
@@ -170,27 +174,13 @@ write(
 
 // --- blog listing -------------------------------------------------------
 // A static list avoids Quarto's two listing scripts on /posts/.
-const postsDir = path.join(ROOT, "posts");
-const posts = fs
-  .readdirSync(postsDir)
-  .filter((name) => /^\d{4}-\d{2}-\d{2}-.*\.qmd$/.test(name))
-  .map((name) => {
-    const text = fs.readFileSync(path.join(postsDir, name), "utf8").replace(/\r\n/g, "\n");
-    const frontMatter = /^---\n([\s\S]*?)\n---/.exec(text);
-    if (!frontMatter) return null;
-    const get = (key) => {
-      const match = new RegExp("^" + key + ":\\s*(.*)$", "m").exec(frontMatter[1]);
-      if (!match) return "";
-      return match[1].trim().replace(/^["']|["']$/g, "");
-    };
-    return { date: get("date"), title: get("title"), description: get("description"), slug: name.replace(/\.qmd$/, ".html") };
-  })
-  .filter(Boolean)
-  .sort((a, b) => b.date.localeCompare(a.date));
+// Titles are h2 directly under the page h1; .post-title keeps the former
+// h3 size so the outline fix does not change the listing's appearance.
+const posts = loadPosts();
 
 write(
   "posts.md",
-  posts.map((post) => `### ${mdLink(post.title, "/posts/" + post.slug)}\n\n${post.date} — ${post.description}\n`).join("\n")
+  posts.map((post) => `## ${mdLink(post.title, "/posts/" + post.slug)} {.post-title}\n\n${post.date} — ${post.description}\n`).join("\n")
 );
 
 console.log("内容生成完成。");

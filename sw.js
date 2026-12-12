@@ -1,6 +1,6 @@
 const ASSET_MANIFEST = {
   "styles": "/stylesheets/styles.min.css",
-  "hash": "b1178007e1"
+  "hash": "64d2609343"
 };
 const HASH = ASSET_MANIFEST?.hash || "v1";
 const STATIC_CACHE = `rickylixi-static-${HASH}`;
@@ -46,7 +46,6 @@ async function networkFirst(request, event) {
     return response;
   } catch {
     return (await caches.match(request))
-      || (await caches.match("/"))
       || (await caches.match("/offline.html"));
   }
 }
@@ -63,20 +62,7 @@ async function staleWhileRevalidate(request, event) {
     return cached;
   }
 
-  return (await network) || caches.match("/offline.html") || Response.error();
-}
-
-async function cacheFirst(request, event) {
-  const cached = await caches.match(request);
-  if (cached) return cached;
-
-  try {
-    const response = await fetch(request);
-    putInCache(request, response, event, RUNTIME_CACHE, 30);
-    return response;
-  } catch {
-    return (await caches.match("/offline.html")) || Response.error();
-  }
+  return (await network) || Response.error();
 }
 
 self.addEventListener("install", (event) => {
@@ -109,6 +95,9 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
 
   if (request.method !== "GET" || !sameOrigin(url)) return;
+  // Large/range responses and always-fresh metadata stay on the network.
+  if (request.headers.has("range") || /\.(?:pdf|xml)$/i.test(url.pathname)
+    || ["/robots.txt", "/manifest.json"].includes(url.pathname)) return;
 
   if (request.mode === "navigate") {
     event.respondWith(networkFirst(request, event));
@@ -119,7 +108,6 @@ self.addEventListener("fetch", (event) => {
     || url.pathname.startsWith("/javascripts/")
   ) {
     event.respondWith(staleWhileRevalidate(request, event));
-  } else {
-    event.respondWith(cacheFirst(request, event));
   }
+  // Everything else (including Quarto site_libs) uses normal network/HTTP caching.
 });

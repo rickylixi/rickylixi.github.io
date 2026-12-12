@@ -69,6 +69,19 @@
       if (active) a.classList.add('active');
     });
   })();
+  // Closed details are omitted by print engines; expand them only for the
+  // printout, then restore the reader's state.
+  (function () {
+    var closed = [];
+    window.addEventListener('beforeprint', function () {
+      closed = Array.from(document.querySelectorAll('details:not([open])'));
+      closed.forEach(function (details) { details.open = true; });
+    });
+    window.addEventListener('afterprint', function () {
+      closed.forEach(function (details) { details.open = false; });
+      closed = [];
+    });
+  })();
 </script>
 
 <script id="supabase-config" type="application/json">
@@ -83,7 +96,6 @@
   }
 </script>
 
-<script src="/javascripts/accordion.js" defer></script>
 <script src="/assets/js/theme.js" defer></script>
 <script src="/assets/js/visitor-counter.js" defer></script>
 

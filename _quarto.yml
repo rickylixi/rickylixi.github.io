@@ -4,13 +4,45 @@ project:
   render:
     - "*.qmd"
     - "posts/*.qmd"
+  # Public resource boundary: publish what pages actually reference, not
+  # whole source directories. Unlinked TeX exam/answer sources, the
+  # unminified stylesheet, and unused images stay in the repo but out of
+  # _site (the public GitHub repo still exposes those sources; this only
+  # controls the deployed site). scripts/validate-site.js fails the build
+  # if a referenced file is missing here or an unreferenced/source file
+  # re-enters _site, so a new asset that matches no pattern below is caught
+  # at build time rather than 404ing.
   resources:
-    - image/**
-    - research/**
-    - teaching/**
-    - assets/**
-    - javascripts/**
-    - stylesheets/**
+    - "assets/js/*.js"
+    - "assets/fonts/*.woff2"
+    - "assets/tikz/*.svg"
+    - "posts/*.css"
+    - stylesheets/styles.min.css
+    - "research/*.pdf"
+    - "teaching/*.pdf"
+    # The only linked TeX files: the article/Beamer templates on the
+    # teaching page. Exam and answer .tex sources are not published.
+    - teaching/latex-article.tex
+    - teaching/latex-beamer.tex
+    - "image/ai-*.jpg"
+    - "image/fourier*.*"
+    - "image/music*.*"
+    - "image/wave*.png"
+    - "image/x-logo*.png"
+    - image/agent-world-model.jpg
+    - image/apple-touch-icon.png
+    - image/leibnizprogram.pdf
+    - image/map-on-table.jpeg
+    - image/s-strong-rsi.pdf
+    - image/tree-face.jpg
+    - image/turing-machine1.png
+    - image/zhangjiang-self.jpeg
+    # Optimized variants of images pages use in <picture>; the logo and
+    # touch-icon variants are referenced nowhere and stay unpublished.
+    - "image/optimized/ai-*.*"
+    - "image/optimized/fourier*.*"
+    - "image/optimized/music*.*"
+    - "image/optimized/turing-machine1.*"
     - manifest.json
     - sw.js
     - robots.txt

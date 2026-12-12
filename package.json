@@ -28,8 +28,7 @@
     "purgecss": "^9.1.0",
     "sharp": "^0.35.6"
   },
-  "overrides": {
-    "postcss-selector-parser": "^7.1.6",
-    "source-map-js": "^1.2.2"
+  "engines": {
+    "node": ">=22.12.0"
   }
 }

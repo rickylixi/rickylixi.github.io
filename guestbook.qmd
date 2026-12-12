@@ -1,8 +1,9 @@
 ---
 title: "Guestbook"
 description: "Leave a message for Xi Li. Read recent notes and greetings from visitors."
+lang: en
 author: "Xi Li"
-image: /image/optimized/ai-xi.avif
+image: /image/ai-xi.jpg
 image-alt: "Portrait of Xi Li"
 ---
 
@@ -12,14 +13,17 @@ image-alt: "Portrait of Xi Li"
 
   <p>Welcome! Feel free to leave a message.</p>
 
+  <!-- No maxlength attributes: they count UTF-16 code units, while the
+       backend limit (name 50, message 500) is Postgres char_length, i.e.
+       Unicode code points. guestbook.js enforces the same code-point limit. -->
   <form id="gb-form" class="gb-form" novalidate>
     <div class="gb-field">
       <label for="gb-name">Name / Nickname</label>
-      <input type="text" id="gb-name" maxlength="50" placeholder="Anonymous" autocomplete="nickname">
+      <input type="text" id="gb-name" placeholder="Anonymous" autocomplete="nickname">
     </div>
     <div class="gb-field">
       <label for="gb-message">Message</label>
-      <textarea id="gb-message" rows="3" maxlength="500" placeholder="Say something nice..." required></textarea>
+      <textarea id="gb-message" rows="3" placeholder="Say something nice..." required></textarea>
       <small class="gb-char-count"><span id="gb-char-count">0</span>/500</small>
     </div>
     <div class="gb-honeypot" aria-hidden="true">

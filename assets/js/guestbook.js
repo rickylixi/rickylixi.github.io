@@ -1,45 +1,7 @@
 (function () {
-  let supabaseConfig = null;
-  const REQUEST_TIMEOUT_MS = 8000;
-
-  function resolveSupabaseConfig() {
-    let cfg = {};
-    const configEl = document.getElementById('supabase-config');
-    if (configEl) {
-      try {
-        cfg = JSON.parse(configEl.textContent || '{}');
-      } catch (e) {
-        cfg = {};
-      }
-    }
-
-    const supabaseUrl = cfg.supabaseUrl;
-    const supabaseKey = cfg.supabaseAnonKey;
-    if (!supabaseUrl || !supabaseKey) return null;
-    return { supabaseUrl, supabaseKey };
-  }
-
-  function headers() {
-    return {
-      'apikey': supabaseConfig.supabaseKey,
-      'Authorization': `Bearer ${supabaseConfig.supabaseKey}`,
-      'Content-Type': 'application/json'
-    };
-  }
-
-  async function request(path, options = {}) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
-    try {
-      return await fetch(`${supabaseConfig.supabaseUrl}${path}`, {
-        ...options,
-        headers: { ...headers(), ...(options.headers || {}) },
-        signal: controller.signal,
-      });
-    } finally {
-      clearTimeout(timer);
-    }
-  }
+  // Shared Supabase REST client (assets/js/supabase-client.js, deferred from
+  // the head); created on DOMContentLoaded, null when config is unavailable.
+  let client = null;
 
   const messagesContainer = document.getElementById('gb-messages');
   const formEl = document.getElementById('gb-form');
@@ -71,25 +33,29 @@
     }
   }
 
+  let statusTimer = null;
+
   function showStatus(msg, isError) {
     if (!statusEl) return;
     statusEl.textContent = msg;
     statusEl.className = 'gb-status' + (isError ? ' gb-status-error' : '');
     statusEl.hidden = false;
-    setTimeout(() => { statusEl.hidden = true; }, 4000);
+    // A new status must not be hidden early by the previous one's timer.
+    clearTimeout(statusTimer);
+    statusTimer = setTimeout(() => { statusEl.hidden = true; }, 4000);
   }
 
   // Load Messages
   async function loadMessages() {
     if (!messagesContainer) return;
-    if (!supabaseConfig) {
+    if (!client) {
       messagesContainer.innerHTML = '<p>Guestbook is temporarily unavailable.</p>';
       return;
     }
 
     let response;
     try {
-      response = await request('/rest/v1/guestbook_messages?select=name,message,created_at&order=created_at.desc&limit=20');
+      response = await client.request('/rest/v1/guestbook_messages?select=name,message,created_at&order=created_at.desc&limit=20');
     } catch (e) {
       messagesContainer.innerHTML = '<p>Error loading messages.</p>';
       return;
@@ -114,10 +80,17 @@
     `).join('');
   }
 
+  // Postgres char_length() counts Unicode code points, so the frontend
+  // must too: String.length/slice count UTF-16 code units and can split a
+  // surrogate pair. Spreading a string iterates code points.
+  function codePointLength(text) {
+    return [...text].length;
+  }
+
   function normalizeName(rawName) {
     const name = String(rawName || '').trim();
     if (!name) return 'Anonymous';
-    return name.slice(0, 50);
+    return [...name].slice(0, 50).join('');
   }
 
   function formatDate(value) {
@@ -131,7 +104,7 @@
   }
 
   async function submitGuestbookMessage(name, message, honeypot) {
-    const response = await request('/rest/v1/rpc/submit_guestbook_message', {
+    const response = await client.request('/rest/v1/rpc/submit_guestbook_message', {
       method: 'POST',
       body: JSON.stringify({ p_name: name, p_message: message, p_honeypot: honeypot })
     });
@@ -143,7 +116,7 @@
   async function handleFormSubmit(event) {
     event.preventDefault();
 
-    if (!supabaseConfig) {
+    if (!client) {
       showStatus('Guestbook is temporarily unavailable.', true);
       return;
     }
@@ -160,8 +133,12 @@
       showStatus('Please enter a message.', true);
       return;
     }
-    if (message.length < 2) {
+    if (codePointLength(message) < 2) {
       showStatus('Message is too short.', true);
+      return;
+    }
+    if (codePointLength(message) > 500) {
+      showStatus('Message is too long (500 characters maximum).', true);
       return;
     }
     if (isLikelySpam(message)) {
@@ -181,27 +158,29 @@
     submitBtn.disabled = true;
     submitBtn.innerText = 'Posting...';
 
-    let error = null;
     try {
-      ({ error } = await submitGuestbookMessage(name, message, honeypotInput.value.trim()));
-    } catch (e) {
-      error = e;
-    }
+      let error = null;
+      try {
+        ({ error } = await submitGuestbookMessage(name, message, honeypotInput.value.trim()));
+      } catch (e) {
+        error = e;
+      }
 
-    if (error) {
-      showStatus('Failed to post message: ' + (error.message || 'Unknown error'), true);
-    } else {
-      setLastPostTime(Date.now());
-      messageInput.value = '';
-      nameInput.value = '';
-      honeypotInput.value = '';
-      charCount.textContent = '0';
-      showStatus('Message posted successfully!', false);
-      await loadMessages();
+      if (error) {
+        showStatus('Failed to post message: ' + (error.message || 'Unknown error'), true);
+      } else {
+        setLastPostTime(Date.now());
+        messageInput.value = '';
+        nameInput.value = '';
+        honeypotInput.value = '';
+        charCount.textContent = '0';
+        showStatus('Message posted successfully!', false);
+        await loadMessages();
+      }
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.innerText = 'Sign Guestbook';
     }
-
-    submitBtn.disabled = false;
-    submitBtn.innerText = 'Sign Guestbook';
   }
 
   // Utility to prevent XSS
@@ -232,12 +211,12 @@
     }
 
     messageInput.addEventListener('input', () => {
-      charCount.textContent = messageInput.value.length;
+      charCount.textContent = codePointLength(messageInput.value);
     });
     formEl.addEventListener('submit', handleFormSubmit);
 
     messagesContainer.innerHTML = '<p>Loading messages...</p>';
-    supabaseConfig = resolveSupabaseConfig();
+    client = window.SiteSupabase?.create() || null;
     await loadMessages();
   });
 })();

@@ -10,13 +10,13 @@ rendered to `_site`, and deployed to GitHub Pages by GitHub Actions.
 - **Offline support**: Service Worker with offline fallback page
 - **Responsive & accessible**: dark mode, skip link, breadcrumbs
 - **Interactive**: Supabase-backed guestbook and visitor counter
-- **Analytics**: GA4 (IP anonymized), loaded unconditionally
+- **Analytics**: GA4, loaded unconditionally
 - **Math**: MathJax via Quarto; TikZ rendered in the browser by TikZJax from `<script type="text/tikz">` blocks (precompiled SVG diagrams are also supported)
 
 ## Prerequisites
 
 - **Quarto** 1.11+ (`quarto --version`)
-- **Node.js** 20+ (`node -v`)
+- **Node.js** 22.12+ (`node -v`)
 
 ## Quick start
 
@@ -30,7 +30,8 @@ quarto preview
 1. `node scripts/generate-content.js` — rebuilds `_generated/*.md` from `_data/*.yml`
 2. `node build.js` — minifies CSS, writes the asset manifest and `sw.js`
 3. Quarto renders all `.qmd` files into `_site`
-4. `node scripts/clean-output.js` — removes authoring-only directories from `_site`
+4. `node scripts/clean-output.js` — removes `_site/.quarto` and `_site/search.json`
+5. `node scripts/normalize-aliases.js`, `generate-sitemap.js`, and `generate-feeds.js` — canonical alias redirects, sitemap, and hidden Atom/RSS feeds
 
 ## Authoring
 
@@ -41,7 +42,16 @@ quarto preview
 - Shared chrome: `includes/head.html`, `header.html`, `footer.html`
 
 To add a blog post, copy an existing `posts/*.qmd` and set `title`, `date`,
-`description`, `categories` and `aliases`.
+`description`, `categories` and `aliases`. When revising published content,
+add or bump `date-modified`; dates for undated pages and `_data` dependencies
+live in `scripts/sitemap-dates.js`. Sitemap dates are explicit, never derived
+from checkout depth or build time.
+
+Only resources named in `_quarto.yml` are deployed. When adding a linked
+asset, make sure a resource pattern covers it; `npm run validate:site` fails
+on missing references, unreferenced published files, and source files such as
+unlinked TeX or unminified CSS. This controls the deployed site only: sources
+in the public GitHub repository remain public.
 
 ## Deployment
 
@@ -53,7 +63,10 @@ Local production build:
 
 ```bash
 npm ci
+node scripts/generate-content.js
+npm test
 quarto render
+npm run validate:site
 ```
 
 ## Configuration
@@ -66,30 +79,39 @@ quarto render
 
 ## Supabase setup
 
-Apply migrations in `supabase/migrations/` in filename order. To print a
-migration's SQL without executing it:
+See `supabase/HARDENING.md` first. An empty database uses the full filename
+sequence (`--print-empty`); an existing database uses only the convergent
+migration (`--print`) after backup and the documented pre-flight checks. The
+helper only prints SQL; it never connects to Supabase.
 
 ```bash
+node scripts/setup-supabase.js
 node scripts/setup-supabase.js --print
 ```
 
-## Image optimization
+## Local tools
 
 ```bash
 node scripts/convert-images.js --src=image --out=image/optimized --formats=webp,avif
+node scripts/build-tikz.js
 ```
+
+The image workflow uploads an artifact only; it does not commit optimized
+images, so run the converter locally and review/commit its output.
+`build-tikz.js` is a local-only TeX Live helper that precompiles
+`tikz-src/*.tex` to committed `assets/tikz/*.svg` (`TEXLIVE_BIN` overrides the
+TeX bin directory); CI does not run it. After regenerating an SVG, recheck its
+`width`/`height` attributes in the QMD (dvisvgm sizes are in pt).
 
 ## Performance testing
 
-```bash
-npm install -g @lhci/cli@0.12.x
-lhci autorun
-```
-
-Budgets live in `.github/lighthouse-budget.json`.
+Lighthouse runs in `.github/workflows/lighthouse.yml` against the built site,
+with budgets in `.github/lighthouse-budget.json`. There is no local LHCI
+configuration in this repository; for a local check, serve `_site` and run
+Chrome DevTools Lighthouse against the same four URLs as the workflow.
 
 ## Troubleshooting
 
 - **Missing styles**: run `npm ci` then `quarto render` (CSS is generated first).
 - **Stale cache**: unregister the Service Worker in DevTools and reload.
-- **Clean rebuild**: delete `_site`, `.quarto`, `_generated`, then `quarto render`.
+- **Clean rebuild**: delete `_site` and `.quarto`, run `node scripts/generate-content.js`, then `quarto render` (do not delete `_generated`; Quarto resolves its includes before pre-render).

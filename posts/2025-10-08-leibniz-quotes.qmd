@@ -2,6 +2,7 @@
 title: "Leibniz Quotes - Philosophy, Mathematics and Science"
 date: 2025-10-08
 description: "Collection of profound quotes by Gottfried Wilhelm Leibniz on philosophy, mathematics, logic, and the nature of reality. Insights from one of history's greatest polymaths."
+lang: en
 categories: [Leibniz, Philosophy, Mathematics, Quotes, Rationalism]
 aliases:
   - /blog/2025/10/08/leibniz-quotes.html
@@ -9,7 +10,7 @@ format:
   html:
     include-after-body: ../includes/giscus.html
 author: "Xi Li"
-image: /image/optimized/ai-xi.avif
+image: /image/ai-xi.jpg
 image-alt: "Portrait of Xi Li"
 citation_author: "Xi Li"
 citation_title: "Leibniz Quotes - Philosophy, Mathematics and Science"
@@ -1886,6 +1887,8 @@ $$
 
 <iframe
   src="/image/leibnizprogram.pdf"
+  title="Leibniz program (PDF)"
+  loading="lazy"
   width="100%" 
   height="800" 
   style="border: none;">

@@ -1,7 +1,16 @@
--- Deprecated setup entry point.
+-- Deprecated setup entry point; there is no setup SQL in this file.
 --
--- The active schema, RPC functions, RLS policies, and rate limits live in:
---   supabase/migrations/20260214_guestbook_and_counter_hardening.sql
+-- The schema lives in supabase/migrations/, in filename order:
+--   20260213_baseline_page_views_and_guestbook.sql
+--   20260214_guestbook_and_counter_hardening.sql
+--   20260823_increment_page_view_return_count.sql
+--   20260903_restrict_internal_rate_limit_helpers.sql
+--   20261212_fixed_window_rate_limits_and_convergence.sql
+--
+-- An empty database runs the whole sequence; a database that already has the
+-- tables runs only the last, convergent migration. See supabase/HARDENING.md,
+-- or print the right SQL with scripts/setup-supabase.js (--print for the
+-- existing database, --print-empty for an empty one).
 --
 -- Do not use the old visitor_counter/rate_limiting setup. The current frontend
 -- expects public.page_views, public.guestbook_messages, public.request_limits,

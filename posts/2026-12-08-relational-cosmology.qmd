@@ -22,6 +22,9 @@ format:
     height: 720
     css: relational-cosmology.css
     canonical-url: true
+    open-graph: true
+    twitter-card:
+      card-style: summary_large_image
 citation_author: "Xi Li"
 citation_title: "缘起性空的关系主义宇宙"
 citation_publication_date: "2026-12-08"

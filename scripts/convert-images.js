@@ -71,6 +71,7 @@ async function convertFile(file) {
         `Written ${outPath} (${(info.size / 1024).toFixed(0)} KB vs source ${(sourceSize / 1024).toFixed(0)} KB)`
       );
     } catch (e) {
+      process.exitCode = 1;
       console.error("Error converting", input, "->", fmt, e.message);
     }
   }

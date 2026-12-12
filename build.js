@@ -17,6 +17,8 @@ const PURGE_SKIP_DIRS = new Set([
   "research",
   "teaching",
   "_site",
+  "scripts",
+  "output",
 ]);
 
 // Walk the repo collecting every .html/.js file that may reference classes.
@@ -42,7 +44,7 @@ function collectContentFiles(rootDir) {
         stack.push(full);
         continue;
       }
-      if (!entry.isFile()) continue;
+      if (!entry.isFile() || full === __filename || entry.name === "README.md") continue;
       if (!/\.(html|js|md|qmd)$/i.test(entry.name)) continue;
       files.push(full);
     }
@@ -57,7 +59,7 @@ const ESSENTIAL_SELECTORS = [
   ".wrapper",
   ".social-row",
   ".skip-link",
-  ".accordion",
+  ".publication-disclosure",
   ".gb-form",
   // Added after the first five proved too narrow: a broken content scan could
   // silently drop these core classes without tripping the safety net.
@@ -203,10 +205,10 @@ async function build() {
   hashObj.update(styles.hash);
   
   const filesToHash = [
+    path.join(ROOT, "assets", "js", "supabase-client.js"),
     path.join(ROOT, "assets", "js", "visitor-counter.js"),
     path.join(ROOT, "assets", "js", "theme.js"),
     path.join(ROOT, "assets", "js", "guestbook.js"),
-    path.join(ROOT, "javascripts", "accordion.js"),
     path.join(ROOT, "sw.template.txt")
   ];
   

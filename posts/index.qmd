@@ -1,11 +1,12 @@
 ---
 title: "Xi's Blog"
 description: "Academic insights, research notes, and philosophical reflections on mathematics, logic, artificial intelligence, and computational theory"
+lang: en
 aliases:
   - /blog/
   - /blog/index.html
 author: "Xi Li"
-image: /image/optimized/turing-machine1.avif
+image: /image/turing-machine1.png
 image-alt: "Turing machine illustration"
 ---
 

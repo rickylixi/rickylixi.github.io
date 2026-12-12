@@ -5,26 +5,21 @@ const siteRoot = path.resolve(process.argv[2] || "_site");
 if (!fs.existsSync(siteRoot)) throw new Error(`Built site directory does not exist: ${siteRoot}`);
 
 const htmlFiles = [];
+const allFiles = [];
 function walk(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) walk(full);
-    else if (entry.isFile() && entry.name.endsWith(".html")) htmlFiles.push(full);
+    else if (entry.isFile()) {
+      allFiles.push(path.relative(siteRoot, full).replace(/\\/g, "/"));
+      if (entry.name.endsWith(".html")) htmlFiles.push(full);
+    }
   }
-}
-
-function localTarget(raw, fromFile) {
-  if (!raw || /^(?:[a-z][a-z0-9+.-]*:|#|\/\/)/i.test(raw)) return null;
-  const pathname = raw.split(/[?#]/, 1)[0];
-  if (!pathname) return null;
-  const baseDir = fromFile ? path.dirname(fromFile) : siteRoot;
-  const direct = path.resolve(baseDir, pathname.replace(/^\//, ""));
-  if (fs.existsSync(direct)) return direct;
-  return path.join(direct, "index.html");
 }
 
 walk(siteRoot);
 const failures = [];
+const aliasCanonicals = [];
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file, "utf8");
   const label = path.relative(siteRoot, file).replace(/\\/g, "/");
@@ -34,7 +29,13 @@ for (const file of htmlFiles) {
   if (/^posts\/.*\.html$/i.test(label) && /class=["'][^"']*\breveal\b/i.test(html)) continue;
   if (/^site_libs\//i.test(label)) continue;
   // Quarto alias pages are JS redirects, not authored content pages.
-  if (/<title>Redirect<\/title>/i.test(html)) continue;
+  if (/<title>Redirect<\/title>/i.test(html)) {
+    const canonical = (html.match(/<link\b[^>]*\brel=["']canonical["'][^>]*\bhref=["']([^"']+)["']/i) || [])[1];
+    if (!canonical) failures.push(`${label}: alias missing canonical URL`);
+    else aliasCanonicals.push(canonical);
+    if (!/<meta\b[^>]*\bhttp-equiv=["']refresh["']/i.test(html)) failures.push(`${label}: alias missing meta refresh`);
+    continue;
+  }
   if (!/<meta\b[^>]*\bname=["']description["'][^>]*\bcontent=["'][^"']+["']/i.test(html)) failures.push(`${label}: missing meta description`);
   if (!/<link\b[^>]*\brel=["']canonical["']/i.test(html)) failures.push(`${label}: missing canonical URL`);
   if (!/<meta\b[^>]*\bproperty=["']og:title["']/i.test(html)) failures.push(`${label}: missing Open Graph title`);
@@ -60,14 +61,108 @@ for (const file of htmlFiles) {
     const attrs = link[1];
     if (/\btarget=["']_blank["']/i.test(attrs) && !/\brel=["'][^"']*\bnoopener\b/i.test(attrs)) failures.push(`${label}: target=_blank link lacks rel=noopener`);
   }
-  for (const ref of html.matchAll(/\b(?:href|src)=["']([^"']+)["']/gi)) {
-    const target = localTarget(ref[1], file);
-    if (target && !fs.existsSync(target)) failures.push(`${label}: missing local asset ${ref[1]}`);
+  // Local references are checked for every file below, including the
+  // RevealJS, alias, 404 and offline pages skipped by this quality loop.
+}
+
+// --- Public resource boundary -------------------------------------------
+// Collect every local reference the built site makes (page href/src/srcset,
+// Open Graph/Twitter/JSON-LD absolute URLs, CSS url(), manifest icons, and
+// absolute paths in scripts such as the service-worker registration and
+// precache list), then require that each one exists and that nothing else
+// was published. This keeps _quarto.yml's resource list honest in both
+// directions: a referenced asset missing from it, and an unreferenced or
+// source file (TeX exam/answer sources, the unminified stylesheet, unused
+// images) re-entering _site, both fail the build. Quarto's own site_libs/
+// and the HTML pages themselves are outside this boundary.
+const referenced = new Map();
+function addReference(raw, from) {
+  if (!raw) return;
+  let value = raw.trim();
+  if (value.startsWith("https://rickylixi.github.io")) {
+    value = value.slice("https://rickylixi.github.io".length) || "/";
+    if (!/^[/?#]/.test(value)) return;
+  }
+  if (/^(?:[a-z][a-z0-9+.-]*:|#|\/\/)/i.test(value)) return;
+  let pathname = value.split(/[?#]/, 1)[0];
+  if (!pathname) return;
+  try { pathname = decodeURIComponent(pathname); } catch {}
+  let relative = pathname.startsWith("/")
+    ? path.posix.normalize(pathname.slice(1))
+    : path.posix.normalize(path.posix.join(path.posix.dirname(from), pathname));
+  const full = path.join(siteRoot, relative);
+  if (relative === ".") relative = "index.html";
+  else if (pathname.endsWith("/") || (fs.existsSync(full) && fs.statSync(full).isDirectory())) {
+    relative = path.posix.join(relative, "index.html");
+  }
+  if (!referenced.has(relative)) referenced.set(relative, from);
+}
+
+for (const label of allFiles) {
+  if (label.startsWith("site_libs/") || !/\.(html|css|js|json|xml|txt)$/.test(label)) continue;
+  const text = fs.readFileSync(path.join(siteRoot, label), "utf8");
+  if (label.endsWith(".html")) {
+    for (const m of text.matchAll(/\b(?:href|src|poster)=["']([^"']+)["']/gi)) addReference(m[1], label);
+    for (const m of text.matchAll(/\bsrcset=["']([^"']+)["']/gi)) {
+      for (const part of m[1].split(",")) addReference(part.trim().split(/\s+/)[0], label);
+    }
+    // og:image / twitter:image and friends; other meta content is prose.
+    for (const m of text.matchAll(/\bcontent=["']((?:https:\/\/rickylixi\.github\.io)?\/[^"']*)["']/gi)) {
+      addReference(m[1], label);
+    }
+    // Inline scripts, e.g. navigator.serviceWorker.register('/sw.js').
+    for (const m of text.matchAll(/["'](\/[A-Za-z0-9_.\/-]+\.[A-Za-z0-9]+)["']/g)) addReference(m[1], label);
+  }
+  if (label.endsWith(".css")) {
+    for (const m of text.matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/gi)) addReference(m[1], label);
+  }
+  if (label.endsWith(".js")) {
+    // Absolute paths with a file extension only: Supabase REST paths
+    // (/rest/v1/...) and cache directory prefixes (/image/) are not files.
+    for (const m of text.matchAll(/["'`](\/[^"'`\s]+)["'`]/g)) {
+      if (/\.[A-Za-z0-9]+$/.test(m[1].split(/[?#]/, 1)[0])) addReference(m[1], label);
+    }
+  }
+  if (label.endsWith(".json")) {
+    let data;
+    try { data = JSON.parse(text); } catch { failures.push(`${label}: invalid JSON`); }
+    for (const icon of data?.icons || []) addReference(icon.src, label);
+    addReference(data?.start_url, label);
+  }
+  // Canonical/JSON-LD/feed/sitemap/robots absolute URLs anywhere.
+  for (const m of text.matchAll(/https:\/\/rickylixi\.github\.io(?:\/[^\s"'<>\\)]*)?/g)) {
+    addReference(m[0], label);
+  }
+}
+
+for (const [relative, from] of referenced) {
+  if (!fs.existsSync(path.join(siteRoot, relative))) {
+    failures.push(`${from}: missing referenced file ${relative}`);
+  }
+}
+
+// Well-known/generated files nobody has to link to, and the two TeX
+// templates the teaching page links deliberately. Publishing another
+// source file means adding it here on purpose, not widening a glob.
+const unlinkedAllowed = new Set([
+  "robots.txt", "sitemap.xml", "feed.xml", "rss.xml", "BingSiteAuth.xml", "favicon.ico",
+]);
+const linkedTex = new Set(["teaching/latex-article.tex", "teaching/latex-beamer.tex"]);
+for (const label of allFiles) {
+  if (label.startsWith("site_libs/") || label.endsWith(".html")) continue;
+  if ((label.endsWith(".tex") && !linkedTex.has(label))
+    || (label.startsWith("stylesheets/") && label !== "stylesheets/styles.min.css")
+    || /\.(qmd|yml|yaml|sql|md)$/.test(label)
+    || /^(?:_data|_generated|scripts|supabase|includes|tikz-src)\//.test(label)) {
+    failures.push(`${label}: source file must not be published`);
+  } else if (!referenced.has(label) && !unlinkedAllowed.has(label)) {
+    failures.push(`${label}: published but referenced nowhere`);
   }
 }
 
 const serviceWorker = path.join(siteRoot, "sw.js");
-if (fs.existsSync(serviceWorker)) {
+if (!fs.existsSync(serviceWorker)) failures.push("sw.js: missing service worker");
+else {
   require("child_process").execFileSync(process.execPath, ["--check", serviceWorker], { stdio: "inherit" });
 }
 
@@ -79,12 +174,48 @@ if (fs.existsSync(sitemapPath)) {
   }
   const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/gi)].map((match) => match[1]);
   if (sitemapUrls.length === 0) failures.push("sitemap.xml: no URLs found");
+  // Every URL needs one real, non-future YYYY-MM-DD lastmod; the generator
+  // refuses missing dates, and this catches a hand-edited or stale sitemap.
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Shanghai" }).format(new Date());
+  for (const entry of sitemap.matchAll(/<url>([\s\S]*?)<\/url>/gi)) {
+    const loc = (entry[1].match(/<loc>([^<]+)<\/loc>/i) || [])[1] || "(no loc)";
+    const dates = [...entry[1].matchAll(/<lastmod>([^<]*)<\/lastmod>/gi)].map((m) => m[1].trim());
+    if (dates.length !== 1) {
+      failures.push(`sitemap.xml: ${loc} has ${dates.length} lastmod dates, expected one`);
+      continue;
+    }
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dates[0]);
+    const parsed = match && new Date(Date.UTC(+match[1], +match[2] - 1, +match[3]));
+    if (!parsed || parsed.toISOString().slice(0, 10) !== dates[0]) {
+      failures.push(`sitemap.xml: ${loc} has illegal lastmod ${JSON.stringify(dates[0])}`);
+    } else if (dates[0] > today) {
+      failures.push(`sitemap.xml: ${loc} has future lastmod ${dates[0]}`);
+    }
+  }
   if (new Set(sitemapUrls).size !== sitemapUrls.length) failures.push("sitemap.xml: duplicate URLs found");
   for (const url of sitemapUrls) {
     if (!/^https:\/\/rickylixi\.github\.io(?:\/|$)/.test(url)) failures.push(`sitemap.xml: non-canonical URL ${url}`);
+    else {
+      const pathname = new URL(url).pathname;
+      const target = pathname.endsWith("/") ? path.join(siteRoot, pathname, "index.html") : path.join(siteRoot, pathname);
+      if (!fs.existsSync(target)) failures.push(`sitemap.xml: missing file for ${url}`);
+    }
+  }
+  for (const canonical of aliasCanonicals) {
+    if (!sitemapUrls.includes(canonical)) failures.push(`alias canonical not in sitemap: ${canonical}`);
   }
 } else {
   failures.push("sitemap.xml: missing sitemap");
+}
+
+for (const [name, marker] of [["feed.xml", "<entry>"], ["rss.xml", "<item>"]]) {
+  const feedPath = path.join(siteRoot, name);
+  if (!fs.existsSync(feedPath)) failures.push(`${name}: missing feed`);
+  else {
+    const feed = fs.readFileSync(feedPath, "utf8");
+    if (!feed.includes(marker)) failures.push(`${name}: no entries`);
+    if (feed.includes("rickylixi.github.io/blog/")) failures.push(`${name}: legacy /blog/ URL`);
+  }
 }
 
 if (failures.length) throw new Error(`Site validation failed:\n${failures.join("\n")}`);

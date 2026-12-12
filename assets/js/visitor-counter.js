@@ -1,44 +1,16 @@
 /**
- * Visitor counter with defensive networking, rate limiting, and client-side deduplication.
- * Enhanced with exponential backoff retry and comprehensive error handling.
+ * Visitor counter: client-side per-day deduplication over the shared
+ * Supabase REST client (assets/js/supabase-client.js). No retries — a failed
+ * or timed-out request simply leaves the counter hidden.
  */
 
 const RPC_INCREMENT_PATH = "/rest/v1/rpc/increment_page_view";
 const SELECT_VIEW_PATH = "/rest/v1/page_views";
-const REQUEST_TIMEOUT_MS = 8000;
 
-function getSupabaseConfig() {
-  const element = document.getElementById("supabase-config");
-  if (!element) return null;
-
-  try {
-    const config = JSON.parse(element.textContent || "{}");
-    return config.supabaseUrl && config.supabaseAnonKey ? config : null;
-  } catch {
-    return null;
-  }
-}
-
-async function fetchJson(url, options = {}) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
-
-  try {
-    const response = await fetch(url, {
-      ...options,
-      headers: {
-        apikey: options.apiKey,
-        Authorization: `Bearer ${options.apiKey}`,
-        "Content-Type": "application/json",
-      },
-      signal: controller.signal,
-    });
-
-    if (!response.ok) throw new Error(`Request failed with status ${response.status}`);
-    return response;
-  } finally {
-    clearTimeout(timer);
-  }
+async function requestOk(client, path, options) {
+  const response = await client.request(path, options);
+  if (!response.ok) throw new Error(`Request failed with status ${response.status}`);
+  return response;
 }
 
 function deduplicationKey(slug) {
@@ -61,12 +33,11 @@ function markCounted(slug) {
   }
 }
 
-async function incrementPageView(config, slug) {
+async function incrementPageView(client, slug) {
   if (wasCounted(slug)) return null;
 
-  const response = await fetchJson(`${config.supabaseUrl}${RPC_INCREMENT_PATH}`, {
+  const response = await requestOk(client, RPC_INCREMENT_PATH, {
     method: "POST",
-    apiKey: config.supabaseAnonKey,
     body: JSON.stringify({ page_slug: slug }),
   });
 
@@ -82,9 +53,9 @@ async function incrementPageView(config, slug) {
   }
 }
 
-async function fetchViewCount(config, slug) {
-  const url = `${config.supabaseUrl}${SELECT_VIEW_PATH}?slug=eq.${encodeURIComponent(slug)}&select=view_count`;
-  const response = await fetchJson(url, { apiKey: config.supabaseAnonKey });
+async function fetchViewCount(client, slug) {
+  const path = `${SELECT_VIEW_PATH}?slug=eq.${encodeURIComponent(slug)}&select=view_count`;
+  const response = await requestOk(client, path);
   const data = await response.json();
   return Array.isArray(data) && data[0] && typeof data[0].view_count === "number"
     ? data[0].view_count
@@ -92,7 +63,6 @@ async function fetchViewCount(config, slug) {
 }
 
 function hideCounter(counter) {
-  counter.classList.remove("loading");
   counter.style.display = "none";
 
   if (counter.id === "page-views") {
@@ -103,7 +73,6 @@ function hideCounter(counter) {
 }
 
 function renderCount(counter, count) {
-  counter.classList.remove("loading");
   counter.hidden = false;
   counter.style.opacity = "1";
 
@@ -117,29 +86,30 @@ function renderCount(counter, count) {
 }
 
 async function initializeVisitorCounters() {
-  const config = getSupabaseConfig();
+  const client = window.SiteSupabase?.create();
   const counters = [
     document.getElementById("visitor-count"),
     document.getElementById("page-views"),
   ].filter(Boolean);
 
-  if (!config) {
+  if (!client) {
     counters.forEach(hideCounter);
     return;
   }
 
-  for (const counter of counters) {
+  // Counters are independent slugs; run them together so one slow request
+  // (each can take up to two 8s timeouts) does not delay the other.
+  await Promise.all(counters.map(async (counter) => {
     const slug = counter.dataset.slug || window.location.pathname;
-    counter.classList.add("loading");
 
     try {
-      const counted = await incrementPageView(config, slug);
-      const count = typeof counted === "number" ? counted : await fetchViewCount(config, slug);
+      const counted = await incrementPageView(client, slug);
+      const count = typeof counted === "number" ? counted : await fetchViewCount(client, slug);
       renderCount(counter, count);
     } catch {
       hideCounter(counter);
     }
-  }
+  }));
 }
 
 if (document.readyState === "loading") {

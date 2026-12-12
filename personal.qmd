@@ -1,8 +1,9 @@
 ---
 title: "Personal | Interests"
 description: "Personal interests, hobbies, and book recommendations by Xi Li. Includes favorite fiction works (Asimov, Ted Chiang, Orwell) and science books on Kolmogorov Complexity, Causality, and Universal AI."
+lang: en
 author: "Xi Li"
-image: /image/optimized/ai-xili.avif
+image: /image/ai-xili.jpg
 image-alt: "Portrait of Xi Li"
 ---
 

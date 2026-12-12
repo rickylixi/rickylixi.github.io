@@ -79,7 +79,7 @@ be moved according to the diagram. The map is both about the room and situated
 inside the room it represents.
 
 <figure>
-<img src="../image/map-on-table.jpeg" alt="Room map containing the table and itself" style="width:72%">
+<img src="../image/map-on-table.jpeg" width="780" height="366" loading="lazy" decoding="async" alt="Room map containing the table and itself" style="width:72%">
 <figcaption>Manin's room-and-map example: a representation is embedded in the world it represents.</figcaption>
 </figure>
 
@@ -113,7 +113,8 @@ it executes the self-modification, enshrining the principle:
 utility."*
 :::
 
-<div class="tikz-scroll"><img src="/assets/tikz/godel-machine.svg" alt="Schmidhuber's Gödel Machine separates a Searcher from a Solver and permits a software modification only after the Searcher proves that the modification will improve expected utility."></div>
+<!-- TikZ SVG width/height below are the files' pt sizes converted to CSS px (x96/72, rounded), so layout is reserved without shrinking the diagrams. -->
+<div class="tikz-scroll"><img src="/assets/tikz/godel-machine.svg" width="603" height="294" loading="lazy" decoding="async" alt="Schmidhuber's Gödel Machine separates a Searcher from a Solver and permits a software modification only after the Searcher proves that the modification will improve expected utility."></div>
 
 While mathematically foundational, the classical Gödel machine relies on
 global axiomatic verification within a formal system, making it
@@ -124,7 +125,7 @@ the Searcher is motivated to converge to a “poor” program rather than an
 objective improvement.
 
 <figure id="fig:zhang-self" data-latex-placement="H">
-<img src="../image/zhangjiang-self.jpeg" alt="Introspective loop of self-referential improvement" style="width:88.0%" />
+<img src="../image/zhangjiang-self.jpeg" width="2747" height="1533" loading="lazy" decoding="async" alt="Introspective loop of self-referential improvement" style="width:88.0%" />
 <figcaption>The introspective loop of self-referential improvement in
 autonomous agent architectures (adapted from Zhang et al. (2026)).</figcaption>
 </figure>
@@ -262,7 +263,7 @@ if and only if $S_n$ acquires a more accurate predictive world model of
 $Q$.
 
 <figure id="fig:world-model" data-latex-placement="H">
-<img src="../image/agent-world-model.jpg" alt="World model recovered from a goal-directed agent" style="width:72.0%" />
+<img src="../image/agent-world-model.jpg" width="1130" height="565" loading="lazy" decoding="async" alt="World model recovered from a goal-directed agent" style="width:72.0%" />
 <figcaption>The world model can be recovered from the general
 goal-directed agent (adapted from Richens et al. (2025)).</figcaption>
 </figure>
@@ -616,7 +617,7 @@ RSI: $$\begin{equation}
 \label{eq:strong-rsi-core-identity}
 \end{equation}$$
 
-<div class="tikz-scroll"><img src="/assets/tikz/rsi-architecture.svg" alt="Architecture of a Strong RSI agent governed by the uniform fixpoint generator r"></div>
+<div class="tikz-scroll"><img src="/assets/tikz/rsi-architecture.svg" width="639" height="177" loading="lazy" decoding="async" alt="Architecture of a Strong RSI agent governed by the uniform fixpoint generator r"></div>
 
 *Figure: The architecture of Strong RSI governed by the uniform fixpoint generator $r$.*
 
@@ -659,7 +660,7 @@ the two foundational questions posed by von Neumann:
 We now formulate an operational computational architecture for a Strong
 RSI Agent interacting with an unknown stochastic environment $Q$:
 
-<div class="tikz-scroll"><img src="/assets/tikz/rsi-agent-environment.svg" alt="Interaction cycle between a Strong RSI agent and its environment"></div>
+<div class="tikz-scroll"><img src="/assets/tikz/rsi-agent-environment.svg" width="253" height="68" loading="lazy" decoding="async" alt="Interaction cycle between a Strong RSI agent and its environment"></div>
 
 At each discrete time step $t \in \mathbb{N}$, the operational execution
 cycle proceeds as follows:
@@ -1042,6 +1043,8 @@ Parameters. ◻
 
 <iframe
   src="/image/s-strong-rsi.pdf"
+  title="Strong Recursive Self-Improvement Agent slides (PDF)"
+  loading="lazy"
   width="100%" 
   height="800" 
   style="border: none;">

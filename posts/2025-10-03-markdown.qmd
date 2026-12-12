@@ -2,6 +2,7 @@
 title: "How to write Markdown in this blog"
 date: 2025-10-03
 description: "Learn how to use Markdown syntax in this blog with practical examples for headings, bold/italic text, code blocks, math formulas, and footnotes."
+lang: en
 categories: [Markdown, Tutorial, Writing, Formatting]
 aliases:
   - /blog/2025/10/03/markdown.html
@@ -9,7 +10,7 @@ format:
   html:
     include-after-body: ../includes/giscus.html
 author: "Xi Li"
-image: /image/optimized/turing-machine1.avif
+image: /image/turing-machine1.png
 image-alt: "Turing machine illustration"
 citation_author: "Xi Li"
 citation_title: "How to write Markdown in this blog"

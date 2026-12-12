@@ -2,6 +2,7 @@
 title: "How to write LaTeX in this blog"
 date: 2025-10-04
 description: "Complete guide to using LaTeX and MathJax for mathematical typesetting in this blog. Learn how to write equations, formulas, and mathematical notation with examples."
+lang: en
 categories: [LaTeX, MathJax, Mathematical Typesetting, Equations, Writing]
 aliases:
   - /blog/2025/10/04/latex.html
@@ -11,7 +12,7 @@ format:
       - ../includes/tikzjax.html
     include-after-body: ../includes/giscus.html
 author: "Xi Li"
-image: /image/optimized/turing-machine1.avif
+image: /image/turing-machine1.png
 image-alt: "Turing machine illustration"
 citation_author: "Xi Li"
 citation_title: "How to write LaTeX in this blog"

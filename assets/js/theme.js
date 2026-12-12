@@ -3,7 +3,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const root = document.documentElement;
 
   // Browser chrome (mobile address bar) follows this color.
-  const THEME_COLORS = { light: "#16a34a", dark: "#0f172a" };
+  const THEME_COLORS = { light: "#15803d", dark: "#0f172a" };
 
   function syncThemeColor(theme) {
     const meta = document.querySelector('meta[name="theme-color"]');
@@ -57,24 +57,22 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
   
-  // Track navigation clicks
+  // Track link clicks. Social links live inside a <nav>, so they must be
+  // matched first and exclusively — otherwise one social click emitted both
+  // a navigation_click and a social_click.
   document.addEventListener('click', function(e) {
-    const navLink = e.target.closest('nav a[href]');
-    if (navLink) {
-      const linkText = navLink.textContent.trim();
-      const linkUrl = navLink.getAttribute('href');
-      if (typeof trackNavigationClick === 'function') {
-        trackNavigationClick(linkText, linkUrl);
-      }
-    }
-    
-    // Track social link clicks
     const socialLink = e.target.closest('a.social-link[href]');
     if (socialLink) {
       const platform = socialLink.getAttribute('title') || socialLink.getAttribute('aria-label');
       if (typeof trackSocialClick === 'function' && platform) {
         trackSocialClick(platform);
       }
+      return;
+    }
+
+    const navLink = e.target.closest('nav a[href]');
+    if (navLink && typeof trackNavigationClick === 'function') {
+      trackNavigationClick(navLink.textContent.trim(), navLink.getAttribute('href'));
     }
   });
 });
