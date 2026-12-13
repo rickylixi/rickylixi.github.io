@@ -5,6 +5,8 @@
   </footer>
 </div>
 
+<button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top" hidden><span aria-hidden="true">↑</span></button>
+
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
 
@@ -81,6 +83,32 @@
       closed.forEach(function (details) { details.open = false; });
       closed = [];
     });
+  })();
+
+  // Back-to-top arrow: only after scrolling past one viewport, so short
+  // pages and the top of long ones stay uncluttered.
+  (function () {
+    var button = document.getElementById('back-to-top');
+    if (!button) return;
+    var scheduled = false;
+    function update() {
+      scheduled = false;
+      button.hidden = window.scrollY <= window.innerHeight;
+    }
+    window.addEventListener('scroll', function () {
+      if (!scheduled) {
+        scheduled = true;
+        requestAnimationFrame(update);
+      }
+    }, { passive: true });
+    button.addEventListener('click', function () {
+      // 'auto' defers to CSS, which the reduced-motion rule sets to instant.
+      var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+      var main = document.getElementById('main-content');
+      if (main) main.focus({ preventScroll: true });
+    });
+    update();
   })();
 </script>
 

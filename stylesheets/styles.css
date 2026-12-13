@@ -90,10 +90,10 @@
   --shadow-soft: 0 2px 10px rgba(0, 0, 0, 0.22);
 }
 
-/* Theme Toggle Button */
-.theme-toggle {
+/* Fixed round buttons: theme toggle (top) and back-to-top (bottom) */
+.theme-toggle,
+.back-to-top {
   position: fixed;
-  top: 20px;
   right: 20px;
   z-index: 1000;
   background: var(--color-surface);
@@ -111,7 +111,23 @@
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
 }
 
-.theme-toggle:hover {
+.theme-toggle {
+  top: 20px;
+}
+
+.back-to-top {
+  bottom: 20px;
+  font-size: 18px;
+  line-height: 1;
+}
+
+/* display: flex above would otherwise override the hidden attribute. */
+.back-to-top[hidden] {
+  display: none;
+}
+
+.theme-toggle:hover,
+.back-to-top:hover {
   background: var(--color-border);
   transform: scale(1.1);
 }
@@ -972,12 +988,20 @@ footer {
 
   /* Smaller, tighter toggle on phones: the 40px button at 20px offsets sits
      exactly on top of the wrapper's 20px padding and can cover heading text. */
-  .theme-toggle {
-    top: 12px;
+  .theme-toggle,
+  .back-to-top {
     right: 12px;
     width: 36px;
     height: 36px;
     box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
+  }
+
+  .theme-toggle {
+    top: 12px;
+  }
+
+  .back-to-top {
+    bottom: 12px;
   }
 
   .theme-toggle svg {
@@ -1021,6 +1045,7 @@ footer {
   }
 
   .theme-toggle,
+  .back-to-top,
   .skip-link,
   .visitor-badge {
     display: none !important;
@@ -1060,6 +1085,7 @@ footer {
 
   .social-row a:hover,
   .theme-toggle:hover,
+  .back-to-top:hover,
   .error-home-btn:hover,
   .gb-submit-btn:hover:not(:disabled) {
     transform: none !important;
