@@ -45,6 +45,14 @@ for (const file of htmlFiles) {
   if (!/<html\b[^>]*\blang=["'][^"']+["']/i.test(html)) failures.push(`${label}: missing html lang`);
   if ((html.match(/<h1\b/gi) || []).length !== 1) failures.push(`${label}: expected exactly one h1`);
   if (!/<a\b[^>]*\bclass=["'][^"']*\bskip-link\b/i.test(html)) failures.push(`${label}: missing skip link`);
+  if (html.includes('class="breadcrumb"') !== (label !== "index.html")) {
+    failures.push(`${label}: unexpected or missing static breadcrumb`);
+  }
+  for (const [tag] of html.matchAll(/<script\b[^>]*\bsrc=["'][^"']+["'][^>]*>/gi)) {
+    if (!/\s(?:defer|async)\b|\btype=["']module["']/i.test(tag)) {
+      failures.push(`${label}: parser-blocking script ${tag}`);
+    }
+  }
   for (const button of html.matchAll(/<button\b[^>]*\bid=["']theme-toggle["'][^>]*>/gi)) {
     if (!/\baria-label=["'][^"']+["']/i.test(button[0])) failures.push(`${label}: theme toggle missing aria-label`);
   }
@@ -58,10 +66,21 @@ for (const file of htmlFiles) {
   }
   for (const image of html.matchAll(/<img\b[^>]*>/gi)) {
     if (!/\balt=["'][^"']*["']/i.test(image[0])) failures.push(`${label}: image without alt text`);
+    if (!/\swidth=["']\d+["']/.test(image[0]) || !/\sheight=["']\d+["']/.test(image[0])) {
+      failures.push(`${label}: missing image dimensions ${image[0]}`);
+    }
   }
   for (const link of html.matchAll(/<a\b([^>]*)>/gi)) {
     const attrs = link[1];
-    if (/\btarget=["']_blank["']/i.test(attrs) && !/\brel=["'][^"']*\bnoopener\b/i.test(attrs)) failures.push(`${label}: target=_blank link lacks rel=noopener`);
+    const href = attrs.match(/\shref=(?:"([^"]+)"|'([^']+)')/i);
+    if (!href) continue;
+    const url = new URL(href[1] ?? href[2], `https://rickylixi.github.io/${label}`);
+    const newTab = url.origin !== "https://rickylixi.github.io" || /\.pdf$/i.test(url.pathname);
+    const rel = attrs.match(/\srel=["']([^"']*)["']/i)?.[1].split(/\s+/) || [];
+    if (newTab !== /\starget=["']_blank["']/i.test(attrs)
+        || (newTab && (!rel.includes("noopener") || !rel.includes("noreferrer")))) {
+      failures.push(`${label}: unexpected link target or rel for ${url.href}`);
+    }
   }
   // Local references are checked for every file below, including the
   // RevealJS, alias, 404 and offline pages skipped by this quality loop.

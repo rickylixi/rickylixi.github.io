@@ -36,7 +36,6 @@ jobs:
     - name: Build site
       run: |
         node scripts/generate-content.js
-        npm run build
         quarto render
         npm run validate:site
 

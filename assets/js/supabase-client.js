@@ -1,11 +1,4 @@
-/**
- * Minimal shared Supabase REST client for the visitor counter and guestbook.
- * No SDK: reads the public anon config embedded in the page footer
- * (#supabase-config) and issues timed fetch() requests with the anon headers.
- * Loaded with defer from the page head, so it always runs before the deferred
- * page scripts that use it; the config element is only read when create() is
- * called, by which point the document has been parsed.
- */
+// Deferred before the counter and guestbook. Missing config leaves both offline.
 (function () {
   "use strict";
 
@@ -52,5 +45,5 @@
     return { request };
   }
 
-  window.SiteSupabase = { create };
+  window.SiteSupabase = create();
 })();

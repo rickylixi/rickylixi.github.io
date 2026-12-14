@@ -6,11 +6,7 @@ lang: en
 categories: [LaTeX, MathJax, Mathematical Typesetting, Equations, Writing]
 aliases:
   - /blog/2025/10/04/latex.html
-format:
-  html:
-    include-in-header:
-      - ../includes/tikzjax.html
-    include-after-body: ../includes/giscus.html
+show-comments: true
 author: "Xi Li"
 image: /image/turing-machine1.png
 image-alt: "Turing machine illustration"
@@ -52,23 +48,10 @@ $$P_k(x)=\sum\limits_{n=0}^k\dfrac{f^{(n)}(a)}{n!}(x-a)^n$$
 ## TikZ画图
 
 <div class="tikz-scroll">
-<script type="text/tikz">
-\usetikzlibrary{cd}
-\begin{tikzcd}[column sep=huge, row sep=huge]
-T \otimes (X\otimes X) \ar[rrr,"1_T \otimes f"] &&& T \otimes Z \ar[d,"\alpha"] \\
-T \otimes X \ar[u,"1_T \otimes \Delta_X"] & T\otimes T \ar[l,"1_T\otimes y"'] \ar[r,"y\otimes y"] & X\otimes X \ar[r,"f"] & Z \\
-& T \ar[r,"y"'] \ar[u,"\Delta_T"] & X \ar[u,"\Delta_X"'] 
-\end{tikzcd}
-</script>
+<img src="/assets/tikz/lawvere.svg" width="415" height="158" loading="lazy" decoding="async" alt="Commutative diagram for the Lawvere fixpoint theorem with parameters">
 </div>
 
 <div class="tikz-scroll">
-<script type="text/tikz">
-\begin{tikzpicture}[line width=7pt,line cap=round,line join=round]
-  \draw[green] (0,0) circle (2);
-  \draw[red] (-1.2,0.45) -- (-0.72,0.9) -- (0,0) -- (-0.72,-0.9) -- (-1.2,-0.2);
-  \draw[red] (1.2,0.45) -- (0.72,0.9) -- (0,0) -- (0.72,-0.9) -- (1.2,-0.2);
-\end{tikzpicture}
-</script>
+<img src="/assets/tikz/tikz-example.svg" width="160" height="160" loading="lazy" decoding="async" alt="TikZ example with two red paths inside a green circle">
 </div>
 

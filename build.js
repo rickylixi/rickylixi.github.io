@@ -8,49 +8,10 @@ const ROOT = __dirname;
 const INPUT_CSS = path.join(ROOT, "stylesheets", "styles.css");
 const OUTPUT_MIN_PATH = path.join(ROOT, "stylesheets", "styles.min.css");
 
-// Directories that must never be walked when collecting PurgeCSS content:
-// dependency trees (deep paths can throw), binary assets, and build output.
-const PURGE_SKIP_DIRS = new Set([
-  "node_modules",
-  "supabase",
-  "image",
-  "research",
-  "teaching",
-  "_site",
-  "scripts",
-  "output",
-]);
-
-// Walk the repo collecting every .html/.js file that may reference classes.
-// Per-entry error handling: one unreadable file must never void the whole
-// content list (an empty list makes PurgeCSS strip the entire stylesheet).
-function collectContentFiles(rootDir) {
-  const files = [];
-  const stack = [rootDir];
-  while (stack.length) {
-    const dir = stack.pop();
-    let entries;
-    try {
-      entries = fs.readdirSync(dir, { withFileTypes: true });
-    } catch (e) {
-      console.warn(`  ⚠ 无法读取目录（已跳过）: ${dir} (${e.message})`);
-      continue;
-    }
-    for (const entry of entries) {
-      const full = path.join(dir, entry.name);
-      if (entry.name.startsWith(".")) continue; // .git, .quarto, ...
-      if (entry.isDirectory()) {
-        if (PURGE_SKIP_DIRS.has(entry.name)) continue;
-        stack.push(full);
-        continue;
-      }
-      if (!entry.isFile() || full === __filename || entry.name === "README.md") continue;
-      if (!/\.(html|js|md|qmd)$/i.test(entry.name)) continue;
-      files.push(full);
-    }
-  }
-  return files;
-}
+// Match the authored pages and their inputs, never build output or tooling.
+const contentFiles = fs.globSync([
+  "*.qmd", "posts/*.qmd", "*.html", "includes/*.html", "_generated/*.md", "assets/js/*.js",
+], { cwd: ROOT }).sort();
 
 // Selectors whose removal would visibly break the site. PurgeCSS output is
 // verified against this list so a broken content scan fails the build loudly
@@ -61,12 +22,12 @@ const ESSENTIAL_SELECTORS = [
   ".skip-link",
   ".publication-disclosure",
   ".gb-form",
-  // Added after the first five proved too narrow: a broken content scan could
-  // silently drop these core classes without tripping the safety net.
   ".site-title",
   ".breadcrumb",
   ".publication-entry",
   ".responsive-img",
+  ".math",
+  "@font-face",
 ];
 // NOTE: every entry above must exist in stylesheets/styles.css — this check
 // catches a broken content scan, not a missing rule. Do NOT add classes that
@@ -88,22 +49,11 @@ const CSS_TARGETS = {
 async function purgeUnusedCSS(css) {
   console.log("  → 正在清理未使用的 CSS ...");
 
-  const content = collectContentFiles(ROOT);
-  if (content.length < 5) {
-    throw new Error(
-      `PurgeCSS content scan found only ${content.length} files — refusing to purge (would destroy the stylesheet).`
-    );
-  }
-  console.log(`  ✓ 扫描到 ${content.length} 个内容文件`);
-
-  const purgeResults = await new PurgeCSS().purge({
-    content: content,
-    css: [{ raw: css.toString() }],
-    defaultExtractor: content => {
-      // Match class names, IDs, and data attributes
-      const matches = content.match(/[A-Za-z0-9_\-:\/]+/g) || [];
-      return matches;
-    },
+  const [{ css: purged }] = await new PurgeCSS().purge({
+    content: contentFiles.map(file => path.join(ROOT, file)),
+    css: [{ raw: css }],
+    defaultExtractor: text => text.match(/[A-Za-z0-9_:/-]+/g) || [],
+    fontFace: false, // Inter is used via a CSS variable.
     safelist: {
       standard: [
         // Markdown / Quarto elements generated after pre-render
@@ -123,7 +73,7 @@ async function purgeUnusedCSS(css) {
         // MathJax writes these into the DOM at runtime, so they never appear
         // in the content scan — PurgeCSS would drop the display-math overflow
         // rule and let wide equations break the mobile layout again.
-        /^mjx-/,
+        "math", /^mjx-/,
       ],
       deep: [],
       greedy: [
@@ -135,33 +85,19 @@ async function purgeUnusedCSS(css) {
     },
   });
 
-  const purgedCSS = purgeResults[0].css;
-
-  // PurgeCSS's `fontFace` option only keeps @font-face blocks whose
-  // font-family appears in a KEPT font-family declaration. Our pages use
-  // font-family via var(--font-sans), so the self-hosted Inter faces would
-  // be dropped. Re-insert them from the source instead.
-  const fontFaceBlocks = (css.toString().match(/@font-face\s*\{[^}]*\}/g) || []).join("\n");
-  const purgedWithoutFontFaces = purgedCSS.replace(/@font-face\s*\{[^}]*\}/g, "");
-  const finalCSS = fontFaceBlocks
-    ? fontFaceBlocks + "\n" + purgedWithoutFontFaces
-    : purgedWithoutFontFaces;
-
-  // Safety net: a purged stylesheet missing core layout selectors means the
-  // content scan failed. Fail loudly instead of deploying a broken page.
-  const missing = ESSENTIAL_SELECTORS.filter(sel => !finalCSS.includes(sel));
+  const missing = ESSENTIAL_SELECTORS.filter(sel => !purged.includes(sel));
   if (missing.length) {
     throw new Error(
       `PurgeCSS removed essential selectors: ${missing.join(", ")} — aborting build.`
     );
   }
   console.log(`  ✓ PurgeCSS 完成: 移除了未使用的样式（关键选择器校验通过）`);
-  return finalCSS;
+  return purged;
 }
 
 async function buildStyles() {
   console.log("→ 正在编译 CSS ...");
-  const source = fs.readFileSync(INPUT_CSS);
+  const source = fs.readFileSync(INPUT_CSS, "utf8");
 
   // Apply PurgeCSS to remove unused styles
   const purgedCSS = await purgeUnusedCSS(source);
@@ -174,59 +110,27 @@ async function buildStyles() {
     targets: CSS_TARGETS,
   });
 
-  const hash = crypto
-    .createHash("sha256")
-    .update(code)
-    .digest("hex")
-    .slice(0, 10);
   fs.writeFileSync(OUTPUT_MIN_PATH, code);
-  console.log("✓ CSS 输出: styles.min.css");
-  return { hash };
+  return code;
 }
 
-function writeServiceWorker(manifest) {
-  const templatePath = path.join(ROOT, "sw.template.txt");
-  if (!fs.existsSync(templatePath)) {
-    throw new Error("sw.template.txt 缺失，无法生成 sw.js");
-  }
-  const template = fs.readFileSync(templatePath, "utf8");
-  const output = template.replace("__ASSET_MANIFEST__", JSON.stringify(manifest, null, 2));
-  fs.writeFileSync(path.join(ROOT, "sw.js"), output);
-  console.log("✓ Service Worker 输出: sw.js");
+function readText(file) {
+  return fs.readFileSync(path.join(ROOT, file), "utf8").replaceAll("\r\n", "\n");
 }
 
 async function build() {
-  console.log("开始构建网站...");
   const styles = await buildStyles();
-
-  // Generate a combined hash for CSS and core JS files to ensure proper cache
-  // invalidation in the Service Worker even if only JS/HTML changes.
-  const hashObj = crypto.createHash("sha256");
-  hashObj.update(styles.hash);
-  
-  const filesToHash = [
-    path.join(ROOT, "assets", "js", "supabase-client.js"),
-    path.join(ROOT, "assets", "js", "visitor-counter.js"),
-    path.join(ROOT, "assets", "js", "theme.js"),
-    path.join(ROOT, "assets", "js", "guestbook.js"),
-    path.join(ROOT, "sw.template.txt")
-  ];
-  
-  filesToHash.forEach(file => {
-    if (fs.existsSync(file)) {
-      hashObj.update(fs.readFileSync(file));
-    }
-  });
-  
-  const finalHash = hashObj.digest("hex").slice(0, 10);
-
-  const manifest = {
-    styles: "/stylesheets/styles.min.css",
-    hash: finalHash,
-  };
-
-  writeServiceWorker(manifest);
-  console.log("构建完成！");
+  const template = readText("sw.template.txt");
+  // The cache key covers every script and the offline shell. Normalizing
+  // checkout line endings keeps the generated worker identical on Windows and CI.
+  const hash = crypto.createHash("sha256").update(styles).update(template);
+  const scripts = contentFiles.filter(file => file.endsWith(".js"));
+  for (const file of [...scripts, "offline.html", "404.html"]) {
+    hash.update(path.basename(file)).update(readText(file));
+  }
+  const output = template.replace("__CACHE_VERSION__", hash.digest("hex").slice(0, 10));
+  fs.writeFileSync(path.join(ROOT, "sw.js"), output);
+  console.log("✓ styles.min.css 和 sw.js 构建完成");
 }
 
 build().catch(error => {

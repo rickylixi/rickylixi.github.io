@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="$lang$"$if(dir)$ dir="$dir$"$endif$>
+<head>
+$metadata.html()$
+<!-- htmldependencies:E3FAD763 -->
+$head.html()$
+$for(css)$
+<link rel="stylesheet" href="$css$">
+$endfor$
+<style>
+$styles.html()$
+</style>
+$for(header-includes)$
+$header-includes$
+$endfor$
+$if(math)$
+$math$
+$endif$
+</head>
+<body>
+$header.html()$
+$for(include-before)$
+$include-before$
+$endfor$
+$if(toc)$
+$toc.html()$
+$endif$
+$body$
+$for(include-after)$
+$include-after$
+$endfor$
+$if(show-comments)$
+$giscus.html()$
+$endif$
+$footer.html()$
+</body>
+</html>

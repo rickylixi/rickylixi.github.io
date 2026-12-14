@@ -62,58 +62,17 @@ async function fetchViewCount(client, slug) {
     : 0;
 }
 
-function hideCounter(counter) {
-  counter.style.display = "none";
-
-  if (counter.id === "page-views") {
-    document.getElementById("page-views-wrapper")?.setAttribute("hidden", "");
-  } else {
-    counter.closest(".visitor-badge")?.setAttribute("hidden", "");
-  }
+// Both wrappers start hidden. A failed request leaves just that counter hidden.
+async function showCount(counter) {
+  const slug = counter.dataset.slug || location.pathname;
+  const client = window.SiteSupabase;
+  const count = await incrementPageView(client, slug) ?? await fetchViewCount(client, slug);
+  counter.textContent = counter.id === "visitor-count" ? count.toLocaleString() : `${count} views`;
+  counter.parentElement.hidden = false;
 }
 
-function renderCount(counter, count) {
-  counter.hidden = false;
-  counter.style.opacity = "1";
-
-  if (counter.id === "visitor-count") {
-    counter.textContent = count.toLocaleString();
-    document.getElementById("visitor-badge")?.removeAttribute("hidden");
-  } else {
-    counter.textContent = `${count} views`;
-    document.getElementById("page-views-wrapper")?.removeAttribute("hidden");
+if (window.SiteSupabase) {
+  for (const counter of document.querySelectorAll("#visitor-count, #page-views")) {
+    showCount(counter).catch(() => {});
   }
-}
-
-async function initializeVisitorCounters() {
-  const client = window.SiteSupabase?.create();
-  const counters = [
-    document.getElementById("visitor-count"),
-    document.getElementById("page-views"),
-  ].filter(Boolean);
-
-  if (!client) {
-    counters.forEach(hideCounter);
-    return;
-  }
-
-  // Counters are independent slugs; run them together so one slow request
-  // (each can take up to two 8s timeouts) does not delay the other.
-  await Promise.all(counters.map(async (counter) => {
-    const slug = counter.dataset.slug || window.location.pathname;
-
-    try {
-      const counted = await incrementPageView(client, slug);
-      const count = typeof counted === "number" ? counted : await fetchViewCount(client, slug);
-      renderCount(counter, count);
-    } catch {
-      hideCounter(counter);
-    }
-  }));
-}
-
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", initializeVisitorCounters, { once: true });
-} else {
-  initializeVisitorCounters();
 }

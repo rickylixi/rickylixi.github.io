@@ -6,9 +6,7 @@ lang: en
 categories: [Markdown, Tutorial, Writing, Formatting]
 aliases:
   - /blog/2025/10/03/markdown.html
-format:
-  html:
-    include-after-body: ../includes/giscus.html
+show-comments: true
 author: "Xi Li"
 image: /image/turing-machine1.png
 image-alt: "Turing machine illustration"
@@ -82,4 +80,4 @@ $$
 
 **这里插入一张图片**
 
-<img src="/image/x-logo.png" alt="x-logo" class="responsive-img">
+<img src="/image/x-logo.png" width="1003" height="1003" loading="lazy" decoding="async" alt="x-logo" class="responsive-img">

@@ -1,7 +1,5 @@
 (function () {
-  // Shared Supabase REST client (assets/js/supabase-client.js, deferred from
-  // the head); created on DOMContentLoaded, null when config is unavailable.
-  let client = null;
+  const client = window.SiteSupabase;
 
   const messagesContainer = document.getElementById('gb-messages');
   const formEl = document.getElementById('gb-form');
@@ -36,7 +34,6 @@
   let statusTimer = null;
 
   function showStatus(msg, isError) {
-    if (!statusEl) return;
     statusEl.textContent = msg;
     statusEl.className = 'gb-status' + (isError ? ' gb-status-error' : '');
     statusEl.hidden = false;
@@ -45,39 +42,39 @@
     statusTimer = setTimeout(() => { statusEl.hidden = true; }, 4000);
   }
 
-  // Load Messages
+  function renderMessage({ name, message, created_at }) {
+    const item = document.createElement('div');
+    item.className = 'gb-message-item';
+    const author = document.createElement('strong');
+    author.textContent = name;
+    const date = document.createElement('small');
+    date.textContent = formatDate(created_at);
+    const body = document.createElement('div');
+    body.className = 'gb-message-text';
+    body.textContent = message;
+    item.append(author, ' ', date, body);
+    return item;
+  }
+
+  let latestLoad = 0;
   async function loadMessages() {
-    if (!messagesContainer) return;
     if (!client) {
-      messagesContainer.innerHTML = '<p>Guestbook is temporarily unavailable.</p>';
+      messagesContainer.textContent = 'Guestbook is temporarily unavailable.';
       return;
     }
-
-    let response;
+    // The initial read can finish after a successful submission's refresh.
+    const load = ++latestLoad;
     try {
-      response = await client.request('/rest/v1/guestbook_messages?select=name,message,created_at&order=created_at.desc&limit=20');
-    } catch (e) {
-      messagesContainer.innerHTML = '<p>Error loading messages.</p>';
-      return;
+      const response = await client.request('/rest/v1/guestbook_messages?select=name,message,created_at&order=created_at.desc&limit=20');
+      if (!response.ok) throw new Error('Guestbook read failed');
+      const messages = await response.json();
+      if (load !== latestLoad) return;
+      if (!Array.isArray(messages)) throw new Error('Invalid guestbook response');
+      if (messages.length) messagesContainer.replaceChildren(...messages.map(renderMessage));
+      else messagesContainer.textContent = 'No messages yet. Be the first!';
+    } catch {
+      if (load === latestLoad) messagesContainer.textContent = 'Error loading messages.';
     }
-    if (!response.ok) {
-      messagesContainer.innerHTML = '<p>Error loading messages.</p>';
-      return;
-    }
-
-    const data = await response.json().catch(() => null);
-    if (!Array.isArray(data) || data.length === 0) {
-      messagesContainer.innerHTML = '<p>No messages yet. Be the first!</p>';
-      return;
-    }
-
-    messagesContainer.innerHTML = data.map((msg) => `
-        <div class="gb-message-item">
-            <strong>${escapeHtml(msg.name)}</strong>
-            <small>${formatDate(msg.created_at)}</small>
-            <div class="gb-message-text">${escapeHtml(msg.message)}</div>
-        </div>
-    `).join('');
   }
 
   // Postgres char_length() counts Unicode code points, so the frontend
@@ -108,13 +105,14 @@
       method: 'POST',
       body: JSON.stringify({ p_name: name, p_message: message, p_honeypot: honeypot })
     });
-    if (response.ok) return { error: null };
+    if (response.ok) return;
     const body = await response.json().catch(() => ({}));
-    return { error: new Error(body.message || 'Unable to post message.') };
+    throw new Error(body?.message || 'Unable to post message.');
   }
 
   async function handleFormSubmit(event) {
     event.preventDefault();
+    if (submitBtn.disabled) return;
 
     if (!client) {
       showStatus('Guestbook is temporarily unavailable.', true);
@@ -129,15 +127,16 @@
     const name = normalizeName(nameInput.value);
     const message = messageInput.value.trim();
 
-    if (!message) {
+    const length = codePointLength(message);
+    if (!length) {
       showStatus('Please enter a message.', true);
       return;
     }
-    if (codePointLength(message) < 2) {
+    if (length < 2) {
       showStatus('Message is too short.', true);
       return;
     }
-    if (codePointLength(message) > 500) {
+    if (length > 500) {
       showStatus('Message is too long (500 characters maximum).', true);
       return;
     }
@@ -156,67 +155,26 @@
     }
 
     submitBtn.disabled = true;
-    submitBtn.innerText = 'Posting...';
-
+    submitBtn.textContent = 'Posting...';
     try {
-      let error = null;
-      try {
-        ({ error } = await submitGuestbookMessage(name, message, honeypotInput.value.trim()));
-      } catch (e) {
-        error = e;
-      }
-
-      if (error) {
-        showStatus('Failed to post message: ' + (error.message || 'Unknown error'), true);
-      } else {
-        setLastPostTime(Date.now());
-        messageInput.value = '';
-        nameInput.value = '';
-        honeypotInput.value = '';
-        charCount.textContent = '0';
-        showStatus('Message posted successfully!', false);
-        await loadMessages();
-      }
+      await submitGuestbookMessage(name, message, honeypotInput.value.trim());
+      setLastPostTime(Date.now());
+      formEl.reset();
+      charCount.textContent = '0';
+      showStatus('Message posted successfully!', false);
+      loadMessages();
+    } catch (error) {
+      showStatus('Failed to post message: ' + error.message, true);
     } finally {
       submitBtn.disabled = false;
-      submitBtn.innerText = 'Sign Guestbook';
+      submitBtn.textContent = 'Sign Guestbook';
     }
   }
 
-  // Utility to prevent XSS
-  function escapeHtml(text) {
-    return String(text ?? '')
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#039;");
-  }
-
-  // Initialize after layout scripts (including supabase-config) have run.
-  document.addEventListener('DOMContentLoaded', async () => {
-    const requiredElements = [
-      messagesContainer,
-      formEl,
-      submitBtn,
-      statusEl,
-      messageInput,
-      nameInput,
-      honeypotInput,
-      charCount
-    ];
-    if (requiredElements.some((el) => !el)) {
-      console.error('Guestbook UI initialization failed: required elements are missing.');
-      return;
-    }
-
-    messageInput.addEventListener('input', () => {
-      charCount.textContent = codePointLength(messageInput.value);
-    });
-    formEl.addEventListener('submit', handleFormSubmit);
-
-    messagesContainer.innerHTML = '<p>Loading messages...</p>';
-    client = window.SiteSupabase?.create() || null;
-    await loadMessages();
+  messageInput.addEventListener('input', () => {
+    charCount.textContent = codePointLength(messageInput.value);
   });
+  formEl.addEventListener('submit', handleFormSubmit);
+  messagesContainer.textContent = 'Loading messages...';
+  loadMessages();
 })();

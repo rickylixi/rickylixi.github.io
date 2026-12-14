@@ -11,7 +11,7 @@ rendered to `_site`, and deployed to GitHub Pages by GitHub Actions.
 - **Responsive & accessible**: dark mode, skip link, breadcrumbs
 - **Interactive**: Supabase-backed guestbook and visitor counter
 - **Analytics**: GA4, loaded unconditionally
-- **Math**: MathJax via Quarto; TikZ rendered in the browser by TikZJax from `<script type="text/tikz">` blocks (precompiled SVG diagrams are also supported)
+- **Math**: MathJax on pages with formulas, precompiled TikZ diagrams served as SVG
 
 ## Prerequisites
 
@@ -28,7 +28,7 @@ quarto preview
 `quarto render` runs these automatically:
 
 1. `node scripts/generate-content.js` — rebuilds `_generated/*.md` from `_data/*.yml`
-2. `node build.js` — minifies CSS, writes the asset manifest and `sw.js`
+2. `node build.js` — minifies CSS and generates `sw.js` with a content-based cache version
 3. Quarto renders all `.qmd` files into `_site`
 4. `node scripts/clean-output.js` — removes `_site/.quarto` and `_site/search.json`
 5. `node scripts/normalize-aliases.js`, `add-citation-metadata.js`, `generate-sitemap.js`, and `generate-feeds.js` — canonical alias redirects, generated Highwire citation metadata for posts, sitemap, and hidden Atom/RSS feeds
@@ -39,7 +39,9 @@ quarto preview
 - Blog posts: `posts/*.qmd` (use `YYYY-MM-DD-slug.qmd`; add old URLs under `aliases`). The listing on `posts/index.qmd` is generated from these files into `_generated/posts.md` — a static list that avoids Quarto's listing scripts. The homepage Recent Posts section is generated the same way into `_generated/recent-posts.md` (newest three).
 - Publications/teaching/books data: `_data/*.yml`, rendered through `_generated/*.md`
 - Site config: `_quarto.yml`
-- Shared chrome: `includes/head.html`, `header.html`, `footer.html`
+- Shared layout: `includes/page.html` and its head, header, comments and footer partials
+- Set `show-comments: true` on HTML posts to load Giscus near the end of the article.
+- Give images `width`, `height` and `alt`. External links and PDFs use `{target="_blank" rel="noopener noreferrer"}`. The site validator checks the generated HTML.
 
 To add a blog post, copy an existing `posts/*.qmd` and set `title`, `date`,
 `description`, `lang`, `categories` and `aliases`. Do not add `citation_*`
@@ -74,7 +76,7 @@ npm run validate:site
 
 - `_quarto.yml`: site metadata, resources, HTML format, includes
 - `build.js`: CSS pipeline and Service Worker generation
-- `sw.template.txt`: Service Worker source (manifest hash is injected by `build.js`)
+- `sw.template.txt`: Service Worker source (cache version is injected by `build.js`)
 - `_data/*.yml`: publications, teaching and book data
 - `supabase/`: database schema, RLS and RPC functions
 

@@ -10,9 +10,7 @@ format:
   html:
     toc: true
     toc-depth: 3
-    include-in-header:
-      - ../includes/tikzjax.html
-    include-after-body: ../includes/giscus.html
+show-comments: true
 author: "Xi Li"
 image: /image/agent-world-model.jpg
 image-alt: "An agent-world-model diagram"
@@ -656,7 +654,7 @@ the two foundational questions posed by von Neumann:
 We now formulate an operational computational architecture for a Strong
 RSI Agent interacting with an unknown stochastic environment $Q$:
 
-<div class="tikz-scroll"><img src="/assets/tikz/rsi-agent-environment.svg" width="400" loading="lazy" decoding="async" alt="Interaction cycle between a Strong RSI agent and its environment"></div>
+<div class="tikz-scroll"><img src="/assets/tikz/rsi-agent-environment.svg" width="400" height="108" loading="lazy" decoding="async" alt="Interaction cycle between a Strong RSI agent and its environment"></div>
 
 At each discrete time step $t \in \mathbb{N}$, the operational execution
 cycle proceeds as follows:
@@ -911,14 +909,7 @@ parameterized categorical fixpoint of $\alpha$: $$\begin{equation}
 Consider the commutative diagram below:
 
 <div class="tikz-scroll">
-<script type="text/tikz">
-\usetikzlibrary{cd}
-\begin{tikzcd}[column sep=huge, row sep=huge]
-T \otimes (X\otimes X) \ar[rrr,"1_T \otimes f"] &&& T \otimes Z \ar[d,"\alpha"] \\
-T \otimes X \ar[u,"1_T \otimes \Delta_X"] & T\otimes T \ar[l,"1_T\otimes y"'] \ar[r,"y\otimes y"] & X\otimes X \ar[r,"f"] & Z \\
-& T \ar[r,"y"'] \ar[u,"\Delta_T"] & X \ar[u,"\Delta_X"'] 
-\end{tikzcd}
-</script>
+<img src="/assets/tikz/lawvere.svg" width="415" height="158" loading="lazy" decoding="async" alt="Commutative diagram for the Lawvere fixpoint theorem with parameters">
 </div>
 
 *Figure: Commutative diagram for the Lawvere Fixpoint Theorem with Parameters.*
@@ -1085,13 +1076,13 @@ by Arthur W. Burks. University of Illinois Press.
 Oizumi, Masafumi, Naotsugu Tsuchiya, and Shun-ichi Amari. 2016. "Unified
 Framework for Information Integration Based on Information Geometry."
 *Proceedings of the National Academy of Sciences* 113 (51): 14817--22.
-<https://doi.org/10.1073/pnas.1603583113>.
+[https://doi.org/10.1073/pnas.1603583113](https://doi.org/10.1073/pnas.1603583113){.uri target="_blank" rel="noopener noreferrer"}.
 :::
 
 ::: {#ref-everitt2025worldmodel .csl-entry}
 Richens, Jonathan, David Abel, Alexis Bellot, and Tom Everitt. 2025.
 *General Agents Contain World Models*.
-<https://arxiv.org/abs/2506.01622>.
+[https://arxiv.org/abs/2506.01622](https://arxiv.org/abs/2506.01622){.uri target="_blank" rel="noopener noreferrer"}.
 :::
 
 ::: {#ref-schmidhuber09 .csl-entry}
@@ -1109,7 +1100,7 @@ Logic* 9 (03): 362--86.
 Zhang, Jiang, Bing Yuan, and Qian Zhang. 2026. "Self-Referential
 Introspection in Large Language Models: The Critical Threshold for
 Recursive Self-Improvement." *Entropy* 28 (9).
-<https://doi.org/10.3390/e28090951>.
+[https://doi.org/10.3390/e28090951](https://doi.org/10.3390/e28090951){.uri target="_blank" rel="noopener noreferrer"}.
 :::
 ::::::::::::::
 

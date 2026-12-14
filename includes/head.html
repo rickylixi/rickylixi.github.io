@@ -1,15 +1,21 @@
-<meta name="author" content="Xi Li">
 <meta name="publisher" content="Xi Li">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-<meta property="og:site_name" content="李熙 | Xi Li">
 <meta name="twitter:creator" content="@rickylixi">
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="manifest" href="/manifest.json">
 <link rel="alternate" type="application/atom+xml" title="Xi's Blog (Atom)" href="/feed.xml">
 <link rel="alternate" type="application/rss+xml" title="Xi's Blog (RSS)" href="/rss.xml">
-<link rel="icon" type="image/png" sizes="32x32" href="/image/x-logo-32.png">
 <link rel="apple-touch-icon" href="/image/apple-touch-icon.png">
 <meta name="theme-color" content="#15803d">
+<script>
+  (() => {
+    let theme;
+    try { theme = localStorage.getItem("theme"); } catch {}
+    const dark = theme === "dark" || (!theme && matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+  })();
+</script>
+$if(math)$
 <script>
   window.MathJax = Object.assign(window.MathJax || {}, {
     tex: {
@@ -23,16 +29,14 @@
     }
   });
 </script>
+$endif$
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
-  window.gtag = gtag;
-  function trackEvent(name, params) { gtag("event", name, params); }
-  function trackThemeChange(theme) { trackEvent("theme_toggle", { theme_selected: theme }); }
-  function trackNavigationClick(text, url) { trackEvent("navigation_click", { link_text: text, link_url: url }); }
-  function trackSocialClick(platform) { trackEvent("social_click", { platform: platform }); }
   gtag("js", new Date());
   gtag("config", "G-GNJD50R0Z7");
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-GNJD50R0Z7"></script>
+<script src="/assets/js/site.js" defer></script>
 <script src="/assets/js/supabase-client.js" defer></script>
+<script src="/assets/js/visitor-counter.js" defer></script>

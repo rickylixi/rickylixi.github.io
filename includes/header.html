@@ -18,23 +18,6 @@
   </svg>
 </button>
 
-<script>
-  (function () {
-    let savedTheme = null;
-    try { savedTheme = localStorage.getItem('theme'); } catch (e) { savedTheme = null; }
-    const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    if (savedTheme === 'dark' || (!savedTheme && systemDark)) {
-      document.documentElement.setAttribute('data-theme', 'dark');
-    } else {
-      document.documentElement.setAttribute('data-theme', 'light');
-    }
-    const toggle = document.getElementById('theme-toggle');
-    if (toggle) {
-      toggle.setAttribute('aria-pressed', String(document.documentElement.getAttribute('data-theme') === 'dark'));
-    }
-  })();
-</script>
-
 <div class="wrapper">
   <header>
     <p class="site-title" id="site-title"><a href="/">李熙 | Xi Li</a></p>
@@ -72,3 +55,17 @@
   </header>
 
   <section id="main-content" tabindex="-1">
+$if(homepage)$$else$
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol class="breadcrumb-list" itemscope itemtype="https://schema.org/BreadcrumbList">
+        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+          <a itemprop="item" href="/"><span itemprop="name">Home</span></a>
+          <meta itemprop="position" content="1"><span class="breadcrumb-sep" aria-hidden="true">›</span>
+        </li>
+        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" aria-current="page">
+          <span itemprop="name">$pagetitle$</span>
+          <meta itemprop="position" content="2">
+        </li>
+      </ol>
+    </nav>
+$endif$

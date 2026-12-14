@@ -1,110 +1,73 @@
-const ASSET_MANIFEST = __ASSET_MANIFEST__;
-const HASH = ASSET_MANIFEST?.hash || "v1";
-const STATIC_CACHE = `rickylixi-static-${HASH}`;
-const RUNTIME_CACHE = `rickylixi-runtime-${HASH}`;
-const PAGE_CACHE = `rickylixi-pages-${HASH}`;
+const VERSION = "__CACHE_VERSION__";
+const STATIC = `rickylixi-static-${VERSION}`;
+const RUNTIME = `rickylixi-runtime-${VERSION}`;
+const PAGES = `rickylixi-pages-${VERSION}`;
+const CORE = ["/", "/offline.html", "/404.html", "/stylesheets/styles.min.css", "/assets/js/site.js"];
 
-const CORE_ASSETS = [
-  "/",
-  "/stylesheets/styles.min.css",
-  "/assets/js/theme.js",
-  "/manifest.json",
-  "/offline.html",
-  "/404.html",
-];
+self.addEventListener("install", event => {
+  // Install a complete offline shell before replacing the previous worker.
+  event.waitUntil(caches.open(STATIC)
+    .then(cache => cache.addAll(CORE.map(url => new Request(url, { cache: "reload" }))))
+    .then(() => self.skipWaiting()));
+});
 
-function sameOrigin(url) {
-  return url.origin === self.location.origin;
-}
+self.addEventListener("activate", event => {
+  event.waitUntil(caches.keys()
+    .then(names => Promise.all(names
+      .filter(name => name.startsWith("rickylixi-") && ![STATIC, RUNTIME, PAGES].includes(name))
+      .map(name => caches.delete(name))))
+    .then(() => self.clients.claim()));
+});
 
-async function trimCache(name, limit) {
+async function store(name, request, copy, limit) {
   const cache = await caches.open(name);
+  await cache.put(request, copy);
+  if (!limit) return;
   const keys = await cache.keys();
-  while (keys.length > limit) {
-    await cache.delete(keys.shift());
+  if (keys.length > limit) {
+    await Promise.all(keys.slice(0, keys.length - limit).map(key => cache.delete(key)));
   }
 }
 
-function putInCache(request, response, event, name, limit) {
-  if (!response?.ok) return;
-
-  event.waitUntil(
-    caches.open(name).then(async (cache) => {
-      await cache.put(request, response.clone());
-      await trimCache(name, limit);
-    }).catch(() => undefined),
-  );
+async function refresh(event, name, limit) {
+  const response = await fetch(event.request);
+  if (response.ok) {
+    // Clone before returning the body to the browser. Cache failures are non-fatal.
+    event.waitUntil(store(name, event.request, response.clone(), limit).catch(() => {}));
+  }
+  return response;
 }
 
-async function networkFirst(request, event) {
+async function navigate(event) {
   try {
-    const response = await fetch(request);
-    putInCache(request, response, event, PAGE_CACHE, 10);
-    return response;
+    return await refresh(event, PAGES, 10);
   } catch {
-    return (await caches.match(request))
-      || (await caches.match("/offline.html"));
+    // Prefer the most recently visited homepage over the installation snapshot.
+    return await caches.match(event.request, { cacheName: PAGES })
+      || await caches.match(event.request, { cacheName: STATIC })
+      || caches.match("/offline.html", { cacheName: STATIC });
   }
 }
 
-async function staleWhileRevalidate(request, event) {
-  const cached = await caches.match(request);
-  const network = fetch(request).then((response) => {
-    putInCache(request, response, event, RUNTIME_CACHE, 30);
-    return response;
-  }).catch(() => undefined);
-
-  if (cached) {
-    event.waitUntil(network);
-    return cached;
-  }
-
-  return (await network) || Response.error();
+async function asset(event, versioned) {
+  const name = versioned ? STATIC : RUNTIME;
+  const cached = await caches.match(event.request, { cacheName: name });
+  if (!cached) return refresh(event, name, versioned ? 0 : 30);
+  if (!versioned) event.waitUntil(refresh(event, name, 30).catch(() => {}));
+  return cached;
 }
 
-self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches.open(STATIC_CACHE)
-      .then((cache) => Promise.allSettled(CORE_ASSETS.map((url) =>
-        fetch(url, { cache: "no-cache" }).then((response) => {
-          if (response.ok) return cache.put(url, response.clone());
-        }),
-      )))
-      .then(() => self.skipWaiting()),
-  );
-});
-
-self.addEventListener("activate", (event) => {
-  event.waitUntil(
-    caches.keys()
-      .then((names) => Promise.all(names
-        .filter((name) => name.startsWith("rickylixi-")
-          && name !== STATIC_CACHE
-          && name !== RUNTIME_CACHE
-          && name !== PAGE_CACHE)
-        .map((name) => caches.delete(name))))
-      .then(() => self.clients.claim()),
-  );
-});
-
-self.addEventListener("fetch", (event) => {
+self.addEventListener("fetch", event => {
   const { request } = event;
-  const url = new URL(request.url);
-
-  if (request.method !== "GET" || !sameOrigin(url)) return;
-  // Large/range responses and always-fresh metadata stay on the network.
-  if (request.headers.has("range") || /\.(?:pdf|xml)$/i.test(url.pathname)
-    || ["/robots.txt", "/manifest.json"].includes(url.pathname)) return;
+  const { origin, pathname, search } = new URL(request.url);
+  if (request.method !== "GET" || origin !== self.location.origin || request.headers.has("range")) return;
+  if (/\.(?:pdf|xml)$/i.test(pathname) || ["/robots.txt", "/manifest.json"].includes(pathname)) return;
 
   if (request.mode === "navigate") {
-    event.respondWith(networkFirst(request, event));
-  } else if (
-    url.pathname.startsWith("/stylesheets/")
-    || url.pathname.startsWith("/assets/")
-    || url.pathname.startsWith("/image/")
-    || url.pathname.startsWith("/javascripts/")
-  ) {
-    event.respondWith(staleWhileRevalidate(request, event));
+    event.respondWith(navigate(event));
+  } else if (/^\/(?:stylesheets|assets|image)\//.test(pathname)) {
+    // Only build-hashed URLs can skip revalidation. Keep arbitrary queries bounded.
+    const versioned = !search && (pathname === "/stylesheets/styles.min.css" || /^\/assets\/js\/[^/]+\.js$/.test(pathname));
+    event.respondWith(asset(event, versioned));
   }
-  // Everything else (including Quarto site_libs) uses normal network/HTTP caching.
 });

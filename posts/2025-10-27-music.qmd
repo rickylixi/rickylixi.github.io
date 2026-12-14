@@ -6,9 +6,7 @@ categories: [music, 琵琶行, 老残游记, 笑傲江湖, 钱钟书, 余光中,
 aliases:
   - /blog/2025/10/27/music.html
 lang: zh-Hans
-format:
-  html:
-    include-after-body: ../includes/giscus.html
+show-comments: true
 author: "Xi Li"
 image: /image/music4.jpg
 image-alt: "Georges Braques, Still Life with Violin"
@@ -20,7 +18,7 @@ image-alt: "Georges Braques, Still Life with Violin"
 <picture>
   <source type="image/avif" srcset="/image/optimized/music4.avif">
   <source type="image/webp" srcset="/image/optimized/music4.webp">
-  <img src="/image/music4.jpg" alt="Georges Braques, Still Life with Violin" class="responsive-img" loading="lazy" width="800" height="1143">
+  <img src="/image/music4.jpg" alt="Georges Braques, Still Life with Violin" class="responsive-img" fetchpriority="high" width="800" height="1143">
 </picture>
 
 > **白居易《琵琶行》**
