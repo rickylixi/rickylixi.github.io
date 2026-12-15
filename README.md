@@ -50,11 +50,14 @@ published content, add or bump `date-modified`; dates for undated pages and `_da
 live in `scripts/sitemap-dates.js`. Sitemap dates are explicit, never derived
 from checkout depth or build time.
 
-Only resources named in `_quarto.yml` are deployed. When adding a linked
-asset, make sure a resource pattern covers it; `npm run validate:site` fails
+Quarto discovers inline images. Keep responsive variants under `image/optimized/`
+and list additional downloads or dynamically loaded files in `_quarto.yml`.
+Run `npm run validate:site` after rendering. It fails
 on missing references, unreferenced published files, and source files such as
 unlinked TeX or unminified CSS. This controls the deployed site only: sources
 in the public GitHub repository remain public.
+
+`npm test` checks JavaScript syntax and runs Node tests for links, dates, post selection, cache versions and visitor counting. The site validator also checks the rendered homepage, article citations, feed order and main landmark.
 
 ## Deployment
 
@@ -74,7 +77,7 @@ npm run validate:site
 
 ## Configuration
 
-- `_quarto.yml`: site metadata, resources, HTML format, includes
+- `_quarto.yml`: site metadata, resources, HTML format, includes. Node scripts read `website.site-url`, `website.title` and `site-author` via `scripts/config.js`.
 - `build.js`: CSS pipeline and Service Worker generation
 - `sw.template.txt`: Service Worker source (cache version is injected by `build.js`)
 - `_data/*.yml`: publications, teaching and book data

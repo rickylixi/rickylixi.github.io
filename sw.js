@@ -1,4 +1,4 @@
-const VERSION = "3298c1dd16";
+const VERSION = "5fe2e78ab2";
 const STATIC = `rickylixi-static-${VERSION}`;
 const RUNTIME = `rickylixi-runtime-${VERSION}`;
 const PAGES = `rickylixi-pages-${VERSION}`;

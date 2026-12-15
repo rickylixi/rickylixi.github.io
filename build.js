@@ -18,6 +18,7 @@ const contentFiles = fs.globSync([
 // instead of silently shipping a skeletal stylesheet.
 const ESSENTIAL_SELECTORS = [
   ".wrapper",
+  "#main-content",
   ".social-row",
   ".skip-link",
   ".publication-disclosure",
@@ -118,22 +119,27 @@ function readText(file) {
   return fs.readFileSync(path.join(ROOT, file), "utf8").replaceAll("\r\n", "\n");
 }
 
-async function build() {
-  const styles = await buildStyles();
-  const template = readText("sw.template.txt");
+function renderWorker(styles, read = readText) {
+  const template = read("sw.template.txt");
   // The cache key covers every script and the offline shell. Normalizing
   // checkout line endings keeps the generated worker identical on Windows and CI.
   const hash = crypto.createHash("sha256").update(styles).update(template);
   const scripts = contentFiles.filter(file => file.endsWith(".js"));
   for (const file of [...scripts, "offline.html", "404.html"]) {
-    hash.update(path.basename(file)).update(readText(file));
+    hash.update(path.basename(file)).update(read(file));
   }
-  const output = template.replace("__CACHE_VERSION__", hash.digest("hex").slice(0, 10));
+  return template.replace("__CACHE_VERSION__", hash.digest("hex").slice(0, 10));
+}
+
+async function build() {
+  const output = renderWorker(await buildStyles());
   fs.writeFileSync(path.join(ROOT, "sw.js"), output);
   console.log("✓ styles.min.css 和 sw.js 构建完成");
 }
 
-build().catch(error => {
+module.exports = { renderWorker };
+
+if (require.main === module) build().catch(error => {
   console.error("构建失败:", error);
   process.exit(1);
 });

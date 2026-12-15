@@ -1,5 +1,7 @@
 // Generate markdown partials from the _data YAML files so publications,
 // teaching and books stay data-driven instead of being hard-coded in pages.
+const { baseUrl, opensNewTab } = require("./config");
+const { escapeHtml } = require("./html");
 const fs = require("fs");
 const path = require("path");
 const yaml = require("js-yaml");
@@ -22,17 +24,7 @@ function write(name, content) {
 const newTab = '{target="_blank" rel="noopener noreferrer"}';
 
 function mdLink(title, href) {
-  let isInternal = false;
-  try {
-    const url = new URL(href, "https://rickylixi.github.io");
-    isInternal = url.origin === "https://rickylixi.github.io";
-  } catch (_) {}
-
-  const isPdf = /\.pdf$/i.test(href.split(/[?#]/, 1)[0]);
-  const shouldOpenNewTab = !isInternal || isPdf;
-  const attrs = shouldOpenNewTab
-    ? newTab
-    : "";
+  const attrs = opensNewTab(new URL(href, baseUrl)) ? newTab : "";
   return `[${title}](${href})${attrs}`;
 }
 
@@ -177,12 +169,6 @@ write(
 // Titles are h2 directly under the page h1; .post-title keeps the former
 // h3 size so the outline fix does not change the listing's appearance.
 const posts = loadPosts();
-
-function escapeHtml(value) {
-  return value.replace(/[&<>"']/g, (ch) => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
-  }[ch]));
-}
 
 write(
   "posts.md",

@@ -1,26 +1,5 @@
-<a class="skip-link" href="#main-content">Skip to main content</a>
-
-<button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle Dark Mode" aria-pressed="false">
-  <svg class="icon-sun" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="12" cy="12" r="5"></circle>
-    <line x1="12" y1="1" x2="12" y2="3"></line>
-    <line x1="12" y1="4.22" x2="5.64" y2="5.64"></line>
-    <line x1="1" y1="12" x2="3" y2="12"></line>
-    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-    <line x1="19.78" y1="4.22" x2="18.36" y2="5.64"></line>
-    <line x1="21" y1="12" x2="23" y2="12"></line>
-    <line x1="19.78" y1="19.78" x2="18.36" y2="18.36"></line>
-    <line x1="12" y1="21" x2="12" y2="23"></line>
-    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-  </svg>
-  <svg class="icon-moon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-  </svg>
-</button>
-
-<div class="wrapper">
   <header>
-    <p class="site-title" id="site-title"><a href="/">李熙 | Xi Li</a></p>
+    <p class="site-title" id="site-title"><a href="/">李熙 | $site-author$</a></p>
     <div class="university-info">
       <p>中南大学哲学系</p>
       <p>Central South University</p>
@@ -35,7 +14,7 @@
     </nav>
 
     <nav class="social-row" aria-label="Social media links">
-      <a href="mailto:xieshenlixi@163.com" class="social-link" target="_blank" rel="noopener noreferrer" title="Email" aria-label="Send email to Xi Li">
+      <a href="mailto:xieshenlixi@163.com" class="social-link" target="_blank" rel="noopener noreferrer" title="Email" aria-label="Send email to $site-author$">
         <svg class="icon" width="24" height="24" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48L48 64zM0 176L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-208L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z" /></svg>
         Email
       </a>
@@ -53,19 +32,3 @@
       </a>
     </nav>
   </header>
-
-  <section id="main-content" tabindex="-1">
-$if(homepage)$$else$
-    <nav class="breadcrumb" aria-label="Breadcrumb">
-      <ol class="breadcrumb-list" itemscope itemtype="https://schema.org/BreadcrumbList">
-        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-          <a itemprop="item" href="/"><span itemprop="name">Home</span></a>
-          <meta itemprop="position" content="1"><span class="breadcrumb-sep" aria-hidden="true">›</span>
-        </li>
-        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" aria-current="page">
-          <span itemprop="name">$pagetitle$</span>
-          <meta itemprop="position" content="2">
-        </li>
-      </ol>
-    </nav>
-$endif$

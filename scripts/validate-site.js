@@ -1,3 +1,4 @@
+const { baseUrl, opensNewTab } = require("./config");
 const fs = require("fs");
 const path = require("path");
 const { loadPosts, loadRecentPosts } = require("./posts");
@@ -44,6 +45,13 @@ for (const file of htmlFiles) {
   if (!/<meta\b[^>]*\bname=["']twitter:card["']/i.test(html)) failures.push(`${label}: missing Twitter card metadata`);
   if (!/<html\b[^>]*\blang=["'][^"']+["']/i.test(html)) failures.push(`${label}: missing html lang`);
   if ((html.match(/<h1\b/gi) || []).length !== 1) failures.push(`${label}: expected exactly one h1`);
+  // Quarto inserts a title block into native <main>, moving the guestbook
+  // heading above the breadcrumb and adding an extra header on mobile.
+  const landmarks = html.match(/<[^>]+\srole="main"[^>]*>/gi) || [];
+  if (landmarks.length !== 1 || !landmarks[0].includes('id="main-content"') ||
+      !landmarks[0].includes('tabindex="-1"') || html.includes('id="title-block-header"')) {
+    failures.push(`${label}: unexpected main landmark or injected title block`);
+  }
   if (!/<a\b[^>]*\bclass=["'][^"']*\bskip-link\b/i.test(html)) failures.push(`${label}: missing skip link`);
   if (html.includes('class="breadcrumb"') !== (label !== "index.html")) {
     failures.push(`${label}: unexpected or missing static breadcrumb`);
@@ -74,8 +82,8 @@ for (const file of htmlFiles) {
     const attrs = link[1];
     const href = attrs.match(/\shref=(?:"([^"]+)"|'([^']+)')/i);
     if (!href) continue;
-    const url = new URL(href[1] ?? href[2], `https://rickylixi.github.io/${label}`);
-    const newTab = url.origin !== "https://rickylixi.github.io" || /\.pdf$/i.test(url.pathname);
+    const url = new URL(href[1] ?? href[2], `${baseUrl}/${label}`);
+    const newTab = opensNewTab(url);
     const rel = attrs.match(/\srel=["']([^"']*)["']/i)?.[1].split(/\s+/) || [];
     if (newTab !== /\starget=["']_blank["']/i.test(attrs)
         || (newTab && (!rel.includes("noopener") || !rel.includes("noreferrer")))) {
@@ -92,6 +100,7 @@ for (const file of htmlFiles) {
 // fields in QMD, so the dead duplicate metadata cannot return.
 function decodeHtml(value) {
   return value
+    .replace(/&#39;/g, "'")
     .replace(/&quot;/g, '"')
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
@@ -153,8 +162,8 @@ const referenced = new Map();
 function addReference(raw, from) {
   if (!raw) return;
   let value = raw.trim();
-  if (value.startsWith("https://rickylixi.github.io")) {
-    value = value.slice("https://rickylixi.github.io".length) || "/";
+  if (value.startsWith(baseUrl)) {
+    value = value.slice(baseUrl.length) || "/";
     if (!/^[/?#]/.test(value)) return;
   }
   if (/^(?:[a-z][a-z0-9+.-]*:|#|\/\/)/i.test(value)) return;
@@ -181,7 +190,7 @@ for (const label of allFiles) {
       for (const part of m[1].split(",")) addReference(part.trim().split(/\s+/)[0], label);
     }
     // og:image / twitter:image and friends; other meta content is prose.
-    for (const m of text.matchAll(/\bcontent=["']((?:https:\/\/rickylixi\.github\.io)?\/[^"']*)["']/gi)) {
+    for (const m of text.matchAll(/\bcontent=["'](\/[^"']*)["']/gi)) {
       addReference(m[1], label);
     }
     // Inline scripts, e.g. navigator.serviceWorker.register('/sw.js').
@@ -204,8 +213,9 @@ for (const label of allFiles) {
     addReference(data?.start_url, label);
   }
   // Canonical/JSON-LD/feed/sitemap/robots absolute URLs anywhere.
-  for (const m of text.matchAll(/https:\/\/rickylixi\.github\.io(?:\/[^\s"'<>\\)]*)?/g)) {
-    addReference(m[0], label);
+  for (const suffix of text.split(baseUrl).slice(1)) {
+    const pathname = suffix.match(/^\/[^\s"'<>\\)]*/)?.[0];
+    if (pathname) addReference(pathname, label);
   }
 }
 
@@ -269,7 +279,7 @@ if (fs.existsSync(sitemapPath)) {
   }
   if (new Set(sitemapUrls).size !== sitemapUrls.length) failures.push("sitemap.xml: duplicate URLs found");
   for (const url of sitemapUrls) {
-    if (!/^https:\/\/rickylixi\.github\.io(?:\/|$)/.test(url)) failures.push(`sitemap.xml: non-canonical URL ${url}`);
+    if (url !== baseUrl && !url.startsWith(baseUrl + "/")) failures.push(`sitemap.xml: non-canonical URL ${url}`);
     else {
       const pathname = new URL(url).pathname;
       const target = pathname.endsWith("/") ? path.join(siteRoot, pathname, "index.html") : path.join(siteRoot, pathname);
@@ -283,13 +293,20 @@ if (fs.existsSync(sitemapPath)) {
   failures.push("sitemap.xml: missing sitemap");
 }
 
-for (const [name, marker] of [["feed.xml", "<entry>"], ["rss.xml", "<item>"]]) {
+const expectedUrls = loadPosts().map((post) => `${baseUrl}/posts/${post.slug}`);
+for (const [name, pattern] of [
+  ["feed.xml", /<entry>[\s\S]*?<id>([^<]+)<\/id>/g],
+  ["rss.xml", /<guid\b[^>]*>([^<]+)<\/guid>/g],
+]) {
   const feedPath = path.join(siteRoot, name);
   if (!fs.existsSync(feedPath)) failures.push(`${name}: missing feed`);
   else {
     const feed = fs.readFileSync(feedPath, "utf8");
-    if (!feed.includes(marker)) failures.push(`${name}: no entries`);
-    if (feed.includes("rickylixi.github.io/blog/")) failures.push(`${name}: legacy /blog/ URL`);
+    const urls = [...feed.matchAll(pattern)].map((m) => decodeHtml(m[1]));
+    if (!urls.length || JSON.stringify(urls) !== JSON.stringify(expectedUrls)) {
+      failures.push(`${name}: entries differ from published posts or are out of order`);
+    }
+    if (feed.includes(`${baseUrl}/blog/`)) failures.push(`${name}: legacy /blog/ URL`);
   }
 }
 

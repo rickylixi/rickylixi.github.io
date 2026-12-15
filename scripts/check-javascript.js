@@ -3,7 +3,7 @@ const path = require("path");
 const { execFileSync } = require("child_process");
 
 const root = path.resolve(__dirname, "..");
-const ignored = new Set(["node_modules", "_site", ".git", ".quarto"]);
+const ignored = new Set(["node_modules", "_site", ".git", ".quarto", "output", ".tooling-tmp"]);
 const files = [];
 
 function walk(dir) {

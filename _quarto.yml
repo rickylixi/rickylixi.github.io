@@ -24,25 +24,16 @@ project:
     # teaching page. Exam and answer .tex sources are not published.
     - teaching/latex-article.tex
     - teaching/latex-beamer.tex
-    - "image/ai-*.jpg"
-    - "image/fourier*.*"
-    - "image/music*.*"
-    - "image/wave*.png"
+    # Quarto copies inline images. Keep explicit entries for metadata,
+    # dynamic sources, downloadable PDFs and responsive image variants.
     - "image/x-logo*.png"
-    - image/agent-world-model.jpg
     - image/apple-touch-icon.png
     - image/leibnizprogram.pdf
-    - image/map-on-table.jpeg
     - image/s-strong-rsi.pdf
-    - image/tree-face.jpg
-    - image/turing-machine1.png
-    - image/zhangjiang-self.jpeg
-    # Optimized variants of images pages use in <picture>; the logo and
-    # touch-icon variants are referenced nowhere and stay unpublished.
-    - "image/optimized/ai-*.*"
-    - "image/optimized/fourier*.*"
-    - "image/optimized/music*.*"
-    - "image/optimized/turing-machine1.*"
+    - "image/optimized/*.avif"
+    - "image/optimized/*.webp"
+    - "!image/optimized/apple-touch-icon.*"
+    - "!image/optimized/x-logo*.*"
     - manifest.json
     - sw.js
     - robots.txt
@@ -63,6 +54,8 @@ project:
     - node scripts/add-citation-metadata.js
     - node scripts/generate-sitemap.js
     - node scripts/generate-feeds.js
+
+site-author: "Xi Li"
 
 website:
   title: "李熙 | Xi Li"
@@ -85,7 +78,9 @@ format:
     template: includes/page.html
     template-partials:
       - includes/head.html
+      - includes/controls.html
       - includes/header.html
+      - includes/breadcrumb.html
       - includes/footer.html
       - includes/giscus.html
     css:

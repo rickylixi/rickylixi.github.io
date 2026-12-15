@@ -6,7 +6,7 @@
     "build": "node build.js",
     "render": "quarto render",
     "preview": "quarto preview",
-    "test": "node scripts/check-javascript.js",
+    "test": "node scripts/check-javascript.js && node --test tests/site.test.js",
     "validate:site": "node scripts/validate-site.js _site",
     "audit:dependencies": "npm audit --audit-level=high"
   },

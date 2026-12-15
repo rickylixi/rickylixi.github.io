@@ -13,35 +13,23 @@ async function requestOk(client, path, options) {
   return response;
 }
 
-function deduplicationKey(slug) {
-  return `visitor-counter:${slug}:${new Date().toISOString().slice(0, 10)}`;
-}
-
-function wasCounted(slug) {
-  try {
-    return localStorage.getItem(deduplicationKey(slug)) === "1";
-  } catch {
-    return false;
-  }
-}
-
-function markCounted(slug) {
-  try {
-    localStorage.setItem(deduplicationKey(slug), "1");
-  } catch {
-    // Storage can be unavailable in privacy modes; counting can safely continue.
-  }
-}
-
 async function incrementPageView(client, slug) {
-  if (wasCounted(slug)) return null;
+  const key = `visitor-counter:${slug}`;
+  const today = new Date().toISOString().slice(0, 10);
+  try {
+    // Honor a visit recorded by the previous version earlier today.
+    if (localStorage.getItem(key) === today ||
+        localStorage.getItem(`${key}:${today}`) === "1") return null;
+  } catch {
+    // Counting still works when storage is disabled.
+  }
 
   const response = await requestOk(client, RPC_INCREMENT_PATH, {
     method: "POST",
     body: JSON.stringify({ page_slug: slug }),
   });
 
-  markCounted(slug);
+  try { localStorage.setItem(key, today); } catch {}
 
   if (!response.headers.get("content-type")?.includes("application/json")) return null;
 
@@ -71,8 +59,13 @@ async function showCount(counter) {
   counter.parentElement.hidden = false;
 }
 
-if (window.SiteSupabase) {
+function showCounters() {
+  if (!window.SiteSupabase) return;
   for (const counter of document.querySelectorAll("#visitor-count, #page-views")) {
     showCount(counter).catch(() => {});
   }
 }
+
+// Leave the first frame to the page. Background tabs may suspend animation frames.
+if (document.hidden) showCounters();
+else requestAnimationFrame(() => setTimeout(showCounters, 0));

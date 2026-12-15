@@ -1,12 +1,12 @@
 const fs = require("fs");
 const path = require("path");
-const yaml = require("js-yaml");
+const { readFrontMatter, dateOnly } = require("./metadata");
 const { modified, dependencies } = require("./sitemap-dates");
-const { loadRecentPosts } = require("./posts");
+const { loadPosts, loadRecentPosts } = require("./posts");
 
 const root = path.resolve(__dirname, "..");
 const site = path.join(root, "_site");
-const baseUrl = "https://rickylixi.github.io";
+const { baseUrl } = require("./config");
 
 // <lastmod> comes only from front matter and scripts/sitemap-dates.js:
 // never from git (a shallow checkout would date every page at HEAD), file
@@ -15,26 +15,17 @@ const baseUrl = "https://rickylixi.github.io";
 const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Shanghai" })
   .format(new Date());
 
-function dateOnly(value, label) {
-  const text = value instanceof Date && !Number.isNaN(value.getTime())
-    ? value.toISOString().slice(0, 10)
-    : String(value ?? "");
-  const match = /^(\d{4})-(\d{2})-(\d{2})(?:[T ]|$)/.exec(text);
-  const date = match && new Date(Date.UTC(+match[1], +match[2] - 1, +match[3]));
-  if (!date || date.toISOString().slice(0, 10) !== text.slice(0, 10)) {
-    throw new Error(`${label}: illegal sitemap date ${JSON.stringify(value)}`);
-  }
-  if (text.slice(0, 10) > today) {
-    throw new Error(`${label}: sitemap date ${text.slice(0, 10)} is in the future`);
-  }
-  return text.slice(0, 10);
+function sitemapDate(value, label) {
+  const date = dateOnly(value, label);
+  if (date > today) throw new Error(`${label}: sitemap date ${date} is in the future`);
+  return date;
 }
 
 for (const [file, date] of Object.entries(modified)) {
   if (!fs.existsSync(path.join(root, file))) {
     throw new Error(`sitemap-dates.js: no such file ${file}`);
   }
-  modified[file] = dateOnly(date, `sitemap-dates.js ${file}`);
+  modified[file] = sitemapDate(date, `sitemap-dates.js ${file}`);
 }
 for (const [file, deps] of Object.entries(dependencies)) {
   if (!fs.existsSync(path.join(root, file))) {
@@ -47,19 +38,13 @@ for (const [file, deps] of Object.entries(dependencies)) {
   }
 }
 
-function frontMatter(relative) {
-  const text = fs.readFileSync(path.join(root, relative), "utf8").replace(/\r\n/g, "\n");
-  const match = /^---\n([\s\S]*?)\n---(?:\n|$)/.exec(text);
-  return (match && yaml.load(match[1])) || {};
-}
-
 // Newest explicit date for one source file: front-matter publication date,
 // front-matter date-modified, or the central config, whichever is latest.
 function ownDate(relative) {
-  const data = relative.endsWith(".qmd") ? frontMatter(relative) : {};
+  const data = relative.endsWith(".qmd") ? readFrontMatter(path.join(root, relative)) : {};
   const dates = [data.date, data["date-modified"], modified[relative]]
     .filter((value) => value !== undefined && value !== null)
-    .map((value) => dateOnly(value, relative));
+    .map((value) => sitemapDate(value, relative));
   if (!dates.length) {
     throw new Error(
       `${relative}: no sitemap date; add date-modified to its front matter ` +
@@ -69,19 +54,9 @@ function ownDate(relative) {
   return dates.sort().at(-1);
 }
 
-function newestPostDate() {
-  const posts = fs.readdirSync(path.join(root, "posts"))
-    .filter((name) => name.endsWith(".qmd") && name !== "index.qmd")
-    .map((name) => `posts/${name}`)
-    .filter((relative) => frontMatter(relative).draft !== true);
-  if (!posts.length) throw new Error("sitemap: @posts dependency but no articles");
-  return posts.map(ownDate).sort().at(-1);
-}
-
-function newestRecentPostDate() {
-  const recent = loadRecentPosts();
-  if (!recent.length) throw new Error("sitemap: @recent-posts dependency but no articles");
-  return recent.map((post) => ownDate(`posts/${post.filename}`)).sort().at(-1);
+function newestPostDate(posts) {
+  if (!posts.length) throw new Error("sitemap: no articles");
+  return posts.map((post) => ownDate(`posts/${post.filename}`)).sort().at(-1);
 }
 
 function getLastModified(relative) {
@@ -90,8 +65,8 @@ function getLastModified(relative) {
   }
   const dates = [ownDate(relative)];
   for (const dep of dependencies[relative] || []) {
-    dates.push(dep === "@posts" ? newestPostDate()
-      : dep === "@recent-posts" ? newestRecentPostDate()
+    dates.push(dep === "@posts" ? newestPostDate(loadPosts())
+      : dep === "@recent-posts" ? newestPostDate(loadRecentPosts())
       : modified[dep]);
   }
   return dates.sort().at(-1);

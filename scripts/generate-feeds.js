@@ -9,12 +9,10 @@ const { loadPosts } = require("./posts");
 
 const root = path.resolve(__dirname, "..");
 const siteDir = path.join(root, "_site");
-const baseUrl = "https://rickylixi.github.io";
-const siteTitle = "李熙 | Xi Li";
+const { baseUrl, siteTitle, authorName } = require("./config");
 const blogTitle = "Xi's Blog";
 const blogDescription =
   "Academic insights, research notes, and philosophical reflections on mathematics, logic, artificial intelligence, and computational theory";
-const authorName = "Xi Li";
 
 function escapeXml(value) {
   return String(value ?? "")
@@ -65,7 +63,7 @@ const atom = [
   `  <link rel="self" type="application/atom+xml" href="${baseUrl}/feed.xml" />`,
   `  <updated>${updated}</updated>`,
   "  <author>",
-  `    <name>${authorName}</name>`,
+  `    <name>${escapeXml(authorName)}</name>`,
   `    <uri>${baseUrl}/</uri>`,
   "  </author>",
   ...atomEntries,

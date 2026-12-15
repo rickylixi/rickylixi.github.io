@@ -5,20 +5,13 @@
 // keeps that behaviour, but points it at the canonical URL (for example
 // /posts/, not /posts/index.html) and adds an explicit canonical link, an
 // immediate meta refresh for ordinary aliases, and a crawlable fallback link.
+const { escapeHtml } = require("./html");
 const fs = require("fs");
 const path = require("path");
 
 const root = path.resolve(__dirname, "..");
 const siteDir = path.join(root, "_site");
-const baseUrl = "https://rickylixi.github.io";
-
-function escapeHtml(value) {
-  return String(value)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
+const { baseUrl } = require("./config");
 
 function canonicalUrl(target, aliasPath) {
   const url = new URL(target, `${baseUrl}/${aliasPath}`);

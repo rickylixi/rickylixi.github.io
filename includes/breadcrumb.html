@@ -1,0 +1,14 @@
+$if(homepage)$$else$
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol class="breadcrumb-list" itemscope itemtype="https://schema.org/BreadcrumbList">
+        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+          <a itemprop="item" href="/"><span itemprop="name">Home</span></a>
+          <meta itemprop="position" content="1"><span class="breadcrumb-sep" aria-hidden="true">›</span>
+        </li>
+        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" aria-current="page">
+          <span itemprop="name">$pagetitle$</span>
+          <meta itemprop="position" content="2">
+        </li>
+      </ol>
+    </nav>
+$endif$

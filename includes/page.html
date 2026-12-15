@@ -18,7 +18,11 @@ $math$
 $endif$
 </head>
 <body>
+$controls.html()$
+<div class="wrapper">
 $header.html()$
+  <div id="main-content" role="main" tabindex="-1">
+$breadcrumb.html()$
 $for(include-before)$
 $include-before$
 $endfor$
@@ -32,6 +36,14 @@ $endfor$
 $if(show-comments)$
 $giscus.html()$
 $endif$
+  </div>
 $footer.html()$
+</div>
+
+<button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top" hidden><span aria-hidden="true">↑</span></button>
+
+<script id="supabase-config" type="application/json">
+  {"supabaseUrl":"https://dtiivkyoieucoqkivfha.supabase.co","supabaseAnonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR0aWl2a3lvaWV1Y29xa2l2ZmhhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjU3MjAzMjAsImV4cCI6MjA4MTI5NjMyMH0.KbmvXU1aUft7adEAhVNPEDp8dVdY-4QwkrK8vHyLfII"}
+</script>
 </body>
 </html>

@@ -6,11 +6,12 @@
 // PDF is invented. citation_public_url (rather than an abstract URL, since
 // each page is the full text) and citation_language are the Highwire fields
 // Zotero's embedded-metadata translator reads alongside the core fields.
+const { escapeHtml } = require("./html");
 const fs = require("fs");
 const path = require("path");
 const { loadPosts } = require("./posts");
 
-const baseUrl = "https://rickylixi.github.io";
+const { baseUrl } = require("./config");
 
 function citationMetadata(post) {
   // Google Scholar asks for full dates in YYYY/MM/DD form.
@@ -23,14 +24,6 @@ function citationMetadata(post) {
     ["citation_public_url", `${baseUrl}/posts/${post.slug}`],
     ["citation_language", post.lang],
   ];
-}
-
-function escapeHtml(value) {
-  return String(value)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
 }
 
 function main() {
